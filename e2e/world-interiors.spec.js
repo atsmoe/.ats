@@ -350,6 +350,13 @@ test('the journey can be turned in order and the mobile sky remains reachable', 
     await send('touchEnd');
     await expect(page).toHaveURL(/journey=reborn#reborn$/);
     await expect(heading).toBeFocused();
+    // A right swipe belongs to the reader. Back should still find the page we just left.
+    await page.goBack();
+    await expect(page).toHaveURL(/journey=heavensward#heavensward$/);
+    await expect(page.locator('#heavensward h2')).toBeInViewport();
+    await page.goForward();
+    await expect(page).toHaveURL(/journey=reborn#reborn$/);
+    await expect(heading).toBeInViewport();
     await page.locator('[data-voyage-step="1"]').click();
     await expect(page).toHaveURL(/journey=heavensward#heavensward$/);
     await prev.click();

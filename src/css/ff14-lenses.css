@@ -102,6 +102,8 @@
 .world-ff14 :is(.ff-page-turn,.ff-known) button:hover { color: var(--sky-moon); }
 .world-ff14 .ff-page-turn button:disabled { cursor: default; color: var(--ff-muted); }
 .world-ff14 :is(.ff-page-turn,.ff-known) span { font: .93rem/1.6 var(--font-serif); letter-spacing: .06em; }
+/* A horizontal page turn must not also traverse the browser history. */
+.world-ff14 .ff-journey-panels.is-interactive { touch-action: pan-y pinch-zoom; }
 .world-ff14 .ff-journey-panel:not([hidden]) {
   display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.3fr);
   gap: 18px clamp(44px,7vw,112px); align-content: start;
