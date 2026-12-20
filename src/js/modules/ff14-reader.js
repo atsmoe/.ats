@@ -1,3 +1,4 @@
+import { createChapterIndicator } from './reader-directory.js';
 import { createReaderProgressStore } from './reader-progress.js';
 import { initReaderTools } from './reader-tools.js';
 
@@ -162,7 +163,7 @@ function renderEvent(record, chapter) {
   if (record.crossRefs?.length) {
     const refs = document.createElement('nav');
     refs.className = 'ff-reader-crossrefs';
-    refs.setAttribute('aria-label', '关联世界线');
+    refs.setAttribute('aria-label', `${record.title}的关联世界线`);
     for (const ref of record.crossRefs) {
       const button = document.createElement('button');
       button.type = 'button';
@@ -209,7 +210,11 @@ export async function initFf14Reader({ timelineData }) {
   document.getElementById('back-to-top').hidden = true;
   root.hidden = false;
   root.innerHTML = `
-    <nav class="ff-reader-branches" aria-label="记录分支"></nav>
+    <div class="ff-reader-bar">
+      <nav class="ff-reader-branches" aria-label="记录分支"></nav>
+      <select class="ff-reader-jump" aria-label="跳转章节"></select>
+      <div class="ff-reader-tools"></div>
+    </div>
     <div class="ff-reader-return" hidden><button type="button">← 返回原记录</button></div>
     <div class="ff-reader-progress" role="progressbar" aria-label="章节进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
     <div class="ff-reader-layout">
@@ -220,17 +225,32 @@ export async function initFf14Reader({ timelineData }) {
   `;
   const branchNav = root.querySelector('.ff-reader-branches');
   const directory = root.querySelector('.ff-reader-directory');
+  const indicator = createChapterIndicator(directory, signal, 'active');
+  const chapterButtons = new Map();
+  const chapterJump = root.querySelector('.ff-reader-jump');
+  chapterJump.addEventListener('change', () => goToEvent(chapterJump.value, { focus: true }), { signal });
   const manuscript = root.querySelector('.ff-reader-manuscript');
   const context = root.querySelector('.ff-reader-context');
   const progress = root.querySelector('.ff-reader-progress');
   const progressBar = root.querySelector('.ff-reader-progress span');
   const returnBar = root.querySelector('.ff-reader-return');
   const readingTools = initReaderTools({
-    host: root, content: manuscript, worldId: 'ff14',
+    host: root.querySelector('.ff-reader-tools'), content: manuscript, worldId: 'ff14',
     getCurrent: () => model.records.get(activeEventId),
     resolveRecord: id => model.records.get(id),
     navigate: id => goToEvent(id, { focus: true }),
   });
+
+  const toolPanel = root.querySelector('.reader-tools');
+  document.addEventListener('pointerdown', event => {
+    if (toolPanel.open && !toolPanel.contains(event.target)) toolPanel.open = false;
+  }, { signal });
+  toolPanel.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !toolPanel.open || event.defaultPrevented || event.isComposing) return;
+    event.preventDefault();
+    toolPanel.open = false;
+    toolPanel.querySelector('summary').focus({ preventScroll: true });
+  }, { signal });
 
   function chaptersFor(rootId) {
     return model.chapters.filter(chapter => chapter.rootBranchId === rootId);
@@ -265,12 +285,8 @@ export async function initFf14Reader({ timelineData }) {
     readingTools.refresh();
     const chapter = model.chapterByEventId.get(activeEventId);
     const record = model.records.get(activeEventId);
-    root.querySelectorAll('[data-reader-chapter]').forEach(link => {
-      const active = link.dataset.readerChapter === chapter?.id;
-      link.classList.toggle('active', active);
-      if (active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
+    indicator.select(chapterButtons.get(chapter?.id));
+    if (chapter && chapterJump.value !== chapter.eventIds[0]) chapterJump.value = chapter.eventIds[0];
     const branchChapters = chaptersFor(activeRootId);
     const chapterIndex = Math.max(0, branchChapters.findIndex(item => item.id === chapter?.id));
     const percentage = Math.round(((chapterIndex + 1) / Math.max(1, branchChapters.length)) * 100);
@@ -344,7 +360,9 @@ export async function initFf14Reader({ timelineData }) {
   }
 
   function renderDirectory(chapters) {
-    directory.innerHTML = '';
+    directory.replaceChildren();
+    chapterButtons.clear();
+    chapterJump.replaceChildren();
     const grouped = new Map();
     for (const chapter of chapters) {
       const key = `${chapter.branchName}\u0000${chapter.eraTitle}`;
@@ -352,6 +370,9 @@ export async function initFf14Reader({ timelineData }) {
       grouped.get(key).chapters.push(chapter);
     }
     for (const group of grouped.values()) {
+      const options = document.createElement('optgroup');
+      options.label = group.eraTitle;
+      chapterJump.append(options);
       const section = document.createElement('section');
       appendTextElement(section, 'p', 'ff-reader-directory-world', group.branchName);
       appendTextElement(section, 'h2', null, group.eraTitle);
@@ -359,6 +380,8 @@ export async function initFf14Reader({ timelineData }) {
         const button = document.createElement('button');
         button.type = 'button';
         button.dataset.readerChapter = chapter.id;
+        chapterButtons.set(chapter.id, button);
+        options.append(new Option(chapter.title, chapter.eventIds[0]));
         const keyCount = chapter.keyEventIds.length;
         button.innerHTML = `<span></span><small>${chapter.eventIds.length} 则${keyCount ? ` · ${keyCount} 个关键节点` : ''}</small>`;
         button.querySelector('span').textContent = chapter.title;

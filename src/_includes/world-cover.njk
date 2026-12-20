@@ -1,0 +1,27 @@
+{% from "graphics.njk" import landscape, icon with context %}
+{% macro worldCover(world, headingId) %}
+<header class="world-cover" data-system="{{ world.id }}">
+  {{ landscape(world.art, '(max-width: 680px) 140vw, 100vw', 'high') }}
+  <div class="frame">
+    <div class="cover-text">
+      <div class="cover-meta">
+        <span class="cover-serial">{{ world.number }}</span>
+        <span>{{ world.title }}</span>
+        <span class="cover-english" lang="en">{{ world.english }}</span>
+      </div>
+      <h1 id="{{ headingId }}">{{ world.region }}</h1>
+      <p>{{ world.intro }}</p>
+      <nav class="cover-paths" aria-label="{{ world.region }}档案">
+        {{ caller() }}
+        {% for item in world.features %}
+        <a href="./{{ item.href }}">{{ item.label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+    <a class="cover-spotlight" href="./{{ world.spotlight.href }}">
+      <span>{{ icon('diamond', 12) }}{{ world.spotlight.topic }}</span>
+      <strong>{{ world.spotlight.title }}{{ icon('arrow', 18) }}</strong>
+    </a>
+  </div>
+</header>
+{% endmacro %}

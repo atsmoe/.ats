@@ -1,30 +1,36 @@
 ---
 permalink: ./changelog.html
 title: 更新日志
-bodyClass: world-index
+description: 按版本查看群星之间新增的世界档案、阅读功能与修正记录。
+bodyClass: archive-desk
 pageType: about
 cssFiles:
   - base.css
   - nav.css
-  - worlds.css
   - responsive.css
+  - desk.css
 ---
 {% extends "base.njk" %}
+{% from "graphics.njk" import icon %}
+
+{% macro release(entry, latest = false) %}
+<article class="release" id="{{ entry.version | lower }}">
+  <h2><a href="#{{ entry.version | lower }}">{{ entry.version }}</a>{% if latest %}<span>最新</span>{% endif %}</h2>
+  {% if entry.date %}<p class="release-date">{{ entry.date }}</p>{% endif %}
+  <h3>{{ entry.subtitle }}</h3>
+  <ul>{% for item in entry.items %}<li>{{ item | safe }}</li>{% endfor %}</ul>
+</article>
+{% endmacro %}
 
 {% block content %}
-<div style="position:relative;z-index:20;max-width:640px;margin:120px auto 80px;padding:0 24px;">
-  <h1 style="font-family:var(--font-serif);font-size:28px;letter-spacing:6px;color:var(--gold);text-align:center;margin-bottom:40px;">更 新 日 志</h1>
-
+<div class="desk frame desk-story">
+  <header class="desk-heading">
+    <p class="overline" lang="en">{{ icon('diamond', 14) }}Changelog</p>
+    <h1>更新日志</h1>
+  </header>
   {% for entry in changelog %}
-  <article style="margin-bottom:48px;">
-    <h2 style="font-family:var(--font-serif);font-size:18px;letter-spacing:3px;color:{{ entry.color }};margin-bottom:8px;">{{ entry.version }} — {{ entry.date }}</h2>
-    <p style="font-size:12px;color:var(--text-muted);margin-bottom:16px;">{{ entry.subtitle }}</p>
-    <ul style="font-size:14px;line-height:2;color:var(--text-muted);padding-left:20px;">
-      {% for item in entry.items %}
-      <li>{{ item | safe }}</li>
-      {% endfor %}
-    </ul>
-  </article>
+  {{ release(entry, loop.first) }}
   {% endfor %}
+  <a class="desk-back" href="#main-content">返回顶部 ↑</a>
 </div>
 {% endblock %}

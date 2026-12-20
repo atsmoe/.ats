@@ -1,284 +1,178 @@
-/* ============================================================
-   Navigation
-   ============================================================ */
+/* The same focus order and disclosures are used on every archive surface. */
 #nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  min-height: var(--nav-h);
-  display: flex; align-items: center; justify-content: space-between;
-  flex-wrap: wrap;
-  padding: 0 40px;
-  background: #0e0c08;
-  border-bottom: 1px solid rgba(201,160,80,0.15);
-  transform: translateY(0);
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  animation: nav-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --nav-gap: clamp(22px, 2.55vw, 48px);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--layer-navigation);
+  display: flex;
+  align-items: center;
+  gap: var(--nav-gap);
+  height: var(--nav-h);
+  padding-inline: max(var(--gutter), (100vw - var(--frame)) / 2);
+  color: var(--mist);
+  background: var(--glass);
+  border-bottom: 1px solid var(--hairline);
+  backdrop-filter: blur(20px);
+  animation: nav-enter var(--transition-normal) both;
 }
 #nav.visible { transform: translateY(0); }
+@keyframes nav-enter { from { opacity: 0; } to { opacity: 1; } }
 
-@keyframes nav-enter {
-  from { transform: translateY(-100%); }
-  to { transform: translateY(0); }
+#nav a, .nav-mobile-menu a { color: inherit; text-decoration: none; }
+#nav button { cursor: pointer; border: 0; background: none; color: inherit; }
+#nav .nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--porcelain);
+  font: 650 22px/1 var(--font-serif);
+  letter-spacing: .14em;
+  white-space: nowrap;
+  margin-right: clamp(12px, 2.6vw, 50px);
 }
-
-.nav-left {
-  display: flex; align-items: center; gap: 16px;
+.nav-brand img { transition: transform var(--transition-slow); }
+.nav-brand:hover img { transform: rotate(30deg); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--nav-gap);
+  flex: 1;
 }
-
-.nav-brand {
-  font-family: var(--font-serif);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--gold);
-  letter-spacing: 4px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: color 0.3s, text-shadow 0.3s;
-}
-.nav-brand:hover {
-  color: var(--gold-bright);
-  text-shadow: 0 0 12px rgba(201,160,80,0.3);
-}
-.nav-brand.active {
-  text-shadow: 0 0 8px rgba(201,160,80,0.3);
-}
-
-/* ── World dropdown ── */
-.nav-worlds-dropdown {
+.nav-links .nav-library { margin-left: auto; }
+.nav-map, .nav-links a, .nav-worlds-trigger {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--nav-h);
+  font: 450 15px/1 var(--font-sans);
+  white-space: nowrap;
+  letter-spacing: .06em;
+  transition: color var(--transition-fast);
 }
-/* Bridge the gap between trigger and menu (keeps :hover during cursor movement) */
-.nav-worlds-dropdown::after {
+#nav :is(a,button):is(:hover,.active,[aria-expanded=true]) { color: var(--champagne); }
+#nav :is(.nav-map, .nav-links a, .nav-worlds-trigger).active::after {
   content: '';
   position: absolute;
-  top: 100%;
-  left: 0; right: 0;
-  height: 8px;
-  z-index: 1;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 0 14px var(--champagne-faint);
 }
-
-.nav-worlds-trigger {
-  color: var(--ark-amber);
-  font-family: var(--font-sans);
-  font-size: 12px;
-  letter-spacing: 3px;
-  padding: 6px 16px;
-  border: 1px solid rgba(212,146,58,0.3);
-  border-radius: 3px;
-  background: transparent;
-  cursor: pointer;
-  transition: color var(--transition-fast), border-color var(--transition-fast),
-              box-shadow var(--transition-fast), text-shadow var(--transition-fast);
-  white-space: nowrap;
-}
-.nav-worlds-trigger:hover {
-  border-color: var(--ark-amber);
-  box-shadow: 0 0 12px rgba(212,146,58,0.2);
-  text-shadow: 0 0 8px rgba(212,146,58,0.3);
-  color: var(--gold);
-}
-.nav-worlds-trigger .arrow {
-  font-size: var(--site-min-font-size);
-  margin-left: 2px;
-  display: inline-block;
-  transition: transform var(--transition-fast);
-}
-#nav:not(.nav-enhanced) .nav-worlds-dropdown:hover .nav-worlds-trigger .arrow,
-.is-worlds-open .nav-worlds-trigger .arrow {
-  transform: rotate(180deg);
-}
-
+.nav-worlds-dropdown { position: relative; }
+.nav-worlds-trigger .glyph { transition: transform var(--transition-fast); }
+.is-worlds-open .nav-worlds-trigger .glyph { transform: rotate(180deg); }
 .nav-worlds-menu {
-  position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
-  padding-top: 6px;
-  display: flex; flex-direction: column;
-  background: #0e0c08;
-  border: 1px solid rgba(201,160,80,0.2);
-  border-radius: 4px;
-  padding: 6px 0;
-  min-width: 140px;
-  max-height: 60vh;
-  overflow-y: auto;
-  opacity: 0; pointer-events: none; visibility: hidden;
-  transition: opacity var(--transition-fast);
-  z-index: 110;
-  scrollbar-width: none;
-}
-.nav-worlds-menu::-webkit-scrollbar { display: none; }
-
-#nav:not(.nav-enhanced) .nav-worlds-dropdown:hover .nav-worlds-menu,
-#nav:not(.nav-enhanced) .nav-worlds-dropdown:focus-within .nav-worlds-menu,
-.is-worlds-open .nav-worlds-menu {
-  opacity: 1; pointer-events: auto; visibility: visible;
-}
-
-.nav-worlds-item {
-  color: var(--text-muted);
-  text-decoration: none;
-  font-size: 12px;
-  letter-spacing: 2px;
-  padding: 8px 20px;
-  /* Inherited visibility must change immediately so newly opened links can focus. */
-  transition: color var(--transition-fast), background-color var(--transition-fast);
-  white-space: nowrap;
-}
-.nav-worlds-item:hover {
-  color: var(--gold);
-  background: rgba(201,160,80,0.08);
-}
-.nav-worlds-item.active {
-  color: var(--gold);
-  background: rgba(201,160,80,0.12);
-}
-.nav-worlds-item.active::before {
-  content: '● ';
-  font-size: var(--site-min-font-size);
-  vertical-align: middle;
-}
-
-.nav-links { display: flex; gap: 32px; }
-.nav-links a {
-  color: var(--text-muted);
-  text-decoration: none;
-  font-size: 13px;
-  letter-spacing: 2px;
-  transition: color 0.3s;
-}
-.nav-links a:hover, .nav-links a.active { color: var(--gold); }
-
-/* ============================================================
-   Hamburger Toggle
-   ============================================================ */
-.nav-toggle {
-  display: none; /* hidden on desktop */
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  width: 44px; height: 44px;
-  padding: 0;
-  background: transparent;
-  border: 1px solid rgba(201,160,80,0.3);
-  border-radius: 4px;
-  cursor: pointer;
-  z-index: 101;
-  transition: border-color 0.3s;
-}
-.nav-toggle:active {
-  border-color: var(--gold);
-  background: rgba(201,160,80,0.06);
-}
-.nav-toggle-bar {
-  display: block;
-  width: 24px; height: 2px;
-  background: var(--gold-dim);
-  border-radius: 1px;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.2s ease,
-              background 0.3s;
-  transform-origin: center;
-}
-
-/* Hamburger → X animation */
-.nav-toggle.active .nav-toggle-bar:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
-}
-.nav-toggle.active .nav-toggle-bar:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0);
-}
-.nav-toggle.active .nav-toggle-bar:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
-}
-
-/* ============================================================
-   Mobile Slide-in Menu
-   ============================================================ */
-.nav-mobile-menu {
-  display: none; /* hidden on desktop */
-  position: fixed; top: var(--nav-h); right: 0; bottom: 0;
-  width: min(300px, 80vw);
-  background: rgba(8,8,16,0.96);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-left: 1px solid rgba(201,160,80,0.15);
-  transform: translateX(100%);
-  transition: transform var(--transition-normal);
-  z-index: 99;
-  flex-direction: column;
-  padding: 24px 0;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  display: grid;
+  background: var(--panel);
+  padding: 6px;
+  border: 1px solid var(--hairline);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  box-shadow: var(--shadow-card);
+  max-height: 70vh;
   overflow-y: auto;
   visibility: hidden;
-}
-.nav-mobile-menu.active {
-  visibility: visible;
-  transform: translateX(0);
-}
-
-.nav-mobile-backdrop {
-  display: none; /* hidden on desktop */
-  position: fixed; inset: 0; top: var(--nav-h);
-  background: rgba(0,0,0,0.4);
-  z-index: 98;
   opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
+  transition: opacity var(--transition-fast);
 }
-.nav-mobile-backdrop.active {
-  opacity: 1; pointer-events: auto;
+#nav:not(.nav-enhanced) .nav-worlds-dropdown:is(:hover,:focus-within) .nav-worlds-menu,
+.is-worlds-open .nav-worlds-menu { visibility: visible; opacity: 1; }
+
+.nav-worlds-item, .nav-mobile-links a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 15px/1.6 var(--font-sans);
+  padding: 15px 16px;
+  transition: background var(--transition-fast);
+}
+.nav-worlds-item::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--tint);
+  box-shadow: 0 0 10px var(--tint);
+}
+.nav-worlds-item small { margin-left: auto; font-size: 12px; color: var(--quiet); }
+.nav-worlds-item:is(:hover,.active), .nav-mobile-links a:is(:hover,.active) {
+  background: var(--champagne-faint);
+}
+#nav .nav-toggle, .nav-fallback, .nav-mobile-menu, .nav-mobile-backdrop { display: none; }
+
+@media (max-width: 960px) {
+  #nav { --nav-gap: 20px; }
+  #nav .nav-brand { font-size: 19px; margin-right: 8px; gap: 8px; }
+  .nav-brand img { width: 32px; height: 32px; }
+  .nav-map, .nav-links a, .nav-worlds-trigger { font-size: 14px; }
 }
 
-.nav-mobile-heading {
-  display: block;
-  padding: 8px 24px 12px;
-  font-size: var(--site-min-font-size);
-  letter-spacing: 3px;
-  color: rgba(201,160,80,0.4);
-  text-transform: uppercase;
+@media (max-width: 768px) {
+  #nav { --nav-gap: 0; padding-right: max(8px, var(--safe-right, 0px)); }
+  #nav .nav-map, #nav .nav-worlds-dropdown--desktop, #nav .nav-links a:not(.nav-search,.nav-library) { display: none; }
+  .nav-links { justify-content: flex-end; }
+  .nav-links .nav-library { margin-left: 0; }
+  .nav-links a { width: 44px; height: 44px; }
+  .nav-links a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(100%); }
+  .nav-links .glyph { width: 21px; height: 21px; }
+  #nav:not(.nav-enhanced) .nav-fallback { display: block; }
+  .nav-fallback summary { cursor: pointer; list-style: none; }
+  .nav-fallback summary::-webkit-details-marker { display: none; }
+  .nav-fallback > div {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--panel);
+    padding: 16px;
+    width: min(330px, 100vw);
+    max-height: calc(100dvh - var(--nav-h));
+    overflow-y: auto;
+    border: 1px solid var(--hairline);
+  }
+  #nav.nav-enhanced .nav-toggle, .nav-fallback summary {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+  }
+  .nav-toggle span, .nav-fallback summary span { height: 1.5px; width: 20px; background: currentColor; transition: transform var(--transition-fast); }
+  .nav-toggle.active span:first-child, .nav-fallback[open] summary span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  .nav-toggle.active span:last-child, .nav-fallback[open] summary span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+  .nav-mobile-menu, .nav-mobile-backdrop {
+    position: fixed;
+    inset: var(--nav-h) 0 0;
+    display: block;
+    visibility: hidden;
+  }
+  .nav-mobile-menu {
+    z-index: 99;
+    left: auto;
+    width: min(340px, 87vw);
+    color: var(--porcelain);
+    background: var(--panel);
+    border-left: 1px solid var(--hairline);
+    transform: translateX(100%);
+    transition: transform var(--transition-normal);
+    padding: 24px 10px calc(24px + var(--safe-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .nav-mobile-menu.active { visibility: visible; transform: none; }
+  .nav-mobile-heading { display: block; padding: 4px 16px 12px; color: var(--champagne); font-size: 14px; letter-spacing: .1em; }
+  .nav-mobile-links { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--hairline); }
+  .nav-mobile-backdrop { z-index: 98; background: rgb(0 5 12 / 65%); }
+  .nav-mobile-backdrop.active { visibility: visible; }
 }
-
-.nav-mobile-links {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(201,160,80,0.1);
-}
-.nav-mobile-links a {
-  display: flex; align-items: center;
-  padding: 14px 24px;
-  min-height: 48px;
-  font-size: 14px;
-  letter-spacing: 2px;
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 0.2s, background 0.2s;
-}
-.nav-mobile-links a:active,
-.nav-mobile-links a.active {
-  color: var(--gold);
-  background: rgba(201,160,80,0.08);
-}
-
-/* Mobile menu world items — larger touch targets */
-.nav-mobile-menu .nav-worlds-item {
-  display: flex; align-items: center;
-  padding: 14px 24px;
-  min-height: 48px;
-  font-size: 14px;
-  letter-spacing: 2px;
-}
-
-.nav-worlds-trigger:focus-visible,
-.nav-worlds-item:focus-visible,
-.nav-toggle:focus-visible,
-.nav-mobile-links a:focus-visible {
-  outline: 2px solid var(--gold-bright);
-  outline-offset: 2px;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  #nav { animation: none; transition: none; }
-  .nav-worlds-menu,
-  .nav-worlds-trigger .arrow,
-  .nav-mobile-menu,
-  .nav-mobile-backdrop,
-  .nav-toggle-bar { transition: none; }
+  #nav { animation: none; }
+  .nav-brand:hover img { transform: none; }
 }

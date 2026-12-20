@@ -54,53 +54,6 @@
     margin-left: 20px;
   }
 
-  nav {
-    padding: 0 16px;
-  }
-  .nav-left { gap: 8px; }
-  .nav-brand {
-    font-size: 14px;
-    letter-spacing: 2px;
-  }
-  /* Hide desktop world dropdown + nav links on mobile */
-  .nav-worlds-dropdown--desktop { display: none; }
-  .nav-links { display: none; }
-  /* Show hamburger toggle */
-  .nav-toggle { display: flex; }
-  /* Enable mobile slide-in menu */
-  .nav-mobile-menu { display: flex; }
-  .nav-mobile-backdrop { display: block; }
-
-  .detail-content {
-    gap: 8px;
-  }
-  .detail-body {
-    width: 160px;
-    height: 160px;
-  }
-  .detail-title {
-    font-size: 20px;
-    letter-spacing: 4px;
-  }
-  .detail-sub {
-    font-size: var(--site-min-font-size);
-  }
-  .detail-desc {
-    font-size: 12px;
-    max-width: 85vw;
-    line-height: 1.5;
-  }
-  .detail-close {
-    top: 16px; right: 16px;
-    width: 44px; height: 44px;
-    font-size: 16px;
-  }
-  .btn-detail-enter {
-    padding: 12px 32px;
-    font-size: 13px;
-    letter-spacing: 4px;
-  }
-
   /* Event modal — full screen on mobile */
   .event-modal-card {
     width: 100vw;
@@ -248,7 +201,7 @@
     font-size: 20px;
   }
 
-  footer {
+  body > footer {
     padding: 24px 16px;
   }
   .footer-links {
@@ -332,10 +285,6 @@
     font-size: 13px;
   }
 
-  .nav-brand {
-    font-size: 12px;
-    letter-spacing: 1px;
-  }
 
   body {
     font-size: 14px;
@@ -411,20 +360,17 @@
    Touch device: minimum 44px tap targets
    ============================================================ */
 @media (hover: none) and (pointer: coarse) {
-  .nav-worlds-item,
+
   .tl-branch-tab,
   .tl-sub-tab,
   .event-ref,
-  .nav-links a,
-  .galaxy-marker,
+
   #back-to-top,
   .event-modal-close,
-  .detail-close,
   .ref-close,
   .btn-wormhole,
-  .btn-detail-enter,
   .event-tag,
-  .nav-mobile-menu .nav-worlds-item,
+
   .nav-mobile-links a {
     min-height: 44px;
     display: inline-flex;

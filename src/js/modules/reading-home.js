@@ -22,12 +22,19 @@ export function initReadingHome() {
   destroyReadingHome();
   controller = new AbortController();
   const { signal } = controller;
-  const panel = document.querySelector('[data-reading-home]');
-  if (!panel) return;
+  for (const panel of document.querySelectorAll('[data-reading-home]')) {
+    initPanel(panel, signal);
+  }
+  window.addEventListener('pagehide', event => { if (!event.persisted) destroyReadingHome(); }, { signal });
+}
+
+function initPanel(panel, signal) {
   const worldId = panel.dataset.readingHome;
   const body = panel.querySelector('.reading-home-body');
   const summary = panel.querySelector('summary');
-  const readingStart = panel.closest('.reading-entrance')?.querySelector('.reading-paths a');
+  const readingStart = panel.closest('.reading-entrance')?.querySelector('[data-reading-start], .reading-paths a');
+  const count = summary.querySelector('[data-reading-count]');
+  const notice = panel.parentElement.querySelector('[data-reading-empty]');
   const status = panel.querySelector('.reading-home-note[role="status"]');
   const retry = panel.querySelector('[data-reading-home-retry]');
   const filter = panel.querySelector('.reading-home-filter');
@@ -166,6 +173,13 @@ export function initReadingHome() {
     const hadFocus = panel.contains(document.activeElement);
     panel.hidden = !saved.positions.length && !saved.bookmarks.length && !unsavedRemoval && !filterInput.value;
     panel.dataset.readingState = panel.hidden ? 'empty' : 'saved';
+    if (count) count.textContent = `${saved.positions.length} 处阅读位置 · ${saved.bookmarks.length} 条书签`;
+    if (notice) {
+      notice.hidden = !panel.hidden;
+      notice.textContent = bookmarkStore.available
+        ? '尚未保存阅读位置或书签。'
+        : '浏览器暂时无法读取本地记录。';
+    }
     status.textContent = '';
     if (!panel.hidden && document.activeElement === retry) summary.focus({ preventScroll: true });
     retry.hidden = true;
@@ -217,6 +231,5 @@ export function initReadingHome() {
     if (event.storageArea !== storage) return;
     if (event.key === null || [`ats.${worldId}.reader.progress.v1`, `ats.${worldId}.reader.bookmarks.v1`].includes(event.key)) refresh();
   }, { signal });
-  window.addEventListener('pagehide', event => { if (!event.persisted) destroyReadingHome(); }, { signal });
   refresh();
 }

@@ -23,7 +23,7 @@ module.exports = defineConfig({
     { name: 'mobile', use: { browserName: 'chromium', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
   ],
   webServer: {
-    command: 'node e2e/server.cjs',
+    command: 'node scripts/preview.cjs --port 4173',
     url: 'http://127.0.0.1:4173/search.html',
     reuseExistingServer: false,
   },

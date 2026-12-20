@@ -1,3 +1,4 @@
+import { createReadingStore, READER_PREFERENCE_KEY } from './reader-preferences.js';
 import { searchTerms, compactSearchExcerpt } from './archive-search-text.js';
 import { queryGroups, aliasExplanation, matchLocations } from './archive-search-aliases.js';
 
@@ -118,6 +119,26 @@ export function initArchiveSearch(root) {
   const more = root.querySelector('.search-more');
   const listeners = new AbortController();
   const on = (target, type, listener) => target.addEventListener(type, listener, { signal: listeners.signal });
+  const hide = root.querySelector('#hide-excerpt');
+  let storage;
+  try { storage = localStorage; } catch { /* temporary preferences only */ }
+  const settings = createReadingStore(storage);
+  function syncVisibility() {
+    settings.reloadPreferences();
+    hide.checked = settings.preferences().spoilers === 'titles';
+    root.classList.toggle('hide-excerpts', hide.checked);
+  }
+  hide.disabled = false;
+  syncVisibility();
+  on(hide, 'change', () => {
+    const saved = settings.savePreferences({ spoilers: hide.checked ? 'titles' : 'full' });
+    root.classList.toggle('hide-excerpts', hide.checked);
+    if (!saved) root.querySelector('#search-spoilers').textContent = '当前浏览器无法保存偏好，此设置仅在本页生效。标题可能涉及剧透。';
+  });
+  on(window, 'storage', event => {
+    if (event.storageArea === storage && (event.key === null || event.key === READER_PREFERENCE_KEY)) syncVisibility();
+  });
+  on(window, 'pageshow', event => { if (event.persisted) syncVisibility(); });
   let state = readLocation();
   let sequence = 0;
   let timer;
@@ -217,7 +238,7 @@ export function initArchiveSearch(root) {
     clear.hidden = !input.value;
     discover.hidden = Boolean(state.query);
     if (!state.query) {
-      status.textContent = '输入一个名字，或直接探索下方的世界。';
+      status.textContent = '也可以搜索“小刻”“萨米肉鸽”等别称，或按故事线查找导读。';
       return;
     }
     status.textContent = '正在检索档案…';
@@ -247,7 +268,7 @@ export function initArchiveSearch(root) {
   function schedule() {
     invalidate();
     clear.hidden = !input.value;
-    status.textContent = cleanQuery(input.value) ? '等待检索…' : '输入一个名字，或直接探索下方的世界。';
+    status.textContent = cleanQuery(input.value) ? '等待检索…' : '也可以搜索“小刻”“萨米肉鸽”等别称，或按故事线查找导读。';
     discover.hidden = Boolean(cleanQuery(input.value));
     if (!composing) timer = setTimeout(() => search('typing'), 220);
   }

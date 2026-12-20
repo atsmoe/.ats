@@ -42,6 +42,12 @@ test('star map survives a cached pagehide and still opens a world; final pagehid
   const elements = new Map();
   const marker = node();
   marker.dataset.world = 'arknights';
+  const panel = node();
+  panel.dataset = { worldDetail: 'arknights', title: '泰拉', sub: '明日方舟', desc: '泰拉记录', cover: 'terra' };
+  const dialog = node();
+  dialog.querySelectorAll = selector => selector === '[data-world-detail]' ? [panel] : [];
+  dialog.showModal = () => { dialog.open = true; };
+  elements.set('galaxy-detail', dialog);
   const document = Object.assign(node(), {
     body: node(), getElementById(id) { if (!elements.has(id)) elements.set(id, node()); return elements.get(id); },
     querySelectorAll: selector => selector === '.galaxy-marker' ? [marker] : [],

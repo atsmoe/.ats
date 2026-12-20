@@ -55,6 +55,7 @@ test('site navigation exposes a bypass link and one current destination', () => 
   const cases = [
     ['index.html', ['群星之间']],
     ['arknights.html', ['明日方舟', '明日方舟']],
+    ['library.html', ['我的阅读', '我的阅读']],
     ['changelog.html', ['更新日志', '更新日志']],
     ['about.html', ['关于', '关于']],
   ];
@@ -65,7 +66,7 @@ test('site navigation exposes a bypass link and one current destination', () => 
     assert.match(html, /<main id="main-content" tabindex="-1">/);
 
     const currentLabels = [...html.matchAll(/<a\b[^>]*aria-current="page"[^>]*>([\s\S]*?)<\/a>/g)]
-      .map(match => match[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ''));
+      .map(match => match[1].replace(/<small aria-hidden="true">[^<]*<\/small>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ''));
     assert.deepEqual(currentLabels, expectedCurrentLabels, `${page} current navigation state`);
   }
 });
@@ -105,7 +106,7 @@ test('star-map worlds are real links and the detail overlay is an inert dialog',
     ['wh40k', './wh40k.html'],
     ['ff14', './ff14.html'],
   ]);
-  assert.match(html, /<h1\b[^>]*class="sr-only"/);
+  assert.match(html, /<h1 id="map-title">群星之间<span class="sr-only"> · 世界档案<\/span><\/h1>/);
   assert.match(
     html,
     /id="galaxy-detail"[^>]*role="dialog"[^>]*aria-modal="true"[^>]*aria-labelledby="detail-title"[^>]*aria-describedby="detail-desc"[^>]*aria-hidden="true"[^>]*\binert\b/s,

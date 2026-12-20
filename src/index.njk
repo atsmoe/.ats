@@ -1,89 +1,115 @@
 ---
 permalink: ./index.html
 title: 群星之间
-bodyClass: world-index
+bodyClass: world-index observatory
 pageType: star-map
 scriptFile: star-map-3d.js
 cssFiles:
   - base.css
   - nav.css
   - star-map.css
-  - worlds.css
-  - responsive.css
+  - world-cards.css
 ---
 {% extends "base.njk" %}
+{% from "graphics.njk" import icon, landscape with context %}
 
 {% block content %}
-<a
-  class="star-map-version-switch"
-  data-star-map-version-switch
-  href="./star-map-b4-prototype.html"
-  aria-label="切换至 B4 星图原型"
->
-  <span>B4 PREVIEW</span>
-  <strong>切换至 B4 星图原型</strong>
-</a>
-
-<a
-  class="star-map-version-switch star-map-version-switch--b5"
-  data-star-map-version-switch="b5"
-  href="./star-map-b5-prototype.html"
-  aria-label="切换至 B5 观测星图原型"
->
-  <span>B5 PREVIEW</span>
-  <strong>切换至 B5 观测星图</strong>
-</a>
-
-<!-- Star Map View -->
-<div id="star-map">
-  <h1 class="sr-only">群星之间 · 世界档案</h1>
-  <p class="star-map-fallback-message">星图暂时无法显示，请选择一个世界继续阅读。</p>
-  <!-- 3D cluster markers (positioned by star-map-3d.js) -->
-  <div id="galaxy-markers">
-    <a class="galaxy-marker" id="marker-arknights" data-world="arknights" href="./arknights.html">
-      <div class="galaxy-marker-glow" style="--marker-color: #d4923a;"></div>
-      <div class="galaxy-marker-core" style="--marker-color: #d4923a;"></div>
-      <div class="galaxy-marker-label">泰拉大陆</div>
-    </a>
-    <a class="galaxy-marker" id="marker-wh40k" data-world="wh40k" href="./wh40k.html">
-      <div class="galaxy-marker-glow" style="--marker-color: #c85050;"></div>
-      <div class="galaxy-marker-core" style="--marker-color: #c85050;"></div>
-      <div class="galaxy-marker-label">破碎银河</div>
-    </a>
-    <a class="galaxy-marker" id="marker-ff14" data-world="ff14" href="./ff14.html">
-      <div class="galaxy-marker-glow" style="--marker-color: #b8c4d8;"></div>
-      <div class="galaxy-marker-core" style="--marker-color: #b8c4d8;"></div>
-      <div class="galaxy-marker-label">艾欧泽亚</div>
-    </a>
+<section id="star-map" aria-labelledby="map-title">
+  <div class="map-sky">
+    {{ landscape('orbit', '(max-width: 680px) 175vw, 100vw', 'high') }}
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  </div>
+  <div class="map-heading frame">
+    <p class="overline" lang="en">{{ icon('diamond', 16) }}Between the Stars</p>
+    <h1 id="map-title">群星之间<span class="sr-only"> · 世界档案</span></h1>
+    <p class="map-lead">从泰拉大陆到水晶星海，<span>翻阅三个世界的编年史。</span></p>
+    <form class="map-search" role="search" action="./search.html" method="get">
+      {{ icon('search', 22) }}
+      <input type="search" id="map-query" enterkeyhint="search" aria-label="检索全部世界档案" name="q" maxlength="160" placeholder="搜索人物、地点或事件" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+      <kbd aria-hidden="true">/</kbd>
+      <button type="submit" aria-label="检索">{{ icon('arrow', 22) }}</button>
+    </form>
   </div>
 
-  <!-- Galaxy hover tooltip -->
-  <div class="galaxy-tooltip" id="galaxy-tooltip">
-    <div class="gt-name" id="gt-name"></div>
-    <div class="gt-sub" id="gt-sub"></div>
-    <div class="gt-hint">点击查看详情</div>
+  <div id="galaxy-markers" role="group" aria-label="星图坐标">
+    <a class="galaxy-marker" id="marker-arknights" data-world="arknights" href="./arknights.html" aria-label="{{ site.destination.arknights.region }} · {{ site.destination.arknights.title }}">
+      <span class="marker-star">{{ icon('diamond', 18) }}</span><span class="marker-name">泰拉大陆</span>
+    </a>
+    <a class="galaxy-marker" id="marker-wh40k" data-world="wh40k" href="./wh40k.html" aria-label="{{ site.destination.wh40k.region }} · {{ site.destination.wh40k.title }}">
+      <span class="marker-star">{{ icon('diamond', 18) }}</span><span class="marker-name">破碎银河</span>
+    </a>
+    <a class="galaxy-marker" id="marker-ff14" data-world="ff14" href="./ff14.html" aria-label="{{ site.destination.ff14.region }} · {{ site.destination.ff14.title }}">
+      <span class="marker-star">{{ icon('diamond', 18) }}</span><span class="marker-name">水晶星海</span>
+    </a>
   </div>
-</div>
-
-<!-- Galaxy detail overlay -->
-<div id="galaxy-detail"
-  role="dialog"
-  aria-modal="true"
-  aria-labelledby="detail-title"
-  aria-describedby="detail-desc"
-  aria-hidden="true"
-  inert>
-  <div class="detail-overlay" id="detail-overlay"></div>
-  <button class="detail-close" id="detail-close" type="button" aria-label="关闭世界详情">✕</button>
-  <div class="detail-content">
-    <div class="detail-body">
-      <canvas id="galaxy-canvas" width="640" height="640"></canvas>
+  <p class="star-map-fallback-message" role="status">星图已切换为静态视图，仍可直接进入世界。</p>
+  <div class="map-controls" role="group" aria-label="星图视角" hidden>
+    <button type="button" id="map-reset" title="复位" aria-label="重置星图视角">{{ icon('reset', 17) }}</button>
+    <button type="button" id="map-expand" aria-pressed="false" aria-controls="star-map">
+      {{ icon('expand', 16) }}<span>展开星图</span>
+    </button>
+  </div>
+  <div class="map-instructions">
+    <p>拖动旋转 · 滚轮或双指缩放 · 选择星标查看档案</p>
+    <div class="map-zoom">
+      <button id="map-minus" type="button" aria-label="缩小星图">−</button>
+      <button id="map-plus" type="button" aria-label="放大星图">+</button>
     </div>
-    <div class="detail-title" id="detail-title"></div>
-    <div class="detail-sub" id="detail-sub"></div>
-    <p class="detail-desc" id="detail-desc"></p>
-    <div class="detail-calendar" id="detail-calendar"></div>
-    <button class="btn-detail-enter" id="detail-enter-btn" type="button">进入编年史</button>
   </div>
+</section>
+
+<div class="map-directory frame">
+  <section aria-labelledby="worlds-title">
+    <div class="map-section-title">
+      <h2 id="worlds-title">{{ icon('chart', 23) }}世界档案</h2>
+      <span class="map-rule"></span>
+      <span class="map-count">共 <b>{{ site.total }}</b> 条记录</span>
+    </div>
+    {% include "world-cards.njk" %}
+  </section>
+  <section class="map-guides" aria-labelledby="map-guides-title">
+    <div class="map-section-title">
+      <h2 id="map-guides-title">{{ icon('book', 22) }}精选导读</h2>
+      <span class="map-rule"></span>
+      <button type="button" id="map-shuffle" hidden>{{ icon('shuffle', 17) }}换一组</button>
+    </div>
+    <div class="map-selections" aria-live="polite" aria-atomic="true">
+      {% for world in site.worldList %}
+      <div class="map-selection" data-system="{{ world.id }}">
+        {% for article in highlights[world.id] %}
+        <a href="./{{ article.href }}"{% if not loop.first %} hidden{% endif %}>
+          <small>{{ world.title }}<i></i>{{ article.label }}</small>
+          <strong>{{ article.title }}</strong>
+          <span>{{ article.summary }}</span>
+          {{ icon('arrow', 18) }}
+        </a>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  <details class="map-versions">
+    <summary>其他星图 {{ icon('down', 16) }}</summary>
+    <a data-star-map-version-switch href="./star-map-b4-prototype.html" aria-label="切换至 B4 星图原型">B4 · 空间星图</a>
+    <a data-star-map-version-switch="b5" href="./star-map-b5-prototype.html" aria-label="切换至 B5 观测星图">B5 · 观测星图</a>
+  </details>
 </div>
+
+<dialog id="galaxy-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-describedby="detail-desc" aria-hidden="true" inert>
+  <button class="detail-close" id="detail-close" type="button" aria-label="关闭世界详情" autofocus>{{ icon('close', 20) }}</button>
+  <div class="detail-cover">
+    <img id="detail-image" alt="" width="1080" height="470">
+    <div><p id="detail-sub" class="overline"></p><h2 id="detail-title"></h2></div>
+  </div>
+  <div class="detail-copy">
+    <p id="detail-desc"></p>
+    {% for world in site.worldList %}
+    <div data-world-detail="{{ world.id }}" data-cover="{{ world.art }}" data-title="{{ world.region }}" data-sub="{{ world.title }} · {{ world.count }} 条记录" data-desc="{{ world.intro }}" hidden>
+      <a href="./{{ world.chroniclePage }}">{{ world.chronicle }}</a>
+      {% for feature in world.features %}<a href="./{{ feature.href }}">{{ feature.label }}</a>{% endfor %}
+    </div>
+    {% endfor %}
+    <a class="btn-detail-enter" id="detail-enter-btn">进入世界档案 {{ icon('arrow') }}</a>
+  </div>
+</dialog>
 {% endblock %}

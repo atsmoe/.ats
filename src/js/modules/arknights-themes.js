@@ -13,7 +13,7 @@ export const INTEGRATED_STRATEGY_THEMES = Object.freeze({
     slug: 'phantom',
     code: 'IS-02',
     kicker: 'CRIMSON SOLITAIRE / STAGE FILE',
-    accent: '#d54848',
+    accent: '#fa7878',
     accentAlt: '#d7b081',
     topologyLabel: '剧目分幕',
     topologyNote: '罗德岛循线寻找傀影，猩红剧团、克莉丝汀小姐与剧作家把演出推向不同终场。',

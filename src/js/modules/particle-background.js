@@ -3,7 +3,6 @@
    ═══════════════════════════════════════════════════════════ */
 
 import { BG_PRESETS } from './bg-presets.js';
-import { GALAXIES, galaxyAnim } from './galaxies.js';
 import { ANIM } from './anim-tokens.js';
 
 /* ── Performance tier detection ── */
@@ -79,41 +78,6 @@ export class ParticleBackground {
 
     this.loadPreset(preset);
     this._resize();
-
-    // Initialize galaxy stars
-    this.galaxyStars = {};
-    for (const [gid, g] of Object.entries(GALAXIES)) {
-      const stars = [];
-      const rng = (() => { let s = gid === 'arknights' ? 42 : 137; return () => { s = (s * 16807 + 0) % 2147483647; return s / 2147483647; }; })();
-      if (g.armCount > 0) {
-        for (let arm = 0; arm < g.armCount; arm++) {
-          const baseAngle = (arm / g.armCount) * Math.PI * 2;
-          for (let i = 0; i < g.armStars / g.armCount; i++) {
-            const dist = (rng() * 0.9 + 0.1) * g.armMaxR;
-            const angle = baseAngle + (dist / g.armMaxR) * g.armSpiral * Math.PI * 2 + (rng() - 0.5) * 0.8;
-            const scatter = (rng() - 0.5) * g.armWidth * 2;
-            stars.push({ r: dist, theta: angle, scatter, brightness: rng(),
-              colorTemp: rng() < g.warmBias ? 0.4 + rng() * 0.6 : rng() * 0.4,
-              size: 0.3 + rng() * 1.8, twinklePhase: rng() * Math.PI * 2, twinkleSpeed: 0.2 + rng() * 2 });
-          }
-        }
-      } else {
-        const clumpCount = 5;
-        for (let c = 0; c < clumpCount; c++) {
-          const clumpR = rng() * g.armMaxR;
-          const clumpAngle = rng() * Math.PI * 2;
-          for (let i = 0; i < g.armStars / clumpCount; i++) {
-            stars.push({ r: clumpR + (rng() - 0.5) * g.armWidth * 1.5,
-              theta: clumpAngle + (rng() - 0.5) * 0.8,
-              scatter: 0, brightness: rng(),
-              colorTemp: rng() < 0.3 ? 0.6 + rng() * 0.4 : rng() * 0.5,
-              size: 0.3 + rng() * 1.5, twinklePhase: rng() * Math.PI * 2, twinkleSpeed: 0.2 + rng() * 2,
-              clumpExtra: true, clumpExtraR: (rng() - 0.5) * g.armWidth * 1.5, clumpExtraA: (rng() - 0.5) * 0.8 });
-          }
-        }
-      }
-      this.galaxyStars[gid] = stars;
-    }
     this._syncAnimation();
   }
 
@@ -342,14 +306,6 @@ export class ParticleBackground {
       ctx.fill();
     });
 
-    // Animate and draw galaxies
-    for (const gid of Object.keys(GALAXIES)) {
-      const a = galaxyAnim[gid];
-      a.currentScale += (a.targetScale - a.currentScale) * 0.03;
-      a.currentOpacity += (a.targetOpacity - a.currentOpacity) * 0.03;
-      this._drawGalaxy(gid);
-    }
-
     // Mouse halo
     if (this.mouse.x > 0 && this.mouse.y > 0) {
       const g = ctx.createRadialGradient(this.mouse.x, this.mouse.y, 0, this.mouse.x, this.mouse.y, mouseInfluence);
@@ -358,100 +314,6 @@ export class ParticleBackground {
       ctx.fillStyle = g;
       ctx.fillRect(this.mouse.x - mouseInfluence, this.mouse.y - mouseInfluence, mouseInfluence * 2, mouseInfluence * 2);
     }
-  }
-
-  /* ── Galaxy drawing ── */
-  _drawGalaxy(gid) {
-    const g = GALAXIES[gid];
-    const a = galaxyAnim[gid];
-    if (a.currentOpacity < 0.01) return;
-    const cx = g.cx * this.W + Math.sin(this.time * 2 * Math.PI / g.floatPeriod + g.floatPhase) * g.floatAmp;
-    const cy = g.cy * this.H + Math.cos(this.time * 1.7 * 2 * Math.PI / g.floatPeriod + g.floatPhase) * g.floatAmp;
-    const scale = a.currentScale;
-    const ctx = this.ctx;
-    ctx.save();
-    // detailGalaxy and hoveredGalaxy are accessed via the globals set by star-map.js
-    const detailGalaxy = window.__detailGalaxy || null;
-    const hoveredGalaxy = window.__hoveredGalaxy || null;
-    ctx.globalAlpha = a.currentOpacity * (detailGalaxy && detailGalaxy !== gid ? 0.15 : 1);
-    const isHovered = hoveredGalaxy === gid && !detailGalaxy;
-    const hScale = isHovered ? g.hoverScale : 1;
-    const finalScale = scale * hScale;
-
-    // Core glow layers
-    for (let i = 3; i >= 0; i--) {
-      const r = g.coreRadius * finalScale * (2 + i * 6);
-      const alphas = [0.25, 0.1, 0.04, 0.015];
-      const grad = ctx.createRadialGradient(cx, cy, g.coreRadius * finalScale * 0.5, cx, cy, r);
-      grad.addColorStop(0, `rgba(${g.coreColor[0]},${g.coreColor[1]},${g.coreColor[2]},${alphas[i]})`);
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-    }
-
-    // Core bright point
-    ctx.beginPath();
-    ctx.arc(cx, cy, g.coreRadius * finalScale * 0.6, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(${Math.min(255,g.coreColor[0]+60)},${Math.min(255,g.coreColor[1]+40)},${Math.min(255,g.coreColor[2]+20)},0.7)`;
-    ctx.fill();
-
-    // Galaxy stars
-    const stars = this.galaxyStars[gid];
-    if (stars) {
-      for (const s of stars) {
-        const dist = (s.r + (s.clumpExtra ? s.clumpExtraR || 0 : 0)) * finalScale;
-        const theta = s.theta + (s.clumpExtra ? s.clumpExtraA || 0 : 0) + this.time * 0.008;
-        const sx = cx + Math.cos(theta) * dist + (s.scatter || 0) * finalScale * Math.cos(theta + 1.5);
-        const sy = cy + Math.sin(theta) * dist * 0.5 + (s.scatter || 0) * finalScale * 0.3 * Math.sin(theta + 1.5);
-        const twinkle = 1 + Math.sin(this.time * s.twinkleSpeed + s.twinklePhase) * 0.3;
-        const b = s.brightness * twinkle;
-        const alpha = 0.2 + b * 0.6;
-        const radius = s.size * finalScale * (0.6 + twinkle * 0.4);
-
-        ctx.beginPath();
-        ctx.arc(sx, sy, Math.max(0.3, radius), 0, Math.PI * 2);
-        ctx.fillStyle = starColor(s.colorTemp, alpha);
-        ctx.fill();
-
-        if (b > 0.7 && radius > 1.2) {
-          const gr = ctx.createRadialGradient(sx, sy, 0, sx, sy, radius * 3);
-          gr.addColorStop(0, starColor(s.colorTemp, alpha * 0.3));
-          gr.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = gr;
-          ctx.fillRect(sx - radius * 3, sy - radius * 3, radius * 6, radius * 6);
-        }
-      }
-    }
-
-    // Warp rift + Astronomican pulse for WH40K
-    if (g.warpRift && finalScale > 0.3) {
-      ctx.save();
-      ctx.translate(cx + 25 * finalScale, cy - 15 * finalScale);
-      ctx.rotate(0.3);
-      ctx.globalAlpha *= 0.12;
-      const riftGrad = ctx.createLinearGradient(-50 * finalScale, 0, 50 * finalScale, 0);
-      riftGrad.addColorStop(0, 'rgba(0,0,0,0)');
-      riftGrad.addColorStop(0.3, 'rgba(120,30,180,0.5)');
-      riftGrad.addColorStop(0.5, 'rgba(160,50,200,0.7)');
-      riftGrad.addColorStop(0.7, 'rgba(120,30,180,0.5)');
-      riftGrad.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = riftGrad;
-      ctx.fillRect(-50 * finalScale, -3 * finalScale, 100 * finalScale, 6 * finalScale);
-      ctx.restore();
-
-      const pulseAlpha = 0.4 + 0.3 * Math.sin(this.time * 2);
-      ctx.beginPath();
-      ctx.arc(cx, cy, 3 * finalScale, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(240,216,120,${pulseAlpha})`;
-      ctx.fill();
-      const aglow = ctx.createRadialGradient(cx, cy, 0, cx, cy, 15 * finalScale);
-      aglow.addColorStop(0, `rgba(240,216,120,${pulseAlpha * 0.5})`);
-      aglow.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = aglow;
-      ctx.fillRect(cx - 15 * finalScale, cy - 15 * finalScale, 30 * finalScale, 30 * finalScale);
-    }
-
-    ctx.restore();
   }
 
   _syncAnimation() {

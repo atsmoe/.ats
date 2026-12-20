@@ -17,6 +17,8 @@ const ARKNIGHTS_TOPIC_PAGES = [
 ];
 const FORMAL_PAGES = [
   'index.html',
+  'library.html',
+  'search.html',
   'arknights.html',
   'arknights-chronicle.html',
   'arknights-stories.html',
@@ -169,7 +171,10 @@ test('formal pages expose complete discovery and sharing metadata', () => {
     assert.ok(html.includes(`<meta property="og:url" content="${canonicalUrl}">`), `${page} Open Graph URL`);
     assert.match(html, /<meta property="og:type" content="website">/);
     assert.match(html, /<meta property="og:site_name" content="群星之间 · 世界档案">/);
-    assert.match(html, /<meta name="twitter:card" content="summary">/);
+    assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+    const artwork = html.match(/<meta property="og:image" content="([^"]+)">/)?.[1];
+    assert.ok(artwork?.startsWith('https://atsmoe.github.io/.ats/assets/images/observatory/'), page);
+    assert.ok(fs.existsSync(path.join(DIST, new URL(artwork).pathname.slice('/.ats/'.length))), page);
   }
 
   assert.match(readDist('index.html'), /<title>群星之间 · 世界档案<\/title>/);
@@ -226,7 +231,8 @@ test('the star map and all archive pages keep the documented two-entry boundary'
   for (const page of ['wh40k-chronicle.html', 'ff14-chronicle.html']) {
     const html = readDist(page);
     assert.match(html, /src="\.\/js\/bundle\.js(?:\?[^"\s]*)?"/, `${page} must load the world bundle`);
-    assert.match(html, /src="\.\/js\/virtual-timeline\.js(?:\?[^"\s]*)?"/, `${page} must load the timeline engine`);
+    assert.doesNotMatch(html, /src="\.\/js\/virtual-timeline\.js(?:\?[^"\s]*)?"/, `${page} uses a dedicated chapter reader`);
+    assert.match(html, /<script type="module" src="\.\/js\/bundle\.js\?v=/, `${page} must load the archive module`);
     assert.doesNotMatch(html, /src="\.\/js\/star-map-3d\.js(?:\?[^"\s]*)?"/, `${page} must not load Three.js`);
   }
 

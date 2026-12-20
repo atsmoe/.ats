@@ -1,3 +1,4 @@
+import { createChapterIndicator } from './reader-directory.js';
 import { normalizeEventSources } from './event-sources.js';
 import { getWh40kVerificationState } from './wh40k-verification.js';
 import { createReaderProgressStore } from './reader-progress.js';
@@ -156,7 +157,7 @@ function renderChapterIndex(root, archive, openChapter, signal) {
       const card = element('article', 'wh-chapter-card');
       card.id = `chapter-${chapter.id}`;
       const trigger = button('wh-chapter-open', '', () => openChapter(chapter.id, null, true), signal);
-      trigger.setAttribute('aria-label', `阅读章节：${chapter.title}`);
+      trigger.appendChild(element('span', 'sr-only', '阅读章节 '));
       trigger.append(
         element('span', 'wh-chapter-code', chapter.id.toUpperCase().replaceAll('-', ' / ')),
         element('strong', '', chapter.title),
@@ -186,7 +187,7 @@ function renderEventArticle(record, chapter, archive, selectEvent, secondary = f
   date.append(element('time', '', record.dateDisplay || '日期未载'));
   if (isWh40kDateUncertain(record.dateDisplay)) date.append(element('span', 'is-uncertain', '日期范围 / 不确定'));
   date.append(element('span', `wh-status is-${status.code}`, status.label));
-  article.append(date, element('h3', '', record.title), element('p', 'wh-reader-copy', record.description || ''));
+  article.append(date, element('h2', '', record.title), element('p', 'wh-reader-copy', record.description || ''));
   article.addEventListener('focusin', () => selectEvent(record), { signal });
   article.addEventListener('click', () => selectEvent(record), { signal });
   if (chapter.anchorEventIds.includes(record.id)) article.dataset.anchor = 'true';
@@ -197,7 +198,7 @@ function renderSourcePanel(panel, record, archive) {
   panel.replaceChildren();
   const status = getWh40kVerificationState(record, archive.excludedIds);
   const heading = element('header', 'wh-reader-context-head');
-  heading.append(element('span', `wh-status is-${status.code}`, status.label), element('h3', '', record.title));
+  heading.append(element('span', `wh-status is-${status.code}`, status.label), element('h2', '', record.title));
   if (isWh40kDateUncertain(record.dateDisplay)) heading.append(element('p', 'wh-reader-warning', `日期标注：${record.dateDisplay}；该表达含范围或不确定性。`));
   panel.appendChild(heading);
 
@@ -229,7 +230,7 @@ function renderSourcePanel(panel, record, archive) {
   }
 
   const sources = element('section', 'wh-reader-sources');
-  sources.appendChild(element('h4', '', '来源'));
+  sources.appendChild(element('h3', '', '来源'));
   const normalized = normalizeEventSources(record);
   if (!normalized.length) sources.appendChild(element('p', '', '来源条目尚未登记。'));
   for (const source of normalized) {
@@ -291,7 +292,14 @@ function createReader(root, archive, listenerController) {
   chapterNav.setAttribute('aria-label', '章节翻页');
   const previousChapter = button('', '上一章', () => adjacentChapter(-1), signal);
   const nextChapter = button('', '下一章', () => adjacentChapter(1), signal);
-  chapterNav.append(previousChapter, nextChapter);
+  const directoryLink = button('wh-reader-compact', '目录', () => {
+    shell.scrollTop = 0;
+    indicator.reveal();
+    railHead.querySelector('summary')?.focus({ preventScroll: true });
+  }, signal);
+  directoryLink.setAttribute('aria-label', '章节目录与阅读设置');
+  const dismiss = button('wh-reader-compact', '关闭', () => closeReader(true), signal);
+  chapterNav.append(previousChapter, nextChapter, directoryLink, dismiss);
   reading.append(chapterHead, chapterNav, progress, body);
 
   const context = element('aside', 'wh-reader-context');
@@ -306,6 +314,8 @@ function createReader(root, archive, listenerController) {
   overlay.appendChild(shell);
   root.appendChild(overlay);
 
+  const indicator = createChapterIndicator(railList, signal);
+  const railItems = new Map();
   let currentChapter = null;
   let currentEvent = null;
   let returnFocus = null;
@@ -368,12 +378,6 @@ function createReader(root, archive, listenerController) {
     progress.setAttribute('aria-valuetext', `${index + 1} / ${currentChapter.events.length} 条记录`);
     progressBar.style.width = `${percent}%`;
     if (updateUrl) setUrl(record.id);
-    railList.querySelectorAll('[data-chapter-id]').forEach(node => {
-      const active = node.dataset.chapterId === currentChapter.id;
-      node.classList.toggle('is-current', active);
-      if (active) node.setAttribute('aria-current', 'location');
-      else node.removeAttribute('aria-current');
-    });
   }
 
   function renderRail() {
@@ -383,6 +387,7 @@ function createReader(root, archive, listenerController) {
       group.appendChild(element('h3', '', era.title));
       for (const chapter of era.chapters) {
         const item = button('wh-reader-rail-chapter', chapter.title, () => openChapter(chapter.id, null, false), signal);
+        railItems.set(chapter.id, item);
         item.dataset.chapterId = chapter.id;
         item.dataset.search = `${era.title} ${chapter.title} ${chapter.summary} ${chapter.factions.join(' ')}`.toLowerCase();
         group.appendChild(item);
@@ -435,19 +440,23 @@ function createReader(root, archive, listenerController) {
     shell.scrollTop = 0;
     rememberScrollPositions();
     const target = chapter.events.find(record => record.id === eventId) || chapter.events[0];
+    indicator.select(railItems.get(chapter.id));
     selectEvent(target, false);
     if (eventId) {
       targetFrame = requestAnimationFrame(() => {
         targetFrame = 0;
         if (overlay.hidden || currentChapter !== chapter) return;
         const targetNode = document.getElementById(`reader-${eventId}`);
-        targetNode?.scrollIntoView({ block: 'start', behavior: 'auto' });
+        targetNode?.scrollIntoView({ block: 'start', behavior: 'instant', container: 'nearest' });
         targetNode?.focus({ preventScroll: true });
         // A short final record cannot always reach the top of the viewport.
         // Its queued scroll event must not override the explicit selection.
         rememberScrollPositions();
       });
     } else {
+      // In the single-column layout the filters precede the chapter.
+      chapterHead.scrollIntoView({ block: 'start', behavior: 'instant', container: 'nearest' });
+      rememberScrollPositions();
       reading.focus({ preventScroll: true });
     }
   }
@@ -580,6 +589,7 @@ function createReader(root, archive, listenerController) {
       group.hidden = visible === 0;
       count += visible;
     });
+    if (!query) indicator.reveal();
     clearSearch.disabled = !search.value;
     searchStatus.textContent = count
       ? `${count} / ${archive.chapters.length} 章`

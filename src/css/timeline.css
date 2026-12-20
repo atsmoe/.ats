@@ -773,10 +773,10 @@
 .world-arknights.ark-chronicle-page .tl-cover h1 {
   max-width: 520px;
   font-family: var(--font-sans);
-  font-size: clamp(36px, 4.2vw, 64px);
+  font-size: clamp(44px, 5vw, 78px);
   font-weight: 750;
-  line-height: 1.06;
-  letter-spacing: -.04em;
+  line-height: 1.24;
+  letter-spacing: .055em;
   text-wrap: balance;
 }
 
@@ -1310,7 +1310,7 @@ body:is(.ark-chronicle-page, .wh-chronicle-page, .ff-chronicle-page) .event-moda
   .ark-chronicle-page .tl-telemetry-head,
   .ark-chronicle-page .tl-telemetry-foot { display: none; }
   .world-arknights.ark-chronicle-page .tl-cover h1 {
-    font-size: clamp(30px, 9vw, 44px);
+    font-size: clamp(38px, 11vw, 55px);
   }
   .world-arknights.ark-chronicle-page .tl-cover-status { display: none; }
 

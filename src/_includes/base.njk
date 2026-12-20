@@ -18,18 +18,13 @@
   <meta property="og:title" content="{{ documentTitle }}">
   <meta property="og:description" content="{{ documentDescription }}">
   <meta property="og:url" content="{{ canonicalUrl }}">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
-  <link href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
-
-  <!-- CSS -->
-  {% if eleventy.env.runMode === "serve" %}
-    {% linkCSS cssFiles %}
-  {% else %}
-    {% inlineCSS cssFiles %}
-  {% endif %}
+  <link rel="icon" href="./assets/compass.svg" type="image/svg+xml">
+  <meta property="og:image" content="{{ site.canonicalBase }}/assets/images/observatory/{{ catalogArt or topic.slug or site.destination[worldId].art or 'orbit' }}.webp">
+  {% for sheet in cssFiles %}
+  <link rel="stylesheet" href="./css/{{ sheet }}?v={{ buildVersion }}">
+  {% endfor %}
 </head>
 <body class="{{ bodyClass }}" data-page="{{ pageType }}" {% if worldId %}data-world="{{ worldId }}"{% endif %}{% if contextId %} data-context="{{ contextId }}"{% endif %}{% if viewId %} data-view="{{ viewId }}"{% endif %} data-version="{{ buildVersion }}">
 
@@ -42,25 +37,24 @@
   {% include "nav.njk" %}
 
   <main id="main-content" tabindex="-1">
+    {% if not scriptFile %}
+    <div id="archive-load-error" role="alert" hidden>
+      <span>部分档案未能加载，请检查网络连接。</span><button type="button">重新加载</button>
+    </div>
+    {% endif %}
     {% block content %}{% endblock %}
   </main>
 
   {% include "footer.njk" %}
 
-  <!-- Background layers -->
-  <canvas id="bg-canvas" style="position:fixed;inset:0;z-index:0;"></canvas>
-  <video id="bg-video" loop muted playsinline style="display:none;position:fixed;inset:0;z-index:0;object-fit:cover;"></video>
-  <img id="bg-image" alt="" style="display:none;position:fixed;inset:0;z-index:0;object-fit:cover;">
+  {% if not scriptFile and not catalogArt %}
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  {% endif %}
 
-  <!-- Wormhole transition canvas -->
-  <canvas id="wormhole" style="position:fixed;inset:0;z-index:300;pointer-events:none;display:none;"></canvas>
-
-  <!-- JS: virtual-timeline loads first (small, defines VirtualTimeline global needed by world bundle) -->
-  {% block extraScripts %}{% endblock %}
   {% if scriptFile %}
   <script defer src="./js/{{ scriptFile }}?v={{ buildVersion }}"></script>
   {% else %}
-  <script defer src="./js/bundle.js?v={{ buildVersion }}"></script>
+  <script type="module" src="./js/bundle.js?v={{ buildVersion }}"></script>
   {% endif %}
 </body>
 </html>

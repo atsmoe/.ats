@@ -2,32 +2,33 @@
 
 ## 一、产品形态
 
-**定义**：可视化虚构世界档案——从 Three.js 星图首页进入不同世界，在编年、专题和图谱中阅读记录。
+群星之间使用 Eleventy 输出静态页面。每个世界的事件和结局只保存一份，编年、专题、检索结果与书签通过稳定 ID 指向同一条记录。
 
-**核心体验路径**：
-```
-Three.js 星图首页
-  → 选择世界信号 → 阅读世界摘要
-    → 点击"进入世界档案" → 跳转到对应世界入口
-      → 浏览事件时间线 → 点击事件卡片 → 查看图片/视频/描述
-        → 点击跨世界引用 → 传送门过渡 → 到达另一世界
-```
+读者可以从三处开始。
 
-**页面构成**：
+- 星图与世界卡片通往各世界，首页导读通往具体故事、战区、阵营、镜界或旅途。
+- 首页检索框将查询提交到 `search.html?q=…`。检索结果可直达编年事件或集成战略结局。
+- `library.html` 汇总当前浏览器保存的进度与书签。世界入口的阅读面板与这里共用组件和存储键。
+
+### 页面和入口
 
 | 页面 | 模板 | 背景 | JS 入口 |
 |------|------|------|---------|
-| 星图首页 | `index.njk` | Three.js 星图 | `star-map-3d.js` |
+| 星图首页 | `index.njk` | 场景插画与 Three.js 星图 | `star-map-3d.js` |
 | B4 星图预览 | `star-map-b4-prototype.njk` | Three.js 三世界天体观察台 | `star-map-b4-prototype.js` |
 | B5 星图预览 | `star-map-b5-prototype.njk` | 三张固定 2D 观测场景 | `star-map-b5-prototype.js` |
-| 明日方舟 | `arknights.njk` | Canvas 2D 琥珀粒子 | `bundle.js` |
-| 战锤40K | `wh40k.njk` | Canvas 2D 深红粒子 | `bundle.js` |
-| 最终幻想XIV | `ff14.njk` | Canvas 2D 银蓝粒子 | `bundle.js` |
+| 明日方舟 | `arknights.njk` | 泰拉场景与琥珀粒子 | `bundle.js` |
+| 战锤 40K | `wh40k.njk` | 破碎银河与深红粒子 | `bundle.js` |
+| 最终幻想 XIV | `ff14.njk` | 水晶星海与银蓝粒子 | `bundle.js` |
+| 故事导读、阵营、战区、镜界、旅途 | 共用 `catalog-cover.njk` | 独立场景插画 | `bundle.js` |
+| 集成战略与七个专题 | `arknights-integrated-strategies.njk`、`arknights-is.njk` | 七幅主题插画 | `bundle.js` |
+| 三个编年 | `*-chronicle.njk` | 世界主题 | `bundle.js` 按世界加载阅读器 |
+| 我的阅读 | `library.njk` | Canvas 2D 冷色粒子 | `bundle.js` 按需加载 `reading-home.js` |
 | 关于 | `about.njk` | Canvas 2D 冷色粒子 | `bundle.js` |
 | 更新日志 | `changelog.njk` | Canvas 2D 冷色粒子 | `bundle.js` |
 | 档案检索 | `search.njk` | CSS 深空渐变 | `archive-search.js`，查询后加载 Pagefind |
 
-**架构**：多页静态网站（11ty SSG），页面间 `<a href>` 跳转。
+导航、世界卡片和场景封面分别复用 `nav.njk`、`world-cards.njk` 和 `world-cover.njk`。`_data/site.js` 维护展示名称与路径，记录数由各世界的源数据计算。`_data/highlights.js` 编排导读。
 
 **架构红线**：
 
@@ -50,7 +51,7 @@ Three.js 星图首页
 | 层 | 技术 | 版本 | 理由 |
 |----|------|------|------|
 | SSG | 11ty (Eleventy) | ^3.0.0 | 轻量 Nunjucks 模板，零运行时框架 |
-| JS 打包 | esbuild | ^0.25.0 | 快、IIFE 输出 |
+| JS 打包 | esbuild | ^0.25.0 | 普通页面按 ES 模块拆分，星图和检索独立输出 IIFE |
 | 3D 渲染 | Three.js | **0.136.0**（精确锁定） | 正式星图与 B4 公开预览各自独立打包，世界页不加载 |
 | UI 组件 | 无 | — | 原生 HTML + CSS 实现 |
 
@@ -61,7 +62,7 @@ Three.js 星图首页
 | React/Vue/Svelte | 运行时框架与零依赖策略矛盾 |
 | Shoelace/任何UI库 | 项目所有 UI 是定制的，引入会产生双样式系统 |
 | Tailwind CSS | 项目已有设计系统，引入会冲突 |
-| CSS-in-JS | SSG + IIFE 环境不友好 |
+| CSS-in-JS | 静态页面已有按页加载的样式表 |
 | 后端框架 | 当前无后端需求 |
 | TypeScript | 项目体量小。模块 >30 或多人协作时重评 |
 
@@ -160,20 +161,16 @@ findEventById(eventId)       // → { id, title, ... } | null  (O(1) via index)
 - Engine is stateless in UI terms
 - Engine only emits events, does not store UI state
 
-### 运行时数据传递
+### 页面初始化与数据传递
 
-```html
-<!-- base.njk -->
-<body data-page="world" data-world="arknights">
-```
+`base.njk` 在 `body` 输出 `data-page`、`data-world` 和可选的 `data-context`。公共入口 `main.js` 先初始化导航，再根据这些属性选择所需模块。仅当页面存在粒子画布或阅读面板时才加载对应脚本。静态索引在构建时生成标题、摘要与链接。
 
-```javascript
-// main.js
-const worldId = document.body.dataset.world;  // 唯一数据入口
-const data = await loadWorldData(worldId);     // fetch 加载
-```
+- 明日方舟由 `arknights-entry.js` 路由，编年与单个集成战略专题分别加载。专题确认剧透提示后再处理分节片段。
+- 战锤与最终幻想的编年共用 `chronicle-entry.js` 和时间线投影。各世界自己的适配器或阅读器与数据并行加载。
+- `reader-directory.js` 标记当前章节，只移动目录自己的滚动条。横竖屏切换后重新检查高亮项的位置，销毁阅读器时一并断开观察器。
+- `reading-home.js` 按世界隔离进度和书签。阅读偏好可跨世界同步，调整某一项时保留其他项。浏览器拒绝存储时仍可阅读。
 
-无 `window.__WORLD_DATA__`，无 inline JSON。
+普通页面通过 `type="module"` 加载 `js/bundle.js`，动态导入的文件放在 `js/chunks/`。文件名带内容哈希，构建时只清理该目录中过时的生成文件。入口或数据加载失败时，页面提供重试途径。
 
 ---
 
@@ -181,17 +178,17 @@ const data = await loadWorldData(worldId);     // fetch 加载
 
 ### 场景边界
 
-截至 V2.8.25，本仓库 `index.njk` 仍加载 `star-map-3d.js`，由 `star-map-entry.js` 打包 Three.js 星图。页面保留三个世界的静态兜底入口。二维固定底图属于 B5 公开预览，不应写成正式首页已采用的实现。
+V2.8.26 的 `index.njk` 将响应式场景插画与 Three.js 画布叠放。`star-map-entry.js` 生成独立的 `star-map-3d.js`。首屏保留浏览器原生滚动，展开后支持拖动、缩放和复位。三个世界入口和检索表单由模板输出，WebGL 失败时仍可导航。
 
-世界页使用独立 `bundle.js`，不包含 Three.js。正式首页的 `init` / `destroy` 管理单一动画帧、监听器、入场定时器及 GPU 资源；重复初始化先释放旧实例。隐藏或进入 bfcache 时暂停，最终离开时销毁；减少动态效果时只在交互、resize 和恢复可见后重绘。初始化失败保留静态入口，详见 [T02 验收记录](STAR_MAP_LIFECYCLE_ACCEPTANCE.md)。
+星图只维护一条动画循环。画布离开视口、页面隐藏或进入往返缓存时暂停，恢复后继续。减少动态效果时按需重绘。重复初始化前释放旧的计时器、监听器、观察器与 GPU 资源。早期生命周期验收见 [T02 记录](STAR_MAP_LIFECYCLE_ACCEPTANCE.md)。
 
 ### 公开预览边界
 
 B4 与 B5 使用独立模板、样式和 bundle。正式首页继续加载 `star-map-3d.js`；B5 使用固定二维底图、显式世界切换与键盘控制，不 import Three.js。生产清理只对白名单中的 B4、B5 页面及脚本放行。
 
-### 编年事件档案连续导航
+### 连续阅读
 
-三套编年页面共用 `event-modal-navigation.js` 计算当前可见事件序列，并由 `event-modal-transition.js` 处理有方向的短过渡。弹窗关闭与模块销毁必须取消过渡和输入状态；系统减少动态效果时直接更新内容。
+编年页按稳定片段还原事件位置。明日方舟与战锤打开阅读层时保留原目录位置，最终幻想按分支恢复正文。显式链接优先于旧进度。三个阅读器共用书签、分享及阅读设置，具体章节编排由各自的源数据决定。
 
 ---
 
@@ -201,12 +198,13 @@ B4 与 B5 使用独立模板、样式和 bundle。正式首页继续加载 `star
 
 | 元素 | CSS 变量 | 值 |
 |------|----------|-----|
-| 背景底色 | `--bg-deep` | `#080810` |
-| 主色 | `--gold` | `#c9a050` |
-| 暗金 | `--gold-dim` | `#a08030` |
-| 明金 | `--gold-bright` | `#f0d878` |
-| 文字主色 | `--text` | `#e8dcc8` |
-| 文字辅色 | `--text-muted` | `#9a9078` |
+| 背景底色 | `--bg-deep` | `#070d16` |
+| 页面强调色 | `--champagne` | `#e8cc97` |
+| 金色 | `--gold` | `#dbbb7d` |
+| 暗金 | `--gold-dim` | `#bfab83` |
+| 明金 | `--gold-bright` | `#ffe8b4` |
+| 文字主色 | `--text` | `#ede8dc` |
+| 文字辅色 | `--text-muted` | `#abb6c7` |
 | 卡片背景 | `--card-bg` | `rgba(20, 18, 10, 0.85)` |
 
 ### 动画 Token（anim-tokens.js）
@@ -255,6 +253,9 @@ npm run dev:
 ```
 dist/
 ├── index.html
+├── library.html
+├── search.html
+├── pagefind/
 ├── arknights.html
 ├── wh40k.html
 ├── ff14.html
@@ -270,7 +271,8 @@ dist/
 │   └── videos/...
 ├── css/
 └── js/
-    ├── bundle.js               (世界页/普通页，不含 Three.js)
+    ├── bundle.js               (普通页面的 ES 模块入口)
+    ├── chunks/                 (阅读器、世界入口及共用模块)
     ├── star-map-3d.js          (正式星图专用，含 Three.js)
     ├── archive-search.js       (检索专用)
     ├── star-map-b4-prototype.js  (B4 公开预览独立 bundle)
@@ -284,10 +286,10 @@ dist/
 
 | 等级 | 特性 | 桌面 | 平板 | 移动 |
 |------|------|------|------|------|
-| A | 时间线阅读 | ✅ | ✅ | ✅ 右置 |
+| A | 编年阅读 | 多栏目录 | 按宽度调整 | 横向目录或选章控件 |
 | B | 正式 Three.js 星图 | ✅ | ✅ | ✅ 自适应粒子规模 |
 | B | B5 二维预览 | ✅ 固定构图 | ✅ 固定构图 | ✅ 正常阅读 |
-| B | Canvas 2D 背景 | ✅ 500星 | ✅ 400星 | ✅ 300星 |
+| B | Canvas 2D 背景 | 按主题加载 | 按性能调整 | 支持静态降级 |
 | C | 图片/视频 | ✅ | ✅ | ✅ |
 | C | 传送门动画 | ✅ | ✅ | ✅ 简化fade |
 | D | 3D 倾斜卡片 | ✅ | ✅ | ❌ |
@@ -299,7 +301,9 @@ dist/
 
 **存储**：`src/assets/images/` 和 `src/assets/videos/`，11ty passthrough 复制到 `dist/assets/`。
 
-**图片优化管线**（以 V2.8.24 的 `build.js` 为准）：
+首页、世界、资料与专题封面位于 `src/assets/images/observatory/`。它们使用单独的 [响应式封面文件](ARTWORK.md)。`graphics.njk` 写入实际宽高、`srcset` 和 `sizes`。构建时检查页面引用及图片尺寸。
+
+### 档案内的图片优化
 - `build.js` 在构建时调用 `buildImages()`，扫描经准入处理的 `dist/data` 中引用的图片
 - 对每张图片使用 `@11ty/eleventy-img`（底层 sharp）生成 WebP 格式，宽度 320/640/960
 - 构建后处理 `dist/data/*.json`，自动将 `src` 指向 960w WebP 版本
@@ -347,3 +351,4 @@ dist/
 | 2026-09-08 | V2.8.3 | OpenAI Codex | 增补检索页面、索引构建管线与浏览器按需加载边界。 | 为现有档案提供统一查找入口，复用来源状态和稳定记录地址。 |
 | 2026-09-17 | V2.8.24 | OpenAI Codex | 按实际模板与构建入口订正正式首页/B5 边界、构建顺序、媒体准入与发布浏览器门禁；移除无版本的旧体积数字。 | 执行任务书 T06，避免把历史二维方案和旧指标当作当前实现；不修改相关运行时代码。 |
 | 2026-09-18 | V2.8.25 | OpenAI Codex | 补齐正式星图销毁重建、隐藏暂停、bfcache 与减少动态效果的生命周期边界。 | 执行 T02 / T06，保持视觉、资料和依赖版本不变。 |
+| 2026-12-20 | V2.8.26 | OpenAI Codex | 更新星图、阅读目录、场景封面和 ES 模块构建说明。 | 记录三个世界的导航与按页加载边界，便于维护稳定链接与阅读进度。 |

@@ -2,8 +2,10 @@
 permalink: ./arknights-stories.html
 title: 明日方舟 · 故事导读
 bodyClass: world-arknights
-pageType: arknights-home
+pageType: arknights-stories
 worldId: arknights
+catalogArt: dispatch
+description: 沿着故事里的关键选择，读懂一场行动的起因与余波。每一节都可以回到原编年记录。
 cssFiles:
   - base.css
   - nav.css
@@ -11,17 +13,15 @@ cssFiles:
   - arknights-world.css
   - responsive.css
   - reading-experience.css
+  - catalog-cover.css
 ---
 {% extends "base.njk" %}
+{% from "catalog-cover.njk" import catalogCover with context %}
 {% block content %}
 <article class="story-dossiers">
-  <header>
-    <a href="./arknights.html">← 泰拉档案</a>
-    <p class="reading-kicker">STORY DOSSIER / TERRA</p>
-    <h1>从一段故事读起</h1>
-    <p>把前因、行动与后续接起来，再回到编年查阅同一时期的其他事件。</p>
-    <a href="./arknights-chronicle.html">查看完整编年 →</a>
-  </header>
+  {% call catalogCover('stories-title', 'STORY DOSSIERS', '从一段', '故事读起') %}
+    <a class="catalog-next" href="./arknights-chronicle.html">查看完整编年 →</a>
+  {% endcall %}
   <nav class="story-directory" aria-label="选择故事">
     {% for story in storyDossiers %}
     <a href="#{{ story.id }}">

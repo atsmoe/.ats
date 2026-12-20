@@ -344,23 +344,6 @@
     linear-gradient(180deg, #0a0810 0%, #0a0e18 100%);
 }
 
-.world-wh40k .nav-worlds-trigger {
-  color: #c85050;
-  border-color: rgba(200, 50, 50, 0.3);
-}
-.world-wh40k .nav-worlds-trigger:hover {
-  border-color: #c85050;
-  box-shadow: 0 0 12px rgba(200, 80, 80, 0.2);
-  text-shadow: 0 0 8px rgba(200, 80, 80, 0.3);
-  color: var(--gold);
-}
-.world-wh40k .nav-worlds-item.active {
-  color: #c85050;
-}
-.world-wh40k .nav-worlds-item.active::before {
-  color: #c85050;
-}
-
 .world-wh40k .tl-cover {
   background: var(--cover-bg);
 }
@@ -423,23 +406,6 @@
 
 .world-ff14 .tl-cover {
   background: var(--cover-bg);
-}
-
-.world-ff14 .nav-worlds-trigger {
-  color: #b8c4d8;
-  border-color: rgba(184, 196, 216, 0.3);
-}
-.world-ff14 .nav-worlds-trigger:hover {
-  border-color: #b8c4d8;
-  box-shadow: 0 0 12px rgba(184, 196, 216, 0.2);
-  text-shadow: 0 0 8px rgba(184, 196, 216, 0.3);
-  color: var(--gold);
-}
-.world-ff14 .nav-worlds-item.active {
-  color: #b8c4d8;
-}
-.world-ff14 .nav-worlds-item.active::before {
-  color: #b8c4d8;
 }
 
 .world-ff14 .tl-branch-tab.active {

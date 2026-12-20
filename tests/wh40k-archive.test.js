@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
+const fs = require('node:fs');
 const esbuild = require('esbuild');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -118,4 +119,24 @@ test('catalog validation rejects dangling faction and war-zone record references
     () => createWh40kArchive(brokenWarZone),
     /War zone "armageddon" references unknown record "missing-war-zone-record"/,
   );
+});
+
+test('published faction and war-zone indexes match canonical record IDs and order without a second download', () => {
+  const { createWh40kArchive } = loadArchiveModule();
+  const read = file => fs.readFileSync(path.join(ROOT, 'dist', file), 'utf8');
+  const archive = createWh40kArchive(JSON.parse(read('data/wh40k.json')));
+  for (const [lens, key, group, file] of [
+    ['faction', 'faction', 'factions', 'wh40k-factions.html'],
+    ['war-zones', 'zone', 'warZones', 'wh40k-war-zones.html'],
+  ]) {
+    const items = archive.explore({ lens })[group];
+    const html = read(file);
+    const cards = [...html.matchAll(new RegExp('data-' + key + '-id="([^"]+)"[^>]*data-record-count="(\\d+)"[^>]*>([\\s\\S]+?)</article>', 'g'))];
+    assert.deepEqual(cards.map(match => match[1]), items.map(item => item.id));
+    cards.forEach(([, id, count, contents], index) => {
+      const refs = [...contents.matchAll(/href="\.\/wh40k-chronicle\.html#([^"]+)"/g)];
+      assert.equal(Number(count), items[index].records.length, id);
+      assert.deepEqual(refs.map(ref => ref[1]), items[index].records.map(record => record.id), id);
+    });
+  }
 });

@@ -55,21 +55,32 @@ function removeLocalPrototypeArtifacts() {
 async function buildJS() {
   console.log('[esbuild] Bundling JS...');
 
-  // Bundle main.js → bundle.js (world pages, about, changelog)
-  await esbuild.build({
-    entryPoints: [path.join(SRC_JS, 'main.js')],
+  // Keep the common shell in bundle.js. Reader and archive modules are
+  // lazy imports, versioned by content so cross-page cache reuse is safe.
+  const jsDir = path.join(DIST, 'js');
+  const { metafile } = await esbuild.build({
+    entryPoints: { bundle: path.join(SRC_JS, 'main.js') },
     bundle: true,
-    format: 'iife',
-    globalName: 'AK',
-    outfile: path.join(DIST, 'js', 'bundle.js'),
-    splitting: false,
+    format: 'esm',
+    outdir: jsDir,
+    splitting: true,
+    chunkNames: 'chunks/[name]-[hash]',
+    metafile: true,
     target: 'es2020',
     minify: true,
     sourcemap: false,
     drop: ['console'],
-    external: ['virtual-timeline.js'],
     logLevel: 'info',
   });
+
+  // Only prune files in our generated chunk directory, after a successful build.
+  const outputs = new Set(Object.keys(metafile.outputs).map(name => path.resolve(name)));
+  const chunks = path.join(jsDir, 'chunks');
+  for (const file of fs.readdirSync(chunks, { withFileTypes: true })) {
+    if (!file.isFile() || !/^[\w-]+-[A-Z0-9]{8}\.js$/.test(file.name)) continue;
+    const fullPath = path.join(chunks, file.name);
+    if (!outputs.has(fullPath)) fs.unlinkSync(fullPath);
+  }
 
   // Bundle star-map-entry.js → star-map-3d.js (star map page only, includes Three.js)
   await esbuild.build({
@@ -120,12 +131,16 @@ async function buildJS() {
 }
 
 async function buildCSS() {
-  console.log('[build] Copying CSS...');
+  console.log('[build] Minifying CSS...');
   fs.mkdirSync(path.join(DIST, 'css'), { recursive: true });
   const cssDir = path.join(__dirname, 'src', 'css');
   const files = fs.readdirSync(cssDir).filter(f => f.endsWith('.css'));
   for (const f of files) {
-    fs.copyFileSync(path.join(cssDir, f), path.join(DIST, 'css', f));
+    const source = fs.readFileSync(path.join(cssDir, f), 'utf8');
+    const { code } = await esbuild.transform(source, {
+      loader: 'css', sourcefile: f, minify: true, charset: 'utf8', target: 'es2020',
+    });
+    fs.writeFileSync(path.join(DIST, 'css', f), code);
   }
 }
 
@@ -262,7 +277,7 @@ async function main() {
   }
   console.log('');
 
-  // Step 2: Copy CSS
+  // Step 2: Minify shared stylesheets
   await buildCSS();
 
   // Keep the reviewed B4 and B5 previews public; remove every older throwaway prototype.

@@ -1,17 +1,6 @@
-import { BackgroundManager } from './background-manager.js';
-import { initNav } from './nav.js';
-import { ANIM } from './anim-tokens.js';
 import { legacyWh40kDestination } from './wh40k-routing.js';
 
 let interactionController = null;
-
-function dismissPortalOverlay() {
-  const overlay = document.getElementById('portal-arrival');
-  if (!overlay) return;
-  overlay.style.opacity = '0';
-  overlay.style.pointerEvents = 'none';
-  overlay.style.transition = `opacity ${ANIM.duration.normal}ms ${ANIM.easing.out}`;
-}
 
 function replaceQuery(key, value) {
   const url = new URL(location.href);
@@ -22,7 +11,7 @@ function replaceQuery(key, value) {
     url.searchParams.delete(key);
     url.hash = '';
   }
-  history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+  history.replaceState(history.state, '', `${url.pathname}${url.search}${url.hash}`);
 }
 
 function listen(node, type, handler) {
@@ -34,6 +23,8 @@ function initFactionIndex() {
   const filters = [...document.querySelectorAll('[data-faction-filter]')];
 
   function filter(group) {
+    const open = cards.find(card => card.id === location.hash.slice(1));
+    if (open && group !== 'all' && open.dataset.factionGroup !== group) replaceQuery('faction', '');
     for (const card of cards) card.hidden = group !== 'all' && card.dataset.factionGroup !== group;
     for (const button of filters) {
       const active = button.dataset.factionFilter === group;
@@ -56,65 +47,67 @@ function initFactionIndex() {
     });
   }
 
-  const requested = new URLSearchParams(location.search).get('faction');
-  const target = requested && document.querySelector(`[data-faction-id="${CSS.escape(requested)}"]`);
-  target?.querySelector('[data-faction-toggle]')?.click();
-  target?.scrollIntoView({ block: 'center' });
+  function openRequested(requested) {
+    const target = cards.find(card => card.dataset.factionId === requested);
+    if (!target) return;
+    if (target.hidden) filter('all');
+    if (!target.classList.contains('is-open')) target.querySelector('[data-faction-toggle]').click();
+    target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  openRequested(new URLSearchParams(location.search).get('faction') || location.hash.slice(1));
+  listen(window, 'hashchange', () => openRequested(location.hash.slice(1)));
 }
 
 function initWarZones() {
   const cards = [...document.querySelectorAll('[data-zone-id]')];
   const points = [...document.querySelectorAll('.wh-zone-point')];
 
-  function select(zoneId, scroll = true) {
+  const status = document.querySelector('.wh-map-status');
+  const current = () => points.find(point => point.classList.contains('is-active'));
+  function label(point) {
+    if (status) status.textContent = point?.getAttribute('aria-label') || '选择战区';
+  }
+
+  function select(zoneId, { reveal = false, focus = false } = {}) {
     const target = cards.find(card => card.dataset.zoneId === zoneId);
-    if (!target) return;
+    if (zoneId && !target) return;
     for (const card of cards) {
       const active = card === target;
       card.classList.toggle('is-active', active);
-      const source = card.querySelector('.wh-zone-source');
-      if (source) source.hidden = !active;
-      card.querySelector('.wh-zone-trigger')?.setAttribute('aria-expanded', String(active));
+      card.querySelector('.wh-zone-source').hidden = !active;
+      card.querySelector('.wh-zone-trigger').setAttribute('aria-expanded', String(active));
     }
-    for (const point of points) point.classList.toggle('is-active', point.dataset.zoneTarget === zoneId);
+    for (const point of points) {
+      const active = point.dataset.zoneTarget === zoneId;
+      point.classList.toggle('is-active', active);
+      point.setAttribute('aria-pressed', String(active));
+    }
+    label(current());
     replaceQuery('zone', zoneId);
-    if (scroll) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (focus) target?.querySelector('.wh-zone-trigger').focus({ preventScroll: true });
+    if (reveal) target?.scrollIntoView({ block: 'start', behavior: focus ? 'auto' : 'instant' });
   }
 
-  for (const trigger of document.querySelectorAll('[data-zone-target]')) {
-    listen(trigger, 'click', () => select(trigger.dataset.zoneTarget, !trigger.classList.contains('wh-zone-trigger')));
+  for (const point of points) {
+    listen(point, 'click', () => select(point.dataset.zoneTarget, { reveal: true, focus: true }));
+    for (const type of ['pointerenter', 'focus']) listen(point, type, () => label(point));
+    for (const type of ['pointerleave', 'blur']) listen(point, type, () => label(current()));
   }
-  const requested = new URLSearchParams(location.search).get('zone');
-  if (requested) select(requested, false);
-}
-
-async function connectCanonicalArchive(pageType) {
-  if (pageType !== 'wh40k-factions' && pageType !== 'wh40k-war-zones') return;
-  try {
-    const [{ loadWorldData }, { createWh40kArchive }] = await Promise.all([
-      import('./data-loader.js'),
-      import('./wh40k-archive.js'),
-    ]);
-    const archive = createWh40kArchive(await loadWorldData('wh40k'));
-    const isFactionPage = pageType === 'wh40k-factions';
-    const snapshot = archive.explore({ lens: isFactionPage ? 'faction' : 'war-zones' });
-    const entries = isFactionPage ? snapshot.factions : snapshot.warZones;
-    const selector = isFactionPage ? '[data-faction-id]' : '[data-zone-id]';
-    const key = isFactionPage ? 'factionId' : 'zoneId';
-    const nodes = new Map(
-      [...document.querySelectorAll(selector)].map(node => [node.dataset[key], node]),
-    );
-
-    if (nodes.size !== entries.length || entries.some(entry => !nodes.has(entry.id))) {
-      throw new Error('Published catalog and canonical archive are out of sync');
-    }
-    for (const entry of entries) {
-      nodes.get(entry.id).dataset.recordCount = String(entry.records.length);
-    }
-    document.body.dataset.archiveState = 'ready';
-  } catch (_error) {
-    document.body.dataset.archiveState = 'degraded';
+  for (const card of cards) {
+    listen(card.querySelector('.wh-zone-trigger'), 'click', () => {
+      select(card.classList.contains('is-active') ? '' : card.dataset.zoneId);
+    });
+    listen(card.querySelector('.wh-return-map'), 'click', event => {
+      event.preventDefault();
+      const point = current();
+      point?.focus({ preventScroll: true });
+      document.getElementById('war-map').scrollIntoView({ block: 'start' });
+    });
   }
+
+  const requested = new URLSearchParams(location.search).get('zone') || location.hash.slice(1);
+  if (requested) select(requested, { reveal: true });
+  listen(window, 'hashchange', () => select(location.hash.slice(1), { reveal: true }));
 }
 
 export function destroyWh40kEntry() {
@@ -134,12 +127,6 @@ export function initWh40kEntry() {
     return null;
   }
 
-  BackgroundManager.init('bg-canvas', 'bg-video', 'bg-image');
-  BackgroundManager.switchTo('wh40k');
-  initNav();
-  dismissPortalOverlay();
-
   if (pageType === 'wh40k-factions') initFactionIndex();
   if (pageType === 'wh40k-war-zones') initWarZones();
-  return connectCanonicalArchive(pageType);
 }

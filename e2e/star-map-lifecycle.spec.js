@@ -64,6 +64,9 @@ test('reduced motion repaints after drag, zoom and resize, then settles', async 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/.ats/');
   await expect.poll(() => paints(page)).toBeGreaterThan(0);
+  // The overview leaves wheel scrolling to the page. Expand to use wheel zoom.
+  await page.locator('#map-expand').click();
+  await expect(page.locator('#map-expand')).toHaveAttribute('aria-pressed', 'true');
   const initial = await settled(page);
   const before = await page.locator('#marker-arknights').evaluate(el => el.style.left);
   const size = page.viewportSize();
@@ -195,3 +198,15 @@ test(`interaction failure releases the scene (cleanup throws: ${cleanupThrows})`
   await expect(page).toHaveURL(/\/ff14\.html$/);
 });
 }
+
+test('an offscreen chart stops rendering until it is visible again', async ({ page, isMobile }) => {
+  await page.setViewportSize({ width: isMobile ? 390 : 1280, height: 560 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/.ats/');
+  await expect.poll(() => paints(page)).toBeGreaterThan(3);
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  await expect(page.locator('#star-map')).not.toBeInViewport();
+  const stopped = await settled(page);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect.poll(() => paints(page)).toBeGreaterThan(stopped + 2);
+});

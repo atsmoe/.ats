@@ -1,0 +1,165 @@
+/* Shared frame, different light and typography for each archive. */
+:is(.terra-world, .wh-portal, .ff-portal) {
+  --folio: min(var(--frame), 100% - 2 * var(--gutter));
+  --folio-gap: clamp(54px, 6vw, 96px);
+  --cover-shade: 8 13 20;
+}
+.terra-world { --cover-shade: 14 13 12; }
+.wh-portal { --cover-shade: 16 9 10; }
+.ff-portal { --cover-shade: 5 13 32; --ff-section-y: var(--folio-gap); }
+.world-cover {
+  position: relative;
+  isolation: isolate;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--porcelain);
+  background: rgb(var(--cover-shade));
+}
+.world-cover .landscape { z-index: -2; object-position: 64% 38%; }
+.world-cover[data-system="ff14"] .landscape { object-position: 64% 30%; }
+.world-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgb(var(--cover-shade) / 94%), rgb(var(--cover-shade) / 62%) 34%, transparent 73%),
+    linear-gradient(0deg, rgb(var(--cover-shade) / 79%), transparent 45%);
+}
+.world-cover > .frame {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 36px;
+  min-height: clamp(414px, min(36vw, 56vh), 610px);
+  padding-block: clamp(50px, 5.2vw, 82px) clamp(40px, 4.5vw, 78px);
+}
+.cover-text { width: min(58%, 620px); text-shadow: 0 1px 8px rgb(0 0 0 / 56%); }
+.cover-meta { display: flex; align-items: center; gap: 16px; font-size: 16px; line-height: 1.6; letter-spacing: .14em; color: var(--tint); }
+.cover-serial, .cover-english { font: 500 14px/1.6 var(--font-display); letter-spacing: .2em; text-transform: uppercase; }
+.cover-serial { display: flex; align-items: center; gap: 12px; }
+.cover-serial::after { content: ""; width: 35px; height: 1px; background: currentColor; opacity: .7; }
+.cover-meta, .world-cover h1 { text-wrap: balance; }
+.world-cover h1 {
+  font: 600 clamp(54px, 5.7vw, 96px)/1.22 var(--font-serif);
+  letter-spacing: .095em;
+  margin: 14px 0 18px -.04em;
+}
+.terra-world .world-cover h1 { font-family: var(--font-sans); font-weight: 700; letter-spacing: .06em; }
+.terra-world :is(.cover-serial, .cover-english) { font-family: var(--font-code); }
+.wh-portal .world-cover h1 { font-weight: 800; }
+.ff-portal .world-cover h1 { color: #effbff; text-shadow: 0 0 30px #7acaf64f; }
+.cover-text p { max-width: 32em; color: #edf0f5; font: 400 clamp(1rem, 1.2vw, 1.15rem)/1.9 var(--font-sans); letter-spacing: .045em; text-wrap: pretty; }
+.cover-paths {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px clamp(18px, 2vw, 34px);
+  margin-top: 30px;
+}
+.world-cover .cover-paths a {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  color: var(--porcelain);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: .05em;
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+.world-cover .cover-paths a:is(:hover, :focus-visible) { color: var(--tint); text-decoration: underline; text-underline-offset: 6px; }
+.world-cover .cover-paths a:first-child {
+  color: var(--ink);
+  text-shadow: none;
+  font-weight: 600;
+  padding: 0 22px;
+  background: var(--tint);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+.world-cover .cover-paths a:first-child:is(:hover, :focus-visible) { background: var(--porcelain); }
+.world-cover .cover-spotlight {
+  flex: none;
+  align-self: flex-end;
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: 5px 0 5px 20px;
+  border-left: 1px solid var(--tint);
+  text-decoration: none;
+  text-shadow: 0 2px 7px #020509;
+  color: inherit;
+}
+.cover-spotlight span { color: var(--tint); letter-spacing: .09em; font-size: .875rem; }
+.cover-spotlight span .glyph { margin-right: 10px; }
+.cover-spotlight strong { font: 600 clamp(1.1rem, 1.5vw, 1.55rem)/1.45 var(--font-serif); letter-spacing: .055em; }
+.cover-spotlight strong .glyph { margin-left: 22px; }
+.cover-spotlight:is(:hover, :focus-visible) strong { color: var(--tint); }
+
+:is(.terra-world, .wh-portal, .ff-portal) .reading-entrance {
+  width: var(--folio);
+  margin: clamp(34px, 4vw, 62px) auto 0;
+  --reading-pad: clamp(20px, 2.2vw, 36px);
+  --reading-muted: #bbc0ca;
+}
+.reading-entrance h2 { font-size: clamp(1.44rem, 2.1vw, 2.12rem); margin-bottom: 22px; letter-spacing: .045em; }
+.reading-paths > a {
+  border: 1px solid var(--reading-rule);
+  border-radius: 6px;
+  background: linear-gradient(118deg, color-mix(in srgb, var(--reading-accent) 5%, var(--reading-surface)), var(--reading-surface));
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+.reading-paths > a:is(:hover, :focus-visible) {
+  border-color: var(--reading-accent);
+  box-shadow: inset 0 0 32px color-mix(in srgb, var(--reading-accent) 8%, transparent);
+}
+.reading-paths .reading-kicker { display: flex; align-items: center; justify-content: space-between; font-size: .91rem; }
+.reading-paths strong { font: 600 clamp(1.25rem, 1.6vw, 1.64rem)/1.45 var(--font-serif); }
+.reading-paths p { font-size: max(.96rem, var(--site-min-font-size)); text-wrap: pretty; }
+.reading-coverage { padding: 12px 0; border: none; border-bottom: 1px solid var(--hairline); font-size: .94rem; color: var(--reading-muted); }
+.reading-coverage summary { min-height: 44px; }
+.reading-coverage p, .reading-coverage ul { max-width: 64rem; margin: 5px 0 16px; }
+.reading-highlights { font-size: .94rem; }
+.reading-entrance .reading-highlights a, .terra-world .atlas-queries a { text-decoration: none; color: var(--reading-accent, var(--ark-amber)); }
+.reading-entrance .reading-highlights a:hover, .terra-world .atlas-queries a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.reading-entrance :is(summary, a, button, input), #imperium-nihilus, #ff-archive-boundary { scroll-margin-top: calc(var(--nav-h) + 20px); }
+.terra-world .terra-secondary, .wh-portal .wh-situation, .wh-portal .wh-coverage, .ff-portal .ff-saga-boundary, .ff-portal .ff-archive-boundary { width: var(--folio); }
+.terra-world .terra-secondary, .wh-portal .wh-situation, .ff-portal .ff-saga-boundary { padding-top: var(--folio-gap); }
+.terra-world .terra-section-heading h2, .wh-portal .wh-section-heading h2, .ff-portal .ff-archive-boundary h2, .ff-portal .ff-saga-boundary > header h2 { font-size: clamp(1.6rem, 3vw, 2.8rem); line-height: 1.38; }
+.terra-world .atlas-queries { margin-top: 12px; font-size: .93rem; display: flex; flex-wrap: wrap; gap: 0 18px; }
+.terra-world .atlas-queries a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 1060px) {
+  .world-cover > .frame { gap: 24px; }
+  .cover-text { width: 64%; }
+  .cover-english { display: none; }
+  .cover-paths { gap: 6px 18px; }
+  .world-cover .cover-paths a { font-size: .94rem; letter-spacing: normal; gap: 8px; }
+  .world-cover .cover-paths a:first-child { padding-inline: 14px; }
+  .world-cover .cover-spotlight { padding-left: 12px; }
+  .cover-spotlight strong .glyph { margin-left: 10px; }
+}
+@media (max-width: 880px) {
+  .world-cover > .frame { display: block; }
+  .cover-text { width: min(80%, 500px); }
+  .world-cover .cover-spotlight { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px 20px; }
+  .cover-spotlight strong { font-size: 1.05rem; }
+  .reading-paths { grid-template-columns: 1fr; gap: 12px; }
+  .reading-paths > a { padding: 16px 20px; }
+  .reading-paths strong { margin-block: 3px; }
+}
+@media (max-width: 640px) {
+  .world-cover > .frame { padding-block: clamp(122px, 33vw, 196px) 26px; }
+  .world-cover .landscape { height: 70%; object-position: 70% 40%; }
+  .world-cover::after { background: linear-gradient(0deg, rgb(var(--cover-shade)) 30%, rgb(var(--cover-shade) / 68%) 57%, transparent 90%), linear-gradient(70deg, rgb(var(--cover-shade) / 75%), transparent 78%); }
+  .cover-text { width: 100%; }
+  .cover-meta { font-size: .94rem; gap: 12px; }
+  .world-cover h1 { font-size: clamp(42px, 11vw, 58px); margin-block: 8px 12px; }
+  .cover-text p { font-size: .95rem; line-height: 1.8; }
+  .cover-paths { margin-top: 18px; gap: 4px 22px; }
+  .world-cover .cover-paths a:first-child { justify-content: space-between; flex: 0 0 100%; padding-inline: 20px; }
+  .world-cover .cover-spotlight { border: 0; border-top: 1px solid var(--hairline); padding: 18px 0 0; margin-top: 10px; display: grid; }
+  .cover-spotlight strong { display: flex; align-items: center; justify-content: space-between; font-size: 1.22rem; }
+  .reading-highlights { display: grid; gap: 5px; }
+  .reading-highlights > a { min-height: 44px; align-content: center; }
+}

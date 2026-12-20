@@ -1,0 +1,80 @@
+/* Indexes have a shorter frontispiece so their controls stay near the fold. */
+.catalog-cover {
+  --cover-rgb: 12 12 16;
+  --title-light: var(--tint);
+  position: relative;
+  isolation: isolate;
+  background: rgb(var(--cover-rgb));
+  color: var(--porcelain);
+  border-bottom: 1px solid var(--hairline);
+}
+.catalog-cover[data-system="wh40k"] { --cover-rgb: 14 10 11; --title-light: #ecc281; }
+.catalog-cover[data-system="ff14"] { --cover-rgb: 5 10 25; --title-light: #c1bcff; }
+.catalog-cover .landscape {
+  z-index: -2;
+  left: auto;
+  width: 70%;
+  object-position: 58% 45%;
+  mask-image: linear-gradient(90deg, transparent, #000 63%);
+}
+.catalog-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(var(--cover-rgb) / 97%) 25%, rgb(var(--cover-rgb) / 61%) 46%, transparent 69%),
+              linear-gradient(0deg, rgb(var(--cover-rgb) / 72%), transparent 36%);
+}
+.catalog-cover .frame { padding-block: clamp(14px, 1.6vw, 28px) clamp(26px, 2.4vw, 42px); }
+.catalog-cover .catalog-back, .catalog-cover .catalog-next {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 12px;
+  font: 500 .93rem/1.5 var(--font-sans);
+  letter-spacing: .08em;
+  color: var(--mist);
+  text-decoration: none;
+}
+.catalog-cover .catalog-next { color: var(--title-light); margin-top: 10px; }
+.catalog-cover a:is(:hover, :focus-visible) { color: var(--title-light); text-decoration: underline; text-underline-offset: .35em; }
+.catalog-kicker { margin-top: clamp(16px, 1.85vw, 28px); color: var(--tint); font: .83rem/1.5 var(--font-code); letter-spacing: .18em; }
+.catalog-cover h1 {
+  margin: 7px 0 10px -.03em;
+  letter-spacing: .08em;
+  font: 600 clamp(42px, 4.4vw, 76px)/1.26 var(--font-serif);
+}
+.catalog-cover[data-system="arknights"] h1 { font: 700 clamp(36px, 3.8vw, 64px)/1.35 var(--font-sans); letter-spacing: .035em; }
+.catalog-cover h1 span { color: var(--title-light); }
+.catalog-cover .frame > p {
+  margin: 0;
+  max-width: min(34rem, 58%);
+  color: #dae0e9;
+  font: 400 1rem/1.85 var(--font-sans);
+  letter-spacing: .045em;
+  text-wrap: pretty;
+  text-shadow: 0 1px 5px #020408;
+}
+.catalog-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 22px;
+  margin-top: 18px;
+  font: 400 .875rem/1.6 var(--font-sans);
+  color: #bcc8dc;
+}
+@media (max-width: 740px) {
+  .catalog-cover .landscape { width: 100%; height: 85%; object-position: 66% 40%; mask-image: none; }
+  .catalog-cover::before {
+    background: linear-gradient(0deg, rgb(var(--cover-rgb)) 15%, rgb(var(--cover-rgb) / 86%) 42%, transparent 83%),
+                linear-gradient(90deg, rgb(var(--cover-rgb) / 81%) 8%, transparent 90%);
+  }
+  .catalog-cover .frame { padding-block: 10px 22px; }
+  .catalog-kicker { margin-top: clamp(42px, 12vw, 80px); font-size: .75rem; }
+  .catalog-cover h1 { font-size: clamp(38px, 10.4vw, 52px); }
+  .catalog-cover[data-system="arknights"] h1 { font-size: clamp(30px, 8.4vw, 44px); }
+  .catalog-cover h1, .catalog-kicker { text-shadow: 0 2px 8px #030609; }
+  .catalog-cover .frame > p { max-width: none; font-size: .95rem; }
+  .catalog-meta { margin-top: 12px; gap: 6px 14px; font-size: .82rem; }
+}

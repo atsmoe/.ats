@@ -1,0 +1,18 @@
+{% from "graphics.njk" import landscape, icon with context %}
+{% macro topicCard(topic, compact = false) %}
+<a class="{% if compact %}terra-is-preview-card{% else %}is-index-card{% endif %} topic-card" href="./arknights-is-{{ topic.slug }}.html" data-context="{{ topic.id }}" data-theme="{{ topic.slug }}">
+  <div class="topic-scene">
+    {{ landscape(topic.slug, '(max-width: 720px) 92vw, (max-width: 1080px) 46vw, 31vw', 'auto', true) }}
+    <span class="is-index-number">IS-0{{ topic.order }}</span>
+    {% if topic.status === "updating" %}<span class="is-index-state">核验中</span>{% endif %}
+  </div>
+  <div class="topic-card-body">
+    <strong>{{ topic.name }}</strong>
+    {% if not compact %}<p>{{ topic.synopsis }}</p>{% endif %}
+    <div>
+      <span class="is-index-runtime-meta">{{ topic.endings | length }} 个结局{% if not compact %} · 核验 {{ topic.lastReviewedAt }}{% endif %}</span>
+      {{ icon('arrow', 18) }}
+    </div>
+  </div>
+</a>
+{% endmacro %}

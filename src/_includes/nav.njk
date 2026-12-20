@@ -1,43 +1,58 @@
+{% from "graphics.njk" import icon %}
+{% macro worldLinks(markCurrent = true) %}
+  {% for world in site.worldList %}
+  <a href="./{{ world.page }}" data-system="{{ world.id }}" class="nav-worlds-item{% if markCurrent and worldId === world.id %} active{% endif %}"{% if markCurrent and worldId === world.id %} aria-current="page"{% endif %}>
+    <span>{{ world.name }}</span><small aria-hidden="true">{{ world.region }}</small>
+  </a>
+  {% endfor %}
+{% endmacro %}
+{% macro navLink(path, text, symbol = '') %}
+  <a href="./{{ path }}.html" class="nav-{{ path }}{% if page.fileSlug === path %} active{% endif %}"{% if page.fileSlug === path %} aria-current="page"{% endif %}>
+    {% if symbol %}{{ icon(symbol, 18) }}{% endif %}<span>{{ text }}</span>
+  </a>
+{% endmacro %}
 <nav id="nav" aria-label="主导航">
-  <div class="nav-left">
-    <a href="./index.html" class="nav-brand{% if pageType === 'star-map' %} active{% endif %}"{% if pageType === 'star-map' %} aria-current="page"{% endif %}>群 星 之 间</a>
-
-    <div class="nav-worlds-dropdown nav-worlds-dropdown--desktop">
-      <button type="button" class="nav-worlds-trigger" aria-expanded="false" aria-controls="nav-worlds-menu">世界 <span class="arrow" aria-hidden="true">▾</span></button>
-      <div id="nav-worlds-menu" class="nav-worlds-menu">
-        {% for world in site.worldList %}
-        <a href="./{{ world.page }}" class="nav-worlds-item{% if worldId === world.id %} active{% endif %}"{% if worldId === world.id %} aria-current="page"{% endif %}>{{ world.name }}</a>
-        {% endfor %}
+  <a href="./index.html" class="nav-brand"{% if pageType === 'star-map' %} aria-current="page"{% endif %}>
+    <img src="./assets/compass.svg" alt="" width="38" height="38">群星之间
+  </a>
+  <a class="nav-map{% if pageType === 'star-map' %} active{% endif %}" href="./index.html">星图</a>
+  <div class="nav-worlds-dropdown nav-worlds-dropdown--desktop">
+    <button type="button" class="nav-worlds-trigger{% if worldId %} active{% endif %}" aria-expanded="false" aria-controls="nav-worlds-menu">
+      世界档案 {{ icon('down', 15) }}
+    </button>
+    <div id="nav-worlds-menu" class="nav-worlds-menu">{{ worldLinks() }}</div>
+  </div>
+  <div class="nav-links">
+    {{ navLink('search', '档案检索', 'search') }}
+    {{ navLink('library', '我的阅读', 'bookmark') }}
+    {{ navLink('changelog', '更新日志') }}
+    {{ navLink('about', '关于') }}
+  </div>
+  <details class="nav-fallback">
+    <summary aria-label="菜单"><span></span><span></span></summary>
+    <div>
+      {{ worldLinks(false) }}
+      <div class="nav-mobile-links">
+        <a href="./index.html">星图</a>
+        <a href="./changelog.html">更新日志</a>
+        <a href="./about.html">关于</a>
       </div>
     </div>
-  </div>
-
-  <div class="nav-links">
-    <a href="./search.html" class="{% if pageType === 'search' %}active{% endif %}"{% if pageType === 'search' %} aria-current="page"{% endif %}>档案检索</a>
-    <a href="./changelog.html" class="{% if title === '更新日志' %}active{% endif %}"{% if title === '更新日志' %} aria-current="page"{% endif %}>更新日志</a>
-    <a href="./about.html" class="{% if title === '关于' %}active{% endif %}"{% if title === '关于' %} aria-current="page"{% endif %}>关于</a>
-  </div>
-
-  {# Hamburger toggle — visible on mobile only #}
-  <button class="nav-toggle" id="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="nav-mobile-menu">
-    <span class="nav-toggle-bar"></span>
-    <span class="nav-toggle-bar"></span>
-    <span class="nav-toggle-bar"></span>
+  </details>
+  <button class="nav-toggle" type="button" id="nav-toggle" aria-label="菜单" aria-expanded="false" aria-controls="nav-mobile-menu">
+    <span></span><span></span>
   </button>
 </nav>
 
-{# Mobile slide-in menu #}
 <div class="nav-mobile-menu" id="nav-mobile-menu" aria-hidden="true" inert>
-  <div class="nav-mobile-worlds">
-    <span class="nav-mobile-heading">世界</span>
-    {% for world in site.worldList %}
-    <a href="./{{ world.page }}" class="nav-worlds-item{% if worldId === world.id %} active{% endif %}"{% if worldId === world.id %} aria-current="page"{% endif %}>{{ world.name }}</a>
-    {% endfor %}
-  </div>
+  <span class="nav-mobile-heading">世界档案</span>
+  {{ worldLinks() }}
   <div class="nav-mobile-links">
-    <a href="./search.html" class="{% if pageType === 'search' %}active{% endif %}"{% if pageType === 'search' %} aria-current="page"{% endif %}>档案检索</a>
-    <a href="./changelog.html" class="{% if title === '更新日志' %}active{% endif %}"{% if title === '更新日志' %} aria-current="page"{% endif %}>更新日志</a>
-    <a href="./about.html" class="{% if title === '关于' %}active{% endif %}"{% if title === '关于' %} aria-current="page"{% endif %}>关于</a>
+    <a href="./index.html">星图</a>
+    {{ navLink('search', '档案检索') }}
+    {{ navLink('library', '我的阅读') }}
+    {{ navLink('changelog', '更新日志') }}
+    {{ navLink('about', '关于') }}
   </div>
 </div>
 <div class="nav-mobile-backdrop" id="nav-mobile-backdrop"></div>

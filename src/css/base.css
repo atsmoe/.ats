@@ -2,21 +2,38 @@
    CSS Custom Properties
    ============================================================ */
 :root {
-  --bg-deep: #080810;
-  --gold: #c9a050;
-  --gold-dim: #a08030;
-  --gold-bright: #f0d878;
-  --text: #e8dcc8;
-  --text-muted: #9a9078;
+  color-scheme: dark;
+  --bg-deep: #070d16;
+  --ink: #060d16;
+  --panel: #101b29;
+  --glass: rgba(7, 13, 22, .9);
+  --hairline: rgba(190, 209, 230, .18);
+  --champagne: #e8cc97;
+  --champagne-faint: rgba(232, 204, 151, .1);
+  --porcelain: #faf6ec;
+  --mist: #d1d8e2;
+  --quiet: #a1b0c3;
+  --terra: #fac177;
+  --rift: #ffa08e;
+  --aether: #9edcfe;
+  --gold: #dbbb7d;
+  --gold-dim: #bfab83;
+  --gold-bright: #ffe8b4;
+  --text: #ede8dc;
+  --text-muted: #abb6c7;
   --axis: #3a3020;
   --card-bg: rgba(20, 18, 10, 0.85);
   --card-border: rgba(201, 160, 80, 0.15);
   --ark-amber: #d4923a;
   --ark-blue: #4a5568;
-  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', 'NSimSun', 'FangSong', serif;
+  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', 'NSimSun', 'FangSong', serif;
   --font-sans: 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Microsoft JhengHei', 'Hiragino Sans GB', sans-serif;
   --site-min-font-size: 12px;
-  --nav-h: 56px;
+  --frame: 1520px;
+  --gutter: clamp(24px, 6vw, 112px);
+  --nav-h: 72px;
+  --font-display: 'Palatino Linotype', 'Book Antiqua', Georgia, var(--font-serif);
+  --font-code: 'SFMono-Regular', Consolas, monospace;
   --panel-w: 400px;
 
   /* Design tokens */
@@ -54,10 +71,27 @@
 }
 
 html { scroll-behavior: smooth; }
+@media (max-width: 768px) {
+  :root { --nav-h: 60px; --gutter: max(5vw, 18px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+}
+:where([data-system="arknights"]) { --tint: var(--terra); }
+:where([data-system="wh40k"]) { --tint: var(--rift); }
+:where([data-system="ff14"]) { --tint: var(--aether); }
+:where(a, button, input, summary, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 3px;
+}
+::selection { color: var(--ink); background: var(--champagne); }
+.glyph { flex: none; vertical-align: middle; }
+.frame { max-width: var(--frame); width: calc(100% - var(--gutter) * 2); margin-inline: auto; }
+.landscape { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.overline { color: var(--champagne); font: 500 13px/1.6 var(--font-display); letter-spacing: .25em; text-transform: uppercase; }
+.overline .glyph { margin-right: 12px; }
+
 
 body {
   font-family: var(--font-sans);
-  background: #060a14;
+  background: var(--bg-deep);
   color: var(--text);
   overflow-x: hidden;
   cursor: default;
@@ -71,7 +105,7 @@ body {
   background: #060a14;
   opacity: 1;
   pointer-events: all;
-  animation: portal-arrival-failsafe 300ms ease 4s forwards;
+  animation: portal-arrival-failsafe 300ms ease 1s forwards;
 }
 
 @keyframes portal-arrival-failsafe {
@@ -108,6 +142,28 @@ body {
 }
 
 #main-content { scroll-margin-top: var(--nav-h); }
+#archive-load-error:not([hidden]) {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 24px;
+  padding: calc(var(--nav-h) + 20px) var(--gutter) 18px;
+  color: var(--porcelain);
+  background: var(--panel);
+}
+#archive-load-error button {
+  font: inherit;
+  min-height: 44px;
+  padding-inline: 18px;
+  background: var(--champagne);
+  color: var(--ink);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
 #main-content:focus { outline: none; }
 
 /* Vignette overlay */
@@ -129,16 +185,10 @@ body::after {
   pointer-events: none;
 }
 
-/* Star-map page: canvas needs to receive OrbitControls events */
-#bg-canvas.interactive {
-  z-index: 50;
-  pointer-events: auto;
-}
-
 /* ============================================================
    Footer
    ============================================================ */
-footer {
+body > footer {
   position: relative; z-index: 20;
   padding: 40px 64px;
   border-top: 1px solid rgba(201,160,80,0.1);
@@ -166,21 +216,22 @@ footer {
 .footer-links a:hover { color: var(--gold); }
 .footer-credit {
   font-size: var(--site-min-font-size); line-height: 1.6;
-  color: rgba(201,160,80,0.25);
+  color: var(--quiet);
   letter-spacing: 1px;
   margin-top: 14px;
-  max-width: 520px; text-align: center;
+  max-width: 740px; margin-inline: auto; text-align: center;
 }
 .footer-credit a {
-  color: rgba(201,160,80,0.4);
-  text-decoration: none;
+  color: var(--mist);
+  text-decoration: underline;
+  text-underline-offset: .2em;
   transition: color var(--transition-fast);
 }
 .footer-credit a:hover { color: var(--gold-dim); }
 
 .footer-copy {
   font-size: var(--site-min-font-size); letter-spacing: 1px;
-  color: rgba(201,160,80,0.2);
+  color: var(--quiet);
   margin-top: 16px;
 }
 
@@ -194,10 +245,6 @@ footer {
     --safe-left: env(safe-area-inset-left);
     --safe-right: env(safe-area-inset-right);
   }
-  nav {
-    padding-left: calc(40px + var(--safe-left));
-    padding-right: calc(40px + var(--safe-right));
-  }
   .tl-container {
     padding-bottom: calc(200px + var(--safe-bottom));
   }
@@ -210,8 +257,10 @@ footer {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-property: none !important;
+    transition-duration: 0s !important;
   }
 
-  #portal-arrival { animation-delay: 1s !important; }
+  html { scroll-behavior: auto; }
+  #portal-arrival { animation-delay: 0s !important; }
 }

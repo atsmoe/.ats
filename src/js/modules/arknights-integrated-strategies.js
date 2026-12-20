@@ -1,12 +1,10 @@
-import {
-  getIntegratedStrategyHref,
-  getIntegratedStrategyTheme,
-} from './arknights-themes.js';
+import { getIntegratedStrategyTheme } from './arknights-themes.js';
 import { initEndingBookmarks } from './ending-bookmarks.js';
 import { initRecordShare } from './record-share.js';
 
 const SPOILER_STORAGE_KEY = 'ats:spoiler:arknights:v1';
 let topicController = null;
+let isolatedRegions = [];
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -45,14 +43,20 @@ function setSpoilerState(root, locked) {
   const content = root.querySelector('[data-topic-content]');
   const gate = root.querySelector('#ark-spoiler-gate');
   root.dataset.spoilerLocked = String(locked);
-  const backgroundRegions = [
-    document.getElementById('nav'),
-    document.getElementById('nav-mobile-menu'),
-    root.querySelector('.is-topic-masthead'),
-    content,
-    document.querySelector('footer'),
-  ].filter(Boolean);
-  for (const region of backgroundRegions) region.inert = locked;
+  if (locked) {
+    // The navigation drawer may already be inert; only undo changes we own.
+    isolatedRegions = [
+      document.getElementById('nav'),
+      document.getElementById('nav-mobile-menu'),
+      root.querySelector('.is-topic-masthead'),
+      content,
+      document.querySelector('footer'),
+    ].filter(node => node && !node.inert);
+    for (const region of isolatedRegions) region.inert = true;
+  } else {
+    for (const region of isolatedRegions) region.inert = false;
+    isolatedRegions = [];
+  }
   if (gate) {
     gate.hidden = !locked;
     gate.inert = !locked;
@@ -147,7 +151,7 @@ function createTopology(snapshot, theme, selectedId, onSelect, signal) {
   const section = element('section', `is-topology is-topology--${snapshot.context.topologyMode}`);
   section.appendChild(createSectionHeading('04 / ENDING PATHS', theme.topologyLabel, theme.topologyNote));
   const track = element('div', 'is-topology-track');
-  track.setAttribute('role', 'tablist');
+  track.setAttribute('role', 'group');
   track.setAttribute('aria-label', '结局路径图');
   const priorityByRecord = new Map(
     (snapshot.context.endingPriority?.items || []).map(item => [item.recordId, item]),
@@ -161,12 +165,9 @@ function createTopology(snapshot, theme, selectedId, onSelect, signal) {
     button.dataset.record = recordId;
     button.dataset.pathRank = String(priority?.priority ?? index);
     if (priority?.triggerMode) button.dataset.triggerMode = priority.triggerMode;
-    button.setAttribute('role', 'tab');
-    button.setAttribute('aria-selected', String(recordId === selectedId));
-    button.setAttribute(
-      'aria-label',
-      `${record.title}，优先级 P${priority?.priority ?? index}，关键条件：${priority?.routeKey || '默认路线'}`,
-    );
+    button.setAttribute('aria-controls', record.id);
+    button.setAttribute('aria-pressed', String(recordId === selectedId));
+    button.setAttribute('aria-description', 'P 为终局判定优先级，选择后跳到对应结局。');
     const meta = element('span', 'is-topology-node-meta');
     meta.append(
       element('span', 'is-topology-code', record.code || `0${index + 1}`),
@@ -351,7 +352,9 @@ function createEndingCard(record, index, selectedId, onSelect, signal, endingPri
     record.id === selectedId ? '当前记录' : '聚焦记录',
   );
   selectButton.type = 'button';
-  selectButton.setAttribute('aria-label', `选择结局记录：${record.title}`);
+  title.id = record.id + '-title';
+  selectButton.id = record.id + '-select';
+  selectButton.setAttribute('aria-labelledby', selectButton.id + ' ' + title.id);
   selectButton.setAttribute('aria-pressed', String(record.id === selectedId));
   selectButton.addEventListener(
     'click',
@@ -456,24 +459,46 @@ function createSources(snapshot) {
   return section;
 }
 
-export function initIntegratedStrategyIndex({ archive }) {
-  const root = document.querySelector('[data-is-index]');
-  if (!root || !archive) return null;
-  const snapshot = archive.explore({ lens: 'collection', contextId: 'if-integrated' });
-  for (const context of snapshot.contexts) {
-    const card = root.querySelector(`[data-context="${context.id}"]`);
-    const theme = getIntegratedStrategyTheme(context.id);
-    if (!card || !theme) continue;
-    card.dataset.theme = theme.slug;
-    card.href = getIntegratedStrategyHref(context.id);
-    let meta = card.querySelector('.is-index-runtime-meta');
-    if (!meta) {
-      meta = element('span', 'is-index-runtime-meta');
-      card.querySelector('i')?.before(meta);
+function mountSections(content, parts, signal) {
+  const nav = element('nav', 'topic-sections');
+  nav.setAttribute('aria-label', '专题目录');
+  const links = parts.map(([key, label, section]) => {
+    const heading = section.querySelector('h2');
+    heading.id = 'topic-' + key;
+    heading.tabIndex = -1;
+    const link = element('a', '', label);
+    link.href = '#' + heading.id;
+    nav.append(link);
+    return { link, heading };
+  });
+  content.replaceChildren(nav, ...parts.map(([, , section]) => section));
+
+  // Reading updates the highlighted section only. The URL stays shareable
+  // and ordinary links retain browser back/forward and copy-link behaviour.
+  let frame;
+  let current;
+  function update() {
+    frame = null;
+    const line = nav.getBoundingClientRect().bottom + 90;
+    let active = links[0].link;
+    for (const { link, heading } of links) {
+      if (heading.getBoundingClientRect().top > line) break;
+      active = link;
     }
-    meta.textContent = `${context.recordCount} 结局 / 核验 ${context.lastReviewedAt || '—'}`;
+    if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) active = links.at(-1).link;
+    if (active === current) return;
+    current?.removeAttribute('aria-current');
+    active.setAttribute('aria-current', 'location');
+    current = active;
   }
-  return snapshot;
+  function schedule() {
+    if (frame == null) frame = requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', schedule, { signal, passive: true });
+  window.addEventListener('resize', schedule, { signal });
+  signal.addEventListener('abort', () => cancelAnimationFrame(frame), { once: true });
+  schedule();
+  return () => links.find(({ heading }) => '#' + heading.id === location.hash)?.heading;
 }
 
 export function initIntegratedStrategyTopic({ archive, contextId }) {
@@ -505,7 +530,7 @@ export function initIntegratedStrategyTopic({ archive, contextId }) {
     content.querySelectorAll('[data-record]').forEach(node => {
       const selected = node.dataset.record === recordId;
       node.classList.toggle('active', selected);
-      if (node.getAttribute('role') === 'tab') node.setAttribute('aria-selected', String(selected));
+      if (node.classList.contains('is-topology-node')) node.setAttribute('aria-pressed', String(selected));
       const selectButton = node.querySelector?.('.is-ending-select');
       if (selectButton) {
         selectButton.setAttribute('aria-pressed', String(selected));
@@ -516,19 +541,19 @@ export function initIntegratedStrategyTopic({ archive, contextId }) {
     });
     writeRequestedRecord(recordId);
     const card = content.querySelector(`.is-ending-card[data-record="${recordId}"]`);
-    if (scroll) card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (scroll) card?.scrollIntoView({ behavior: 'auto', block: 'start' });
     if (focus) card?.querySelector('.is-ending-select')?.focus({ preventScroll: true });
   }
 
-  content.replaceChildren(
-    createOverview(snapshot, theme),
-    createPremise(snapshot),
-    createStoryBeats(snapshot),
-    createTopology(snapshot, theme, selectedId, updateSelection, signal),
-    createEndings(snapshot, selectedId, updateSelection, signal),
-    createRelations(snapshot, theme),
-    createSources(snapshot),
-  );
+  const requestedSection = mountSections(content, [
+    ['overview', '概览', createOverview(snapshot, theme)],
+    ['premise', '起点', createPremise(snapshot)],
+    ['story', '剧情', createStoryBeats(snapshot)],
+    ['paths', '路线', createTopology(snapshot, theme, selectedId, updateSelection, signal)],
+    ['endings', '结局', createEndings(snapshot, selectedId, updateSelection, signal)],
+    ['links', '关联', createRelations(snapshot, theme)],
+    ['sources', '来源', createSources(snapshot)],
+  ], signal);
   content.setAttribute('aria-busy', 'false');
   initEndingBookmarks({ root: content, records: snapshot.recordsById, signal });
   for (const card of content.querySelectorAll('.is-ending-card')) {
@@ -545,16 +570,17 @@ export function initIntegratedStrategyTopic({ archive, contextId }) {
     const requestedCard = ids.includes(requestedId)
       ? content.querySelector(`.is-ending-card[data-record="${requestedId}"]`)
       : null;
-    if (requestedCard) {
-      requestedCard.scrollIntoView({ behavior: 'instant', block: 'start' });
-      requestedCard.focus({ preventScroll: true });
+    const destination = requestedSection() || requestedCard;
+    if (destination) {
+      destination.scrollIntoView({ behavior: 'instant', block: 'start' });
+      destination.focus({ preventScroll: true });
     } else {
       const title = root.querySelector('#is-topic-title');
       title?.setAttribute('tabindex', '-1');
       title?.focus();
     }
   }
-  if (!initiallyLocked && ids.includes(new URLSearchParams(location.search).get('record'))) {
+  if (!initiallyLocked && (requestedSection() || ids.includes(new URLSearchParams(location.search).get('record')))) {
     requestAnimationFrame(() => { if (!signal.aborted) focusEntry(); });
   }
   root.querySelector('[data-spoiler-accept]')?.addEventListener(

@@ -11,68 +11,41 @@ cssFiles:
   - wh40k-world.css
   - responsive.css
   - reading-experience.css
+  - world-cover.css
 ---
 {% extends "base.njk" %}
+{% from "world-cover.njk" import worldCover with context %}
+{% from "graphics.njk" import icon %}
 
 {% block content %}
 <article class="wh-portal" id="wh40k-world" aria-labelledby="wh-world-title">
-  <header class="wh-galaxy-hero">
-    <div class="wh-galaxy-map" aria-hidden="true">
-      <svg viewBox="0 0 1200 760" role="img">
-        <defs>
-          <radialGradient id="wh-core"><stop stop-color="#e0c690" stop-opacity=".85"/><stop offset="1" stop-color="#755b33" stop-opacity="0"/></radialGradient>
-          <linearGradient id="wh-rift" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5e1720"/><stop offset=".48" stop-color="#d3a257"/><stop offset="1" stop-color="#3a1028"/></linearGradient>
-          <filter id="wh-blur"><feGaussianBlur stdDeviation="13"/></filter>
-        </defs>
-        <g class="wh-orbits">
-          <ellipse cx="600" cy="382" rx="490" ry="276"/><ellipse cx="600" cy="382" rx="390" ry="220"/>
-          <ellipse cx="600" cy="382" rx="280" ry="154"/><path d="M130 380H1070M600 92V670"/>
-        </g>
-        <g class="wh-stars">
-          <circle cx="228" cy="274" r="3"/><circle cx="314" cy="487" r="5"/><circle cx="406" cy="194" r="3"/>
-          <circle cx="508" cy="542" r="4"/><circle cx="702" cy="176" r="5"/><circle cx="782" cy="512" r="3"/>
-          <circle cx="914" cy="330" r="5"/><circle cx="1000" cy="466" r="3"/><circle cx="642" cy="408" r="7"/>
-        </g>
-        <path class="wh-rift-glow" d="M414 70C480 154 434 210 526 274S526 410 648 452 690 606 814 700"/>
-        <path class="wh-rift" d="M414 70C480 154 434 210 526 274S526 410 648 452 690 606 814 700"/>
-        <circle class="wh-terra-node" cx="642" cy="408" r="8"/>
-      </svg>
-      <span class="wh-map-label wh-map-label--sanctus">IMPERIUM SANCTUS</span>
-      <span class="wh-map-label wh-map-label--nihilus" id="imperium-nihilus">IMPERIUM NIHILUS</span>
-      <span class="wh-map-label wh-map-label--rift">CICATRIX MALEDICTUM</span>
-    </div>
-
-    <div class="wh-command-line" aria-label="银河档案状态">
-      <span><i></i> ASTROPATHIC LINK / DEGRADED</span>
-      <span>ATS // GALAXY-02</span>
-      <span>ARCHIVE {{ wh40k.archive.coverage.asOf }}</span>
-    </div>
-
-    <div class="wh-hero-copy">
-      <p class="wh-eyebrow">WARHAMMER 40,000 / FRACTURED GALAXY</p>
-      <h1 id="wh-world-title"><span>战锤 40,000</span>破碎银河</h1>
-      <p>大裂隙切断了大量航路与通讯，帝国暗面的消息尤其残缺。可按纪元、势力或战区查阅记录。</p>
-    </div>
-
-    <a class="wh-priority-signal" href="./wh40k-war-zones.html?zone=armageddon#armageddon">
-      <span>PRIORITY / OP-IMPERATOR</span>
-      <strong>阿米吉多顿再度燃烧</strong>
-      <p>亚瑞克回归，碎骨者的 Waaagh! 已把阿米吉多顿推入全面冲突。</p>
-      <i>打开最高优先级战区 →</i>
-    </a>
-  </header>
+  {% call worldCover(site.destination[worldId], 'wh-world-title') %}
+    <a class="wh-chronicle-launch" href="./wh40k-chronicle.html">阅读银河纪元{{ icon('arrow', 18) }}</a>
+  {% endcall %}
 
   {% include "reading-entrance.njk" %}
 
   <section class="wh-situation" aria-labelledby="wh-situation-title">
     <div class="wh-section-heading">
-      <span>GALACTIC DISPOSITION / M42</span>
+      <span>GALAXY / M42</span>
       <h2 id="wh-situation-title">裂隙两侧，战争仍在继续</h2>
     </div>
     <div class="wh-situation-grid">
-      <article><span>SANCTUS</span><h3>帝国圣域</h3><p>星炬仍可抵达，航路、战区与行政控制却无法保证安全。</p></article>
-      <article><span>GREAT RIFT</span><h3>大裂隙</h3><p>大裂隙切断航路与消息；同一事件在两侧可能留下不同后果。</p></article>
-      <article><span>NIHILUS</span><h3>帝国暗面</h3><p>当星炬不可见，距离与消息时效共同决定档案可信度。</p></article>
+      <article>
+        <span>SANCTUS</span><h3>帝国圣域</h3>
+        <p>星炬的光仍能照到这里，利维坦虫巢舰队的攻势却已迫使帝国在多个战区同时防御。</p>
+        <a href="./wh40k-war-zones.html?zone=fourth-tyrannic-war#fourth-tyrannic-war">第四次泰伦战争 →</a>
+      </article>
+      <article>
+        <span>GREAT RIFT</span><h3>大裂隙</h3>
+        <p>航路与消息一同中断，横跨裂隙的纳赫蒙德走廊成为各方争夺的咽喉。</p>
+        <a href="./wh40k-chronicle.html#wh-118">纳赫蒙德走廊再燃 →</a>
+      </article>
+      <article id="imperium-nihilus">
+        <span>NIHILUS</span><h3>帝国暗面</h3>
+        <p>在星炬照不到的边缘，钛帝国的第五次扩张球正向查尔纳斯推进。</p>
+        <a href="./wh40k-chronicle.html#wh-121">第五次扩张球 →</a>
+      </article>
     </div>
   </section>
 

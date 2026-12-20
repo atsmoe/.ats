@@ -76,7 +76,7 @@
 | 检测方式 | `window.innerWidth < 768` 或 `matchMedia('(max-width: 768px)')` |
 |----------|------|
 | 检测时机 | 模块 `init()` 时检测一次，`resize` 时 debounce 重新检测 |
-| Three.js 粒子数 | 桌面 150K / 移动 30K，`init()` 时决定，不动态切换 |
+| 正式星图粒子数 | 背景 18,000、每个星团 9,000。宽度不超过 700px 或可用的 deviceMemory 低于 4 时，初始化为 7,000 与 4,400。折叠时每个星团绘制 550 个点。 |
 | Canvas 2D 星数 | 桌面按 preset / 移动 × 0.6 |
 | backdrop-filter: blur | 移动端检测 `CSS.supports()`，不支持则 fallback 为 `rgba` 背景 |
 | 3D 倾斜卡片 | 移动端关闭 `mousemove` 监听 |
@@ -89,7 +89,8 @@
 | 先校验再生成内容 | 泰拉素材派生后运行 `validate-data.js --validate-only`，失败即停止；Eleventy 后再生成扁平数据与索引 |
 | 不做 file:// 兼容 | HTML 中不出现 inline JSON，所有数据走 fetch |
 | Three.js 精确版本 | `package.json` 中 `"three": "0.136.0"`，不加 `^` 或 `~` |
-| esbuild 入口 | `main.js` → `bundle.js`（世界页）；`star-map-entry.js` → `star-map-3d.js`（首页）；`archive-search-entry.js` → `archive-search.js`（检索页，按需加载 Pagefind）。B4/B5 维持各自独立预览入口 |
+| esbuild 入口 | 普通页面使用 `main.js` → `bundle.js` 和按需加载的 `js/chunks/`。正式首页、检索及 B4/B5 预览保持独立入口。只有使用检索时才加载 Pagefind。 |
+| 场景图 | 封面使用 `graphics.njk` 的响应式图片模板。三种宽度的文件与原始提示词见 [场景插画](ARTWORK.md)。 |
 | 产出检查 | build 后验证 `dist/data/event-index.json` 存在且非空 |
 
 ## 十、发布与日志规则
@@ -127,3 +128,4 @@
 | 2026-09-17 | V2.11.1 | OpenAI Codex | 明确后续常规更新只递增最后一位，中间位和首位须由用户明确指定调整；保留历史版本号。 | 落实用户“一般更新都用 x.x.几”的版本命名要求。 |
 | 2026-09-17 | V2.8.12 | OpenAI Codex | 按用户补充要求，将最近六次更新订正为 V2.8.7～V2.8.12，并允许有明确授权和对应记录的历史编号订正；上一条记录中的 V2.11.1 对应 V2.8.12。 | 同步近期版本命名，保留文档修改记录与 Git 历史。 |
 | 2026-09-17 | V2.8.24 | OpenAI Codex | 订正源数据校验时序，补充浏览器发布门禁、同产物发布和失败证据边界。 | 落实任务书 T01 / T06，避免只通过 Node 测试便进入部署。 |
+| 2026-12-20 | V2.8.26 | OpenAI Codex | 同步正式星图的粒子数量、按页拆包和封面资源约定。 | 保留旧链接与预览入口，降低非阅读页面的脚本开销。 |

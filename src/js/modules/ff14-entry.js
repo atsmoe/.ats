@@ -1,6 +1,3 @@
-import { BackgroundManager } from './background-manager.js';
-import { initNav } from './nav.js';
-import { ANIM } from './anim-tokens.js';
 import {
   ff14SelectionUrl,
   legacyFf14Destination,
@@ -8,14 +5,6 @@ import {
 } from './ff14-routing.js';
 
 let interactionController = null;
-
-function dismissPortalOverlay() {
-  const overlay = document.getElementById('portal-arrival');
-  if (!overlay) return;
-  overlay.style.opacity = '0';
-  overlay.style.pointerEvents = 'none';
-  overlay.style.transition = `opacity ${ANIM.duration.normal}ms ${ANIM.easing.out}`;
-}
 
 function listen(node, type, handler) {
   node.addEventListener(type, handler, { signal: interactionController.signal });
@@ -44,7 +33,19 @@ function initSelectableLens({
 
   const allowedIds = buttons.map(button => button.dataset[buttonDataKey]);
 
-  function select(selection, { updateUrl = true, focus = false } = {}) {
+  const picker = buttons[0].parentElement;
+  const reader = panels[0].parentElement;
+  const back = reader.querySelector('.ff-back-to-picker');
+  if (back) {
+    back.hidden = false;
+    listen(back, 'click', () => {
+      const active = buttons.find(button => button.tabIndex === 0);
+      active?.focus({ preventScroll: true });
+      active?.scrollIntoView({ block: 'center' });
+    });
+  }
+
+  function select(selection, { updateUrl = true, focus = false, reveal = false } = {}) {
     const targetIndex = allowedIds.indexOf(selection);
     if (targetIndex < 0) return;
 
@@ -58,12 +59,27 @@ function initSelectableLens({
       panel.hidden = panel.dataset[panelDataKey] !== selection;
     }
 
+    reader.scrollTop = 0;
     if (updateUrl) pushSelection(parameter, selection);
-    if (focus) buttons[targetIndex].focus();
+    const button = buttons[targetIndex];
+    if (focus) button.focus();
+    if (reveal) {
+      // On a single column layout the change can land several screens away.
+      // Keep the picker in place while stepping between items with arrow keys.
+      const panel = panels.find(node => !node.hidden);
+      const heading = panel.querySelector('h2');
+      if (back?.getClientRects().length) {
+        reader.scrollIntoView({ block: 'start', behavior: updateUrl ? 'auto' : 'instant' });
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      } else if (heading.getBoundingClientRect().bottom > innerHeight || !updateUrl) {
+        picker.scrollIntoView({ block: 'start', behavior: updateUrl ? 'auto' : 'instant' });
+      }
+    }
   }
 
   for (const [index, button] of buttons.entries()) {
-    listen(button, 'click', () => select(button.dataset[buttonDataKey]));
+    listen(button, 'click', () => select(button.dataset[buttonDataKey], { reveal: true }));
     listen(button, 'keydown', event => {
       if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
       const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
@@ -88,7 +104,8 @@ function initSelectableLens({
     parameter,
     allowedIds,
   );
-  select(initial, { updateUrl: false });
+  const requested = new URLSearchParams(location.search).get(parameter) || location.hash.slice(1);
+  select(initial, { updateUrl: false, reveal: initial === requested });
 
   listen(window, 'popstate', () => {
     const selection = resolveFf14Selection(
@@ -98,20 +115,6 @@ function initSelectableLens({
       allowedIds,
     );
     select(selection, { updateUrl: false, focus: false });
-  });
-}
-
-function initAetherParallax() {
-  const portal = document.querySelector('.ff-portal');
-  if (!portal || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  listen(portal, 'pointermove', event => {
-    const xRatio = Math.min(1, Math.max(0, event.clientX / window.innerWidth));
-    const yRatio = Math.min(1, Math.max(0, event.clientY / window.innerHeight));
-    portal.style.setProperty('--ff-pointer-x', `${(xRatio * 100).toFixed(2)}%`);
-    portal.style.setProperty('--ff-pointer-y', `${(yRatio * 100).toFixed(2)}%`);
-    portal.style.setProperty('--ff-shift-x', `${((xRatio - 0.5) * 24).toFixed(2)}px`);
-    portal.style.setProperty('--ff-shift-y', `${((yRatio - 0.5) * 16).toFixed(2)}px`);
   });
 }
 
@@ -133,12 +136,6 @@ export function initFf14Entry() {
     return;
   }
 
-  BackgroundManager.init('bg-canvas', 'bg-video', 'bg-image');
-  BackgroundManager.switchTo('ff14');
-  initNav();
-  dismissPortalOverlay();
-
-  if (pageType === 'ff14-home') initAetherParallax();
   if (pageType === 'ff14-reflections') {
     initSelectableLens({
       parameter: 'reflection',

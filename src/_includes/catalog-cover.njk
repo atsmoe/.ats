@@ -1,0 +1,14 @@
+{% from "graphics.njk" import landscape with context %}
+{% macro catalogCover(headingId, kicker, titleStart, titleEnd) %}
+  {% set world = site.destination[worldId] %}
+  <header class="catalog-cover" data-system="{{ world.id }}">
+    {{ landscape(catalogArt, '(max-width: 740px) 100vw, 70vw', 'high') }}
+    <div class="frame">
+      <a class="catalog-back" href="./{{ world.page }}"><span aria-hidden="true">←</span>{{ world.region }}</a>
+      <div class="catalog-kicker" lang="en">{{ kicker }}</div>
+      <h1 id="{{ headingId }}">{{ titleStart }}<span>{{ titleEnd }}</span></h1>
+      <p>{{ description }}</p>
+      {{ caller() }}
+    </div>
+  </header>
+{% endmacro %}

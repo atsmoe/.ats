@@ -1,3 +1,4 @@
+import { createChapterIndicator } from './reader-directory.js';
 import { getBranches } from './data-access.js';
 import { normalizeEventSources } from './event-sources.js';
 import { worldRecordHref } from './world-routing.js';
@@ -67,7 +68,7 @@ function renderRecord(record) {
     article.append(link);
     if (related.dateNote) article.append(element('p', 'reading-caution', related.dateNote));
     const navigation = element('nav', 'ark-reader-story-nav');
-    navigation.setAttribute('aria-label', `${related.story.title} · 故事内导航`);
+    navigation.setAttribute('aria-label', `${related.story.title} · 第 ${related.index + 1} 节 · 故事内导航`);
     navigation.append(element('p', 'reading-kicker', `故事进度 ${related.index + 1} / ${related.story.steps.length}`));
     for (const [step, direction] of [[related.previous, '上一节'], [related.next, '下一节']]) {
       if (!step) continue;
@@ -165,7 +166,7 @@ export async function initArknightsChronicle() {
   let currentEventId = null;
   let currentChapterIndex = 0;
   let currentRecordNode = null;
-  let currentIndexLink = null;
+  const indicator = createChapterIndicator(readerIndex.parentElement, signal);
   let scrollFrame = 0;
   let navigationFrame = 0;
   let isNavigating = false;
@@ -256,11 +257,7 @@ export async function initArknightsChronicle() {
     currentRecordNode?.classList.remove('is-current');
     currentRecordNode = recordNodeById.get(record.id) || null;
     currentRecordNode?.classList.add('is-current');
-    currentIndexLink?.classList.remove('is-current');
-    currentIndexLink?.removeAttribute('aria-current');
-    currentIndexLink = indexLinks[currentChapterIndex] || null;
-    currentIndexLink?.classList.add('is-current');
-    currentIndexLink?.setAttribute('aria-current', 'location');
+    indicator.select(indexLinks[currentChapterIndex]);
 
     context.innerHTML = '';
     context.append(

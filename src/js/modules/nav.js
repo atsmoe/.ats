@@ -137,6 +137,16 @@ export function initNav() {
 
   document.addEventListener('keydown', event => {
     if (!isPlainKey(event)) return;
+    if (event.key === '/' && !menuOpen && !worldsOpen && !event.shiftKey
+        && !event.target.closest('input, textarea, select, [contenteditable], [role="dialog"], dialog')
+        && !document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]:not([inert]):not([hidden]):not([aria-hidden="true"])')) {
+      const input = document.querySelector('#archive-query, #map-query');
+      if (input && !input.disabled && getComputedStyle(input).visibility !== 'hidden') {
+        event.preventDefault();
+        input.focus();
+        input.select();
+      }
+    }
     if (event.key === 'Escape' && (menuOpen || worldsOpen)) {
       event.preventDefault();
       if (menuOpen) closeMenu({ restoreFocus: true });

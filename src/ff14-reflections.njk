@@ -4,28 +4,28 @@ title: 最终幻想XIV · 镜界棱镜
 bodyClass: world-ff14 ff-reflections-page
 pageType: ff14-reflections
 worldId: ff14
+catalogArt: prism
+description: 一颗星球分裂成原初世界与十三个镜像世界。选择星盘上的世界，阅读它的命运。
 cssFiles:
   - base.css
   - nav.css
   - worlds.css
   - ff14-world.css
   - responsive.css
+  - catalog-cover.css
 ---
 {% extends "base.njk" %}
+{% from "catalog-cover.njk" import catalogCover with context %}
 
 {% block content %}
 <article class="ff-atlas" id="reflection-atlas" aria-labelledby="reflection-title">
-  <header class="ff-atlas-hero">
-    <a class="ff-backlink" href="./ff14.html">← ÆTHERIS / 水晶星海入口</a>
-    <p class="ff-eyebrow">FOURTEEN WORLDS / REFLECTION PRISM</p>
-    <h1 id="reflection-title">镜界<span>棱镜</span></h1>
-    <p>原初世界与十三个镜像世界构成这颗星球分裂后的十四个世界。选择一个世界查看已公开记录；尚无可靠资料的世界暂不展开。</p>
-    <div class="ff-atlas-legend">
+  {% call catalogCover('reflection-title', 'REFLECTION PRISM', '镜界', '棱镜') %}
+    <div class="catalog-meta ff-atlas-legend">
       <span><i class="is-source"></i>原初世界</span>
       <span><i class="is-recorded"></i>已有记录</span>
       <span><i class="is-quiet"></i>暂无独立记录</span>
     </div>
-  </header>
+  {% endcall %}
 
   <div class="ff-reflection-layout">
     <div class="ff-prism-map" role="group" aria-label="十四世界星盘">
@@ -47,6 +47,7 @@ cssFiles:
     </div>
 
     <div class="ff-reflection-panels" aria-live="polite">
+      <button class="ff-back-to-picker" type="button" hidden>↑ 返回十四世界星盘</button>
       {% for reflection in ff14Catalog.reflections %}
       <section class="ff-reflection-panel ff-reflection-panel--{{ reflection.tone }}"
         id="{{ reflection.id }}"

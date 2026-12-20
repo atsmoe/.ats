@@ -29,6 +29,18 @@ export function createReadingStore(storage, worldId) {
     // Keep this document's temporary choices if storage access has failed.
     if (available) preferences = normalizePreferences(saved);
   }
+  // Search shares spoiler preferences without opening a world's bookmarks.
+  const settings = {
+    preferences: () => ({ ...preferences }),
+    reloadPreferences,
+    savePreferences(value) {
+      reloadPreferences();
+      preferences = normalizePreferences({ ...preferences, ...value });
+      return write(preferenceKey, preferences);
+    },
+  };
+  if (!worldId) return settings;
+
   function normalizeBookmarks(saved) {
     return Array.isArray(saved) ? [...new Set(saved.filter(id => typeof id === 'string' && /^[\w-]{1,100}$/.test(id)))].slice(0, 30) : [];
   }
@@ -40,14 +52,8 @@ export function createReadingStore(storage, worldId) {
     if (available) bookmarks = normalizeBookmarks(saved);
   }
   return {
+    ...settings,
     get available() { return available; },
-    preferences: () => ({ ...preferences }),
-    reloadPreferences,
-    savePreferences(value) {
-      reloadPreferences();
-      preferences = normalizePreferences({ ...preferences, ...value });
-      return write(preferenceKey, preferences);
-    },
     bookmarks: () => [...bookmarks],
     reloadBookmarks,
     setBookmark(id, saved) {

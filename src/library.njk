@@ -1,0 +1,43 @@
+---
+permalink: ./library.html
+title: 我的阅读
+description: 在这台设备上继续上次的阅读，查看三个世界的编年位置和书签。
+bodyClass: archive-desk
+pageType: library
+cssFiles:
+  - base.css
+  - nav.css
+  - responsive.css
+  - reading-experience.css
+  - desk.css
+---
+{% extends "base.njk" %}
+{% from "graphics.njk" import landscape, icon with context %}
+
+{% block content %}
+<div class="desk frame">
+  <header class="desk-heading">
+    <p class="overline" lang="en">{{ icon('bookmark', 16) }}Reading list</p>
+    <h1>我的阅读</h1>
+    <p>阅读编年时会自动记下位置。你也可以在“阅读设置与书签”里标记喜欢的章节。</p>
+    <p>记录只保存在当前浏览器中。清除站点数据后，记录会一并删除。</p>
+  </header>
+  {% for world in site.worldList %}
+  {% set worldId = world.id %}
+  <section class="reading-entrance shelf" id="shelf-{{ world.id }}" data-system="{{ world.id }}" aria-labelledby="title-{{ world.id }}">
+    <div class="shelf-header">
+      <a class="shelf-cover" href="./{{ world.page }}">
+        {{ landscape(world.art, '(max-width: 620px) 100vw, 280px') }}
+        <h2 id="title-{{ world.id }}">{{ world.title }}</h2>
+      </a>
+      <div class="shelf-actions">
+        <a href="./{{ world.chroniclePage }}" data-reading-start>{{ icon('book') }}{{ world.chronicle }}{{ icon('arrow', 18) }}</a>
+        <p data-reading-empty hidden></p>
+        <noscript>启用 JavaScript 后可查看这台设备的阅读记录。</noscript>
+      </div>
+    </div>
+    {% include "reading-panel.njk" %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}
