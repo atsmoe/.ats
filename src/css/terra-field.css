@@ -1,0 +1,351 @@
+/* Terra field guides — paper story folders, exhibition and route checklists. */
+.world-arknights {
+  --field-accent: #ffc16b;
+  --field-ink: #241e18;
+  --field-black: #0e1013;
+  --field-slate: #171a1f;
+  --field-line: rgb(246 196 126 / .3);
+  --field-shade: rgb(10 11 14 / .92);
+  --field-panel: rgb(17 20 25 / .94);
+  --field-toner: rgb(63 47 28 / .13);
+  --field-stock: #e8dfcb;
+  --field-print: #784517;
+  --field-wash: rgb(241 172 82 / .1);
+}
+.world-arknights .story-dossiers { background: linear-gradient(110deg, var(--field-black), var(--ark-ink)); }
+.world-arknights .story-field {
+  display: grid;
+  grid-template-columns: minmax(314px,31%) minmax(0,1fr);
+  align-items: start;
+  gap: clamp(26px,4vw,72px);
+  padding-top: clamp(28px,3vw,54px);
+  max-width: 1400px;
+}
+.world-arknights .story-register { position: sticky; top: calc(var(--nav-h) + 16px); }
+.world-arknights .story-register header {
+  position: relative;
+  isolation: isolate;
+  padding: 18px 24px;
+  overflow: hidden;
+  color: var(--porcelain);
+  clip-path: polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%);
+}
+.world-arknights .story-register header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, var(--field-shade),transparent 88%), linear-gradient(0deg,var(--field-black),transparent);
+}
+.world-arknights .story-register .landscape { z-index: -2; object-position: 87%; }
+.world-arknights .story-register header a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  text-decoration: none; color: var(--field-accent); font-size: .92rem;
+}
+.world-arknights .story-register header a:hover { text-decoration: underline; }
+.world-arknights .story-register h1 { font: 720 clamp(2.2rem,3.1vw,3.7rem)/1.2 var(--font-sans); letter-spacing: .06em; margin: 16px 0; }
+.world-arknights .story-register h1 span { display: block; color: var(--field-accent); }
+.world-arknights .story-register header p { font: 1rem/1.8 var(--font-sans); text-wrap: pretty; }
+.world-arknights .story-directory {
+  display: grid; width: 100%; margin: 14px 0 0; gap: 4px; grid-template-columns: 1fr;
+}
+.world-arknights .story-directory > a {
+  display: grid; gap: 6px; padding: 14px 20px; border-top: none; border-left: 3px solid var(--ark-rule); border-radius: 0;
+  transition: background-color var(--transition-fast), border-color var(--transition-normal);
+}
+.world-arknights .story-directory strong { font: 540 1.02rem/1.6 var(--font-sans); }
+.world-arknights .story-directory > a[aria-current] { background: var(--field-wash); border-color: var(--field-accent); }
+.world-arknights .story-directory > a[aria-current] strong { color: var(--field-accent); }
+.world-arknights .story-directory-dates { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: .81rem; }
+.world-arknights .story-files { display: grid; gap: 36px; }
+.world-arknights .story-dossiers .story-dossier {
+  --folder-inset: clamp(20px,3vw,56px);
+  display: block;
+  width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0;
+  scroll-margin-top: calc(var(--nav-h) + 30px);
+  background:
+    linear-gradient(var(--field-toner) 1px, transparent 1px) 0 0 / 100% 40px,
+    linear-gradient(90deg, var(--field-toner) 1px, transparent 1px) 0 0 / 40px 100%,
+    var(--field-stock);
+  color: var(--field-ink);
+  clip-path: polygon(0 0,30% 0,calc(30% + 20px) 20px,100% 20px,100% 100%,0 100%);
+}
+.world-arknights .story-tab {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 32px var(--folder-inset) 16px; color: var(--field-print); font: 700 .94rem/1.5 var(--font-code);
+}
+.world-arknights .story-tab span:last-child { border: 1px solid; padding: 4px 10px; transform: rotate(2deg); font-size: .82rem; }
+.world-arknights .story-dossier > h2 { margin-inline: var(--folder-inset); color: var(--field-ink); font: 750 clamp(1.45rem,2.05vw,2.35rem)/1.55 var(--font-serif); text-wrap: pretty; }
+.world-arknights .story-dossier > p {
+  margin: 12px var(--folder-inset) 24px; font-size: 1.05rem; line-height: 1.9;
+  color: var(--field-ink); text-wrap: pretty;
+}
+.world-arknights .story-spoiler { background: var(--field-slate); margin: 0; color: var(--ark-paper); }
+.world-arknights .story-spoiler > summary {
+  padding: 16px var(--folder-inset);
+  background: var(--field-ink);
+  color: var(--field-accent);
+  border-left: 5px solid var(--field-accent);
+  font: 650 1rem/1.7 var(--font-sans);
+}
+.world-arknights .story-spoiler > summary::after {
+  content: ""; float: right; margin: 5px 0;
+  height: 16px; width: 65px;
+  background: repeating-linear-gradient(-54deg,var(--field-accent) 0 4px,transparent 4px 8px);
+  opacity: .64;
+}
+.world-arknights .story-spoiler summary:focus-visible { outline-offset: -3px; }
+.world-arknights .story-spoiler > p { margin: 0; padding: 18px var(--folder-inset); font-size: .95rem; }
+.world-arknights .story-waypoints:not([hidden]) {
+  display: flex; align-items: stretch;
+  background: var(--field-black); margin: 0; padding: 4px 10px;
+  position: sticky; top: var(--nav-h); z-index: 2;
+  border-block: 1px solid var(--ark-rule);
+}
+.world-arknights .story-waypoints button {
+  display: grid; position: relative; flex: 1; justify-items: center; align-items: center;
+  padding: 6px 0; gap: 2px; min-height: 48px;
+  background: transparent; border: 0; cursor: pointer;
+  color: var(--mist); font: .9rem/1.5 var(--font-sans);
+}
+.world-arknights .story-waypoints button::before {
+  content: ""; position: absolute; left: -30%; width: 60%; top: 17px; height: 1px; background: var(--field-line);
+}
+.world-arknights .story-waypoints button:first-child::before { display: none; }
+.world-arknights .story-waypoints button b { font-weight: 500; }
+.world-arknights .story-waypoints button span { color: var(--field-accent); font: 600 15px/1.4 var(--font-code); padding: 0 6px; }
+.world-arknights .story-waypoints button:is([aria-current],:hover) { color: var(--field-accent); }
+.world-arknights .story-waypoints button[aria-current] span { color: var(--field-black); background: var(--field-accent); }
+.world-arknights .story-sequence { padding: 12px var(--folder-inset) 28px; counter-reset: station; }
+.world-arknights .story-sequence > li {
+  position: relative; padding: 18px 0 20px 36px; margin: 0;
+  scroll-margin-top: calc(var(--nav-h) + 84px); counter-increment: station;
+  transition: border-color var(--transition-normal);
+}
+.world-arknights .story-sequence > li::before {
+  content: counter(station, decimal-leading-zero); position: absolute; top: 15px; left: -1px; transform: translateX(-50%);
+  font: 600 14px/30px var(--font-code); text-align: center; width: 30px;
+  background: var(--field-black); color: var(--field-accent); border: 1px solid var(--field-line);
+}
+.world-arknights .story-sequence > li.is-current { border-left-color: var(--field-accent); }
+.world-arknights .story-sequence > li.is-current::before { background: var(--field-accent); color: var(--field-black); }
+.world-arknights .story-sequence > li:focus-visible { outline: 1px solid var(--field-accent); outline-offset: 2px; }
+.world-arknights .story-sequence h3 { color: var(--porcelain); font-size: clamp(1.24rem,1.8vw,1.65rem); }
+.world-arknights .story-evidence { padding: 6px 18px; background: var(--field-black); font-size: .97rem; }
+.world-arknights .story-spoiler[open] > p, .world-arknights .story-evidence[open] > p { animation: terra-unfold var(--transition-normal); }
+@keyframes terra-unfold { from { transform: translateY(-7px); opacity: .25; } }
+@media (max-height: 850px) {
+  .world-arknights .story-register { position: static; }
+}
+@media (max-width: 875px) {
+  .world-arknights .story-field { grid-template-columns: minmax(0,1fr); }
+  .world-arknights .story-register { position: static; }
+  .world-arknights .story-register h1 span { display: inline; }
+  .world-arknights .story-register header { padding: 12px 18px; }
+  .world-arknights .story-directory { gap: 2px; margin-top: 6px; }
+  .world-arknights .story-directory > a { padding: 10px 14px; }
+  .world-arknights .story-directory .reading-kicker { display: none; }
+  .world-arknights .story-directory strong { font-size: .98rem; }
+  .world-arknights .story-files { gap: 28px; }
+  .world-arknights .story-dossier > p { font-size: 1rem; }
+}
+@media (max-width: 540px) {
+  .world-arknights .story-register h1 { font-size: 1.95rem; }
+  .world-arknights .story-spoiler > summary::after, .world-arknights .story-waypoints b { display: none; }
+  .world-arknights .story-waypoints button::before { width: 30%; left: -15%; top: 24px; }
+  .world-arknights .story-sequence { padding: 10px 16px 20px 24px; }
+  .world-arknights .story-sequence > li { padding-left: 24px; }
+  .world-arknights .story-sequence > li::before { width: 26px; line-height: 26px; }
+}
+
+/* Integrated Strategies — single full-size print or compact chronological list. */
+.world-arknights .is-index-hero { position: relative; padding-block: 18px 22px; }
+.world-arknights .is-index-hero h1 { font-size: clamp(2rem, 3.45vw, 3.9rem); margin: 4px 0 10px; }
+.world-arknights .is-index-hero .ark-backlink { margin-bottom: 10px; }
+.world-arknights .is-index-hero .terra-kicker { position: absolute; right: 0; top: 36px; color: var(--field-accent); }
+.world-arknights .is-console { margin-top: 24px; }
+.world-arknights .is-console[data-mode] { display: grid; gap: 18px; }
+.world-arknights .is-console[data-mode="exhibit"] { grid-template-columns: minmax(318px,29%) minmax(0,1fr); }
+.world-arknights .is-console [hidden] { display: none !important; }
+.world-arknights .is-mode { display: grid; grid-template-columns: 1fr 1fr; max-width: 370px; gap: 4px; }
+.world-arknights .is-console button {
+  font: 560 1rem/1.5 var(--font-sans); color: var(--mist); border: none; min-height: 46px;
+  background: var(--field-panel); cursor: pointer; transition: color var(--transition-fast), background-color var(--transition-normal);
+}
+.world-arknights .is-console button:hover { color: var(--field-accent); }
+.world-arknights .is-console .is-mode button[aria-pressed=true] { background: var(--field-accent); color: var(--field-ink); }
+.world-arknights .is-channels { display: grid; gap: 3px; margin-top: 14px; }
+.world-arknights .is-channels button {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center;
+  padding: 10px 16px; min-height: clamp(54px, 7svh, 78px);
+  border-left: 3px solid transparent;
+  text-align: left;
+}
+.world-arknights .is-channels button span { color: var(--field-accent); font: 500 1rem/1 var(--font-code); }
+.world-arknights .is-channels button strong { font-weight: 500; }
+.world-arknights .is-channels button small { color: var(--quiet); font-size: .82rem; }
+.world-arknights .is-channels button[aria-pressed="true"] {
+  background: linear-gradient(90deg, var(--field-wash), var(--field-panel));
+  border-color: var(--field-accent); color: var(--field-accent);
+}
+.world-arknights .is-console[data-mode] .is-topic-grid { margin: 0; grid-template-columns: minmax(0,1fr); gap: 8px; }
+.world-arknights .is-console[data-mode] .topic-card { border-radius: 0; }
+.world-arknights .is-console[data-mode="exhibit"] .topic-card {
+  display: grid;
+  align-items: end;
+  grid-template-columns: 1fr;
+  position: relative;
+  background: var(--field-black);
+  min-height: 378px;
+  animation: terra-contact var(--transition-slow);
+}
+@keyframes terra-contact { from { opacity: .5; clip-path: polygon(0 0,40% 0,30% 100%,0 100%); } to { opacity: 1; clip-path: polygon(0 0,110% 0,100% 100%,0 100%); } }
+.world-arknights .is-console[data-mode="exhibit"] .topic-scene {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; aspect-ratio: auto; padding: 26px;
+}
+.world-arknights .is-console[data-mode="exhibit"] .topic-scene::before {
+  background: linear-gradient(0deg, var(--field-black), transparent 72%), linear-gradient(140deg, var(--field-shade), transparent 26%);
+}
+.world-arknights .is-console[data-mode="exhibit"] .topic-scene .is-index-number { font-size: 1.1rem; }
+.world-arknights .is-console[data-mode="exhibit"] .topic-card-body {
+  padding: clamp(24px,3vw,52px); max-width: 48rem; background: transparent; gap: 12px;
+  text-shadow: 0 1px 6px var(--field-black);
+}
+.world-arknights .is-console[data-mode="exhibit"] .topic-card-body strong { font: 700 clamp(1.6rem,2.7vw,3.1rem)/1.4 var(--font-serif); }
+.world-arknights .is-console[data-mode="exhibit"] .topic-card-body p { font-size: 1.03rem; color: var(--porcelain); }
+.world-arknights .is-console[data-mode="exhibit"] .topic-card-body > div { margin-top: 8px; justify-content: start; }
+.world-arknights .is-console[data-mode="exhibit"] .topic-card-body > div::after { content: "进入专题"; font: 600 .98rem/1.5 var(--font-sans); order: 1; }
+.world-arknights .is-console[data-mode="exhibit"] .topic-card-body .glyph { order: 2; }
+.world-arknights .is-console[data-mode="list"] .topic-card { display: grid; grid-template-columns: 160px 1fr; align-items: stretch; }
+.world-arknights .is-console[data-mode="list"] .topic-scene { height: 100%; aspect-ratio: auto; padding: 14px; }
+.world-arknights .is-console[data-mode="list"] .topic-card-body { display: grid; grid-template-columns: minmax(215px,.7fr) 1.6fr minmax(175px,.5fr); align-items: center; gap: 20px; padding: 14px 20px; }
+.world-arknights .is-console[data-mode="list"] .topic-card-body > div { margin-top: 0; }
+.world-arknights .is-console[data-mode="list"] .topic-card-body strong { font-size: 1.22rem; }
+@media (max-width: 1100px) {
+  .world-arknights .is-console[data-mode="list"] .topic-card-body { grid-template-columns: 1fr; gap: 4px; }
+  .world-arknights .is-console[data-mode="list"] .topic-card-body p { display: none; }
+}
+@media (max-width: 870px) {
+  .world-arknights .is-console[data-mode="exhibit"] { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .world-arknights .is-mode { max-width: none; }
+  .world-arknights .is-channels { grid-template-columns: repeat(7,1fr); margin-top: 8px; }
+  .world-arknights .is-channels button { padding: 6px; display: block; min-height: 44px; text-align: center; border: 0; border-bottom: 2px solid transparent; }
+  .world-arknights .is-channels button strong { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .world-arknights .is-channels button small { display: none; }
+  .world-arknights .is-console[data-mode="exhibit"] .topic-card { min-height: clamp(350px,50svh,490px); }
+  .world-arknights .is-console[data-mode="exhibit"] .topic-card-body { padding: 20px; gap: 8px; }
+  .world-arknights .is-console[data-mode="exhibit"] .topic-card-body p { font-size: .96rem; }
+  .world-arknights .is-console[data-mode="exhibit"] .topic-scene { padding: 16px; }
+  .world-arknights .is-console[data-mode="exhibit"] .topic-card-body > div { flex-wrap: wrap; gap: 6px; }
+  .world-arknights .is-console[data-mode="exhibit"] .is-index-runtime-meta { flex-basis: 100%; }
+}
+@media (max-width: 620px) {
+  .world-arknights .is-index-hero .terra-kicker { display: none; }
+  .world-arknights .is-index-hero .ark-backlink { min-height: 36px; margin-bottom: 4px; }
+  .world-arknights .is-index-hero { padding-block: 10px 12px; }
+  .world-arknights .is-index-hero h1 { font-size: 8vw; }
+  .world-arknights .is-index-hero > p:not(.terra-kicker) { font-size: .94rem; }
+  .world-arknights .is-console { margin-top: 12px; }
+  .world-arknights .is-console[data-mode="list"] .topic-card { grid-template-columns: 24% 1fr; }
+  .world-arknights .is-console[data-mode="list"] .topic-card-body { padding: 10px; }
+  .world-arknights .is-console[data-mode="list"] .topic-card-body strong { font-size: 1.08rem; }
+  .world-arknights .is-console[data-mode="list"] .topic-scene { flex-direction: column; padding: 7px; }
+  .world-arknights .is-console[data-mode="list"] .is-index-number { font-size: 12px; }
+}
+
+/* Every ending is selectable after the spoiler checkpoint. */
+.world-arknights .is-topic[data-spoiler-locked="true"] .is-itinerary { visibility: hidden; }
+.world-arknights .is-itinerary {
+  position: absolute;
+  right: max(var(--gutter), (100vw - var(--frame)) / 2);
+  bottom: clamp(36px,4vw,72px);
+  width: min(32%, 444px);
+  background: var(--field-shade);
+  padding: 18px 20px 14px;
+  border-top: 2px solid var(--is-accent);
+  text-shadow: none;
+  clip-path: polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%);
+}
+.world-arknights .is-topic[data-spoiler-locked="false"] .is-itinerary { animation: terra-contact var(--transition-slow); }
+.world-arknights .is-itinerary h2 { color: var(--is-accent); font: 600 1rem/1.6 var(--font-sans); margin: 0 0 9px; }
+.world-arknights .is-itinerary button {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 46px;
+  color: var(--porcelain);
+  font: 500 1rem/1.5 var(--font-sans);
+  text-align: left;
+  padding-block: 7px;
+  border: none;
+  border-top: 1px solid var(--ark-rule);
+  background: transparent;
+  cursor: pointer;
+  transition: color var(--transition-fast),padding var(--transition-normal);
+}
+.world-arknights .is-itinerary button:is(:hover,:focus-visible) { color: var(--is-accent); padding-left: 8px; }
+.world-arknights .is-itinerary b { font-weight: 500; }
+.world-arknights .is-itinerary button span, .world-arknights .is-itinerary button small { font: .88rem/1.5 var(--font-code); color: var(--is-accent); }
+.world-arknights .is-itinerary > p { color: var(--mist); font-size: .85rem; margin: 8px 0 0; line-height: 1.75; }
+.world-arknights .is-route-guide { overflow: visible; }
+.world-arknights .is-route-guide[open] .is-route-body { animation: terra-unfold var(--transition-normal); }
+.world-arknights .is-run {
+  display: flex; flex-wrap: wrap; gap: 6px 16px;
+  padding: 6px 12px;
+  position: sticky; top: calc(var(--nav-h) + var(--topic-bar)); z-index: 2;
+  align-items: center;
+  color: var(--is-accent);
+  font: 600 1rem/1.5 var(--font-sans);
+  background: var(--field-black); border: 1px solid var(--ark-rule);
+  margin-bottom: 22px;
+}
+.world-arknights .is-run::after {
+  content: ""; width: 100%; height: 2px; background: var(--is-accent); position: absolute; left: 0; bottom: -1px;
+  clip-path: inset(0 calc(100% - var(--run)) 0 0); transition: clip-path var(--transition-slow);
+}
+.world-arknights .is-run-count { margin-right: auto; }
+.world-arknights .is-run button {
+  border: 0; background: none; color: var(--mist); min-height: 42px;
+  font: 500 .94rem/1.5 var(--font-sans); cursor: pointer;
+}
+.world-arknights .is-run button:hover { color: var(--is-accent); }
+.world-arknights .is-run button:disabled { cursor: default; color: var(--ark-muted); }
+.world-arknights .is-run-check {
+  width: fit-content; padding: 10px 14px; display: flex; align-items: center; gap: 12px;
+  font-size: 1rem; color: var(--is-accent); cursor: pointer;
+  min-height: 44px; margin-top: 16px; border: 1px solid var(--ark-rule);
+}
+.world-arknights .is-run-check:hover { border-color: var(--is-accent); }
+.world-arknights .is-run-check input { accent-color: var(--is-accent); cursor: pointer; width: 19px; height: 19px; }
+.world-arknights .is-route-step.is-checked {
+  background: color-mix(in srgb, var(--is-accent) 8%,var(--field-black));
+  border-color: color-mix(in srgb,var(--is-accent) 55%,transparent);
+}
+.world-arknights .is-route-step.is-checked .is-run-check { color: var(--field-black); background: var(--is-accent); }
+.world-arknights .is-route-step.is-checked input { accent-color: var(--field-black); }
+.world-arknights .is-route-step.is-checked::after { animation: terra-tag var(--transition-slow); }
+@keyframes terra-tag { from { transform: rotate(45deg) scale(2.2); } }
+.world-arknights .is-topic :is(.is-route-step,.is-route-state-grid,.is-route-final,.is-run-check input) { scroll-margin-top: calc(var(--nav-h) + var(--topic-bar) + 82px); }
+.world-arknights .is-topic :is(.is-run button,.is-itinerary button,.is-route-step,.is-route-summary,.is-route-state-grid,.is-route-final):focus-visible { outline: 2px solid var(--is-accent); outline-offset: 2px; }
+@media (min-width: 1041px) {
+  .world-arknights .is-topic-masthead > :is(h1,.is-topic-synopsis,.is-topic-status,.is-topic-kicker) { max-width: 55%; }
+  .world-arknights .is-topic-masthead h1 { font-size: clamp(2.35rem,3.95vw,4.8rem); }
+  .world-arknights .is-topic-masthead:has(.is-itinerary) { min-height: max(510px, min(39vw, 65vh)); }
+}
+@media (max-width: 1040px) {
+  .world-arknights .is-itinerary { position: relative; inset: auto; margin-top: 24px; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 18px; padding: 14px 18px; }
+  .world-arknights .is-itinerary :is(h2,p) { grid-column: 1 / -1; }
+  .world-arknights .is-topic-masthead .landscape { height: 72%; mask-image: linear-gradient(black 55%, transparent); }
+  .world-arknights .is-topic-masthead:has(.is-itinerary) { padding-bottom: 14px; }
+}
+@media (max-width: 680px) {
+  .world-arknights .is-topic-masthead::before { background: linear-gradient(0deg, var(--field-black) 30%, var(--field-shade) 57%, transparent 88%),linear-gradient(90deg, var(--field-shade), transparent 84%); }
+  .world-arknights .is-itinerary { grid-template-columns: 1fr; padding: 12px 16px; }
+  .world-arknights .is-itinerary h2 { margin: 0 0 6px; }
+  .world-arknights .is-itinerary button { min-height: 44px; font-size: .96rem; }
+  .world-arknights .is-topic .is-run { gap: 2px 12px; padding: 4px 8px; font-size: .86rem; line-height: 1.55; }
+  .world-arknights .is-run button { font-size: .85rem; }
+  .world-arknights .is-topic .is-route-body { padding: 16px 10px; }
+  .world-arknights .is-topic .is-route-guide { margin-inline: -10px; }
+  .world-arknights .is-topic .is-ending-card { padding-inline: 16px; }
+  .world-arknights .is-topic .is-route-step-details dd { font-size: .94rem; }
+}

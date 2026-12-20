@@ -4,6 +4,8 @@ import {
   resolveFf14Selection,
 } from './ff14-routing.js';
 
+import { ANIM } from './anim-tokens.js';
+
 let interactionController = null;
 
 function listen(node, type, handler) {
@@ -18,6 +20,157 @@ function pushSelection(parameter, value) {
     '',
     nextUrl,
   );
+}
+
+function initCrystal() {
+  const crystal = document.querySelector('.ff-echo-crystal');
+  if (!crystal) return;
+  const [featured, ...journeys] = document.querySelectorAll('.ff-echo-answer a');
+  if (!journeys.length) return;
+  const flare = crystal.querySelector('.ff-echo-flare');
+  const orbit = crystal.querySelector('.ff-echo-orbit');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  let current = featured;
+  let remaining = [];
+  let effects = [];
+  const stop = () => effects.splice(0).forEach(effect => effect.cancel());
+  interactionController.signal.addEventListener('abort', stop, { once: true });
+  listen(motion, 'change', stop);
+  crystal.hidden = false;
+  listen(crystal, 'click', () => {
+    // Draw without replacement. Do not repeat the last stop when the bag refills.
+    if (!remaining.length) remaining = [...journeys];
+    const choices = remaining.filter(item => item.hash !== current.hash);
+    const next = choices[Math.floor(Math.random() * choices.length)] || remaining[0];
+    remaining.splice(remaining.indexOf(next), 1);
+    stop();
+    current.hidden = true;
+    next.hidden = false;
+    current = next;
+    if (!motion.matches || !crystal.animate) return;
+    const glow = { duration: ANIM.duration.acquire, easing: ANIM.easing.out };
+    effects = [
+      flare.animate([
+        { transform: 'scale(.35)', opacity: 0 },
+        { opacity: 1, offset: .22 },
+        { transform: 'scale(1.14)', opacity: 0 },
+      ], glow),
+      orbit.animate([{ transform: 'rotate(-36deg)' }, { transform: 'rotate(0deg)' }], glow),
+      next.animate([{ opacity: .15, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], {
+        duration: ANIM.duration.slow, easing: ANIM.easing.out,
+      }),
+    ];
+  });
+}
+
+function initJourneyRoad(picker, reader, ids, select) {
+  const nav = reader.querySelector('.ff-page-turn');
+  const stops = [...nav.querySelectorAll('button')];
+  const paths = picker.parentElement.querySelectorAll('.ff-constellation-path');
+  let index = 0;
+  nav.hidden = false;
+
+  function turn(step) {
+    if (ids[index + step]) select(ids[index + step], { reveal: true });
+  }
+  for (const button of stops) listen(button, 'click', () => turn(Number(button.dataset.voyageStep)));
+
+  // Keep vertical scrolling, text selection and the system edge gestures native.
+  let start;
+  listen(reader, 'touchstart', event => {
+    const finger = event.touches[0];
+    start = null;
+    if (event.touches.length !== 1 || event.target.closest('a,button') || finger.clientX < 28 || finger.clientX > innerWidth - 28) return;
+    start = { x: finger.clientX, y: finger.clientY, id: finger.identifier };
+  });
+  listen(reader, 'touchcancel', () => { start = null; });
+  listen(reader, 'touchend', event => {
+    if (!start || !window.getSelection()?.isCollapsed) return;
+    const finger = event.changedTouches[0];
+    const origin = start;
+    start = null;
+    if (finger.identifier !== origin.id) return;
+    const x = finger.clientX - origin.x;
+    const y = finger.clientY - origin.y;
+    if (Math.abs(x) > 60 && Math.abs(x) > Math.abs(y) * 2) turn(x < 0 ? 1 : -1);
+  });
+
+  return next => {
+    index = next;
+    nav.querySelector('span').textContent = `第 ${index + 1} 段 / 共 ${ids.length} 段`;
+    stops[0].disabled = index === 0;
+    stops[1].disabled = index === ids.length - 1;
+    for (const path of paths) {
+      [...path.children].forEach((part, i) => part.classList.toggle('has-passed', i < index));
+    }
+  };
+}
+
+function initPrism(picker, reader, buttons, ids, select) {
+  const bearing = picker.querySelector('.ff-bearing');
+  const known = reader.querySelector('.ff-known');
+  const jump = known.querySelector('button');
+  const recorded = buttons.filter(button => Number(button.dataset.count) > 0);
+  const step = 360 / (buttons.length - 1);
+  let direction = 0;
+  let current = 0;
+  let next;
+  known.hidden = false;
+  listen(jump, 'click', () => select(next.dataset.reflectionId, { reveal: true }));
+
+  // One committed destination per drag. The dial takes the short way around
+  // when crossing between the last numbered shard and the first.
+  function point(index) {
+    bearing.classList.toggle('is-visible', index > 0);
+    if (!index) return;
+    const turn = (index - 1) * step;
+    direction += ((turn - direction) % 360 + 540) % 360 - 180;
+    bearing.style.setProperty('--turn', direction + 'deg');
+  }
+  let drag;
+  function angle(event) {
+    const rect = picker.getBoundingClientRect();
+    const x = event.clientX - rect.left - rect.width / 2;
+    const y = event.clientY - rect.top - rect.height / 2;
+    if (Math.hypot(x, y) < rect.width * .16) return 0;
+    const degrees = (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360;
+    return 1 + Math.round(degrees / step) % (buttons.length - 1);
+  }
+  function preview(event) {
+    if (drag !== event.pointerId) return;
+    const index = angle(event);
+    buttons.forEach((button, i) => button.classList.toggle('is-aimed', i === index));
+    point(index);
+  }
+  function clearPreview() {
+    drag = null;
+    for (const button of buttons) button.classList.remove('is-aimed');
+    picker.classList.remove('is-turning');
+    point(current);
+  }
+  listen(picker, 'pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+    drag = event.pointerId;
+    picker.classList.add('is-turning');
+    picker.setPointerCapture(drag);
+    preview(event);
+  });
+  listen(picker, 'pointermove', preview);
+  listen(picker, 'pointerup', event => {
+    if (drag !== event.pointerId) return;
+    const destination = angle(event);
+    select(ids[destination], { reveal: true });
+    clearPreview();
+  });
+  listen(picker, 'lostpointercapture', clearPreview);
+
+  return target => {
+    current = target;
+    point(target);
+    next = recorded.find(button => buttons.indexOf(button) > target) || recorded[0];
+    jump.textContent = next.querySelector('strong').textContent + ' →';
+    known.querySelector('span').textContent = '下一处有记录的世界';
+  };
 }
 
 function initSelectableLens({
@@ -35,6 +188,9 @@ function initSelectableLens({
 
   const picker = buttons[0].parentElement;
   const reader = panels[0].parentElement;
+  const updateLens = parameter === 'journey'
+    ? initJourneyRoad(picker, reader, allowedIds, select)
+    : initPrism(picker, reader, buttons, allowedIds, select);
   const back = reader.querySelector('.ff-back-to-picker');
   if (back) {
     back.hidden = false;
@@ -59,6 +215,7 @@ function initSelectableLens({
       panel.hidden = panel.dataset[panelDataKey] !== selection;
     }
 
+    updateLens(targetIndex);
     reader.scrollTop = 0;
     if (updateUrl) pushSelection(parameter, selection);
     const button = buttons[targetIndex];
@@ -72,7 +229,7 @@ function initSelectableLens({
         reader.scrollIntoView({ block: 'start', behavior: updateUrl ? 'auto' : 'instant' });
         heading.tabIndex = -1;
         heading.focus({ preventScroll: true });
-      } else if (heading.getBoundingClientRect().bottom > innerHeight || !updateUrl) {
+      } else if (heading.getBoundingClientRect().bottom > innerHeight || heading.getBoundingClientRect().top < 80) {
         picker.scrollIntoView({ block: 'start', behavior: updateUrl ? 'auto' : 'instant' });
       }
     }
@@ -128,6 +285,9 @@ export function initFf14Entry() {
   interactionController = new AbortController();
 
   const pageType = document.body.dataset.page;
+  listen(window, 'pagehide', event => {
+    if (!event.persisted) destroyFf14Entry();
+  });
   const legacyDestination = pageType === 'ff14-home'
     ? legacyFf14Destination(location.search, location.hash)
     : null;
@@ -136,6 +296,7 @@ export function initFf14Entry() {
     return;
   }
 
+  if (pageType === 'ff14-home') initCrystal();
   if (pageType === 'ff14-reflections') {
     initSelectableLens({
       parameter: 'reflection',

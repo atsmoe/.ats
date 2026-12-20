@@ -19,7 +19,8 @@ export const BG_PRESETS = {
   'arknights': {
     type: 'particles',
     description: 'Arknights amber — warm gold/amber/brown nebulas on deep space',
-    stars: 500,
+    motif: 'dust',
+    stars: 290,
     nebulaCount: 5,
     starColorMix: { cool: 0.35, neutral: 0.35, warm: 0.30 },
     nebulaPalette: [
@@ -32,7 +33,8 @@ export const BG_PRESETS = {
   'wh40k': {
     type: 'particles',
     description: 'Warhammer 40K — gothic crimson/bone/gold on abyssal void',
-    stars: 600,
+    motif: 'ember',
+    stars: 270,
     nebulaCount: 6,
     starColorMix: { cool: 0.20, neutral: 0.30, warm: 0.50 },
     nebulaPalette: [
@@ -45,7 +47,8 @@ export const BG_PRESETS = {
   'ff14': {
     type: 'particles',
     description: 'FFXIV — ethereal aether blue/silver on deep indigo',
-    stars: 550,
+    motif: 'aether',
+    stars: 350,
     nebulaCount: 6,
     starColorMix: { cool: 0.60, neutral: 0.25, warm: 0.15 },
     nebulaPalette: [

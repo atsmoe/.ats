@@ -5,48 +5,75 @@ bodyClass: world-wh40k wh-war-zones-page
 pageType: wh40k-war-zones
 worldId: wh40k
 catalogArt: frontier
-description: 六处战场，大裂隙两侧。选择星图上的编号或下方战区，查阅战况与相关事件。
+description: 选择星图上的编号或战区名称，查阅战况与相关事件。
 cssFiles:
   - base.css
   - nav.css
   - worlds.css
   - wh40k-world.css
   - responsive.css
-  - catalog-cover.css
+  - wh40k-strategy.css
 ---
 {% extends "base.njk" %}
-{% from "catalog-cover.njk" import catalogCover with context %}
+{% from "graphics.njk" import landscape, icon with context %}
+{% from "war-desk.njk" import commandHeading, insignia with context %}
 
 {% block content %}
 <article class="wh-catalog wh-war-zones" id="war-zone-index" aria-labelledby="war-zone-title">
-  {% call catalogCover('war-zone-title', 'WAR ZONES', '当前', '战区') %}
-    <div class="catalog-meta wh-live-meta"><span>战况截至 {{ wh40kCatalog.coverage.asOf }}</span><span>{{ wh40kCatalog.coverage.edition }}</span></div>
-  {% endcall %}
-
-  <div class="wh-strategic-layout">
+  {{ commandHeading('war-zone-title', '当前战区', 'WAR ZONES') }}
+  <div class="wh-strategic-layout frame">
     <div class="wh-strategic-map" id="war-map" role="group" aria-label="银河当前战区示意图">
-      <p class="wh-map-status" aria-live="polite">选择战区</p>
-      <div class="wh-map-rift" aria-hidden="true"></div>
+      {{ landscape('nebula', '(max-width: 920px) 100vw, 60vw') }}
+      <svg class="wh-scope" aria-hidden="true" viewBox="0 0 800 600" preserveAspectRatio="none" fill="none" stroke="currentColor">
+        <defs>
+          <pattern id="map-grid" width="50" height="50" patternUnits="userSpaceOnUse">
+            <path d="M0 50V0H50" opacity=".25"/><path d="M22 25H28M25 22V28" opacity=".68"/>
+          </pattern>
+          <path id="map-scar" d="M250 -40L266 66 292 95 309 149 304 176 351 208 353 248 388 287 414 315 467 339 471 376 512 418 505 433 557 475 571 504 597 521 636 647"/>
+        </defs>
+        <rect width="800" height="600" fill="url(#map-grid)"/>
+        <g transform="translate(400 300)" opacity=".52">
+          <circle r="115"/><circle r="190" stroke-dasharray="2 5"/><circle r="248"/>
+          <circle r="255" stroke-dasharray="1 5.67" stroke-width="7"/>
+          <circle r="324" stroke-dasharray="60 16"/>
+          {% for i in range(0, 6) %}<path transform="rotate({{ i * 30 }})" d="M0 -400V-46M0 46V400"/>{% endfor %}
+          <path d="M-390 0H390M0 -300V300" stroke-width="2" stroke-dasharray="2 8"/>
+        </g>
+        <g stroke-linejoin="round">
+          <use href="#map-scar" class="wh-scar-glow" stroke-width="24"/>
+          <path class="wh-scar-crack" d="M296 64L292 95 324 171 353 214 349 260 390 283 436 303 467 339 521 367M351 209L321 209 282 168M467 339L497 383 543 414 557 475 599 524M388 287L438 269 459 231M510 419L469 414 421 368"/>
+          <use href="#map-scar" class="wh-scar-core" stroke-width="3"/>
+        </g>
+      </svg>
+      <div class="wh-radar" aria-hidden="true"></div>
       <span aria-hidden="true" class="wh-quadrant wh-quadrant--left">NIHILUS</span><span aria-hidden="true" class="wh-quadrant wh-quadrant--right">SANCTUS</span>
+      <div class="wh-target" aria-hidden="true"></div>
+      <div class="wh-map-top"><p class="wh-map-status" aria-live="polite">选择战区</p><span class="wh-coordinates" aria-hidden="true">M42</span></div>
       {% for zone in wh40kCatalog.warZones %}
       <button class="wh-zone-point" type="button" data-zone-target="{{ zone.id }}" style="--x:{{ zone.coordinates.x }}%;--y:{{ zone.coordinates.y }}%" aria-controls="{{ zone.id }}" aria-pressed="false" aria-label="0{{ loop.index }} · {{ zone.name }}">
-        <span>0{{ loop.index }}</span>
+        <span>0{{ loop.index }}</span><small aria-hidden="true">{{ zone.name }}</small>
       </button>
       {% endfor %}
-      <div class="wh-map-legend"><span>示意坐标 · 不按比例绘制</span></div>
+      <div class="wh-map-legend"><span>示意坐标 · 不按比例绘制</span><span>战况截至 {{ wh40kCatalog.coverage.asOf }}</span></div>
     </div>
 
     <div class="wh-zone-list">
+      <h2 class="wh-desk-label">前线战报 <small>{{ wh40kCatalog.coverage.edition }}</small></h2>
       {% for zone in wh40kCatalog.warZones %}
       <article class="wh-zone-card" id="{{ zone.id }}" data-zone-id="{{ zone.id }}" data-record-count="{{ zone.records | length }}">
         <button type="button" class="wh-zone-trigger" data-zone-target="{{ zone.id }}" aria-expanded="false" aria-controls="{{ zone.id }}-details">
-          <span><em>0{{ loop.index }}</em>{{ zone.code }}</span><i>{{ zone.status }}</i>
-          <strong>{{ zone.name }}</strong><small>{{ zone.sector }}</small>
-          <span class="wh-zone-summary">{{ zone.summary }}</span>
-          <b>THREAT / {{ zone.threat }}</b>
-          <span class="wh-zone-action"><span>查看来源和事件</span><span>收起来源和事件</span></span>
+          <em>0{{ loop.index }}</em>
+          <span><strong>{{ zone.name }}</strong><small>{{ zone.sector }}</small></span>
+          <i>{{ zone.status }}</i><span class="wh-zone-action" aria-hidden="true"></span>
         </button>
         <div class="wh-zone-source" id="{{ zone.id }}-details" hidden>
+          <small>{{ zone.code }}　/　THREAT · {{ zone.threat }}</small>
+          <p>{{ zone.summary }}</p>
+          {% if zone.factions.length %}
+          <nav class="wh-affiliates" aria-label="{{ zone.name }}关联势力">关联势力
+            {% for faction in zone.factions %}<a href="./wh40k-factions.html?faction={{ faction.id }}#{{ faction.id }}">{{ faction.name }} ↗</a>{% endfor %}
+          </nav>
+          {% endif %}
           {% for source in zone.sources %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">官方战区记录 / {{ source.title }} ↗</a>{% endfor %}
           {% for record in zone.records %}<a href="./wh40k-chronicle.html#{{ record.id }}">查看相关事件 / {{ record.title }} →</a>{% endfor %}
           <a class="wh-return-map" href="#war-map">↑ 返回星图</a>

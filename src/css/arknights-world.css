@@ -704,9 +704,10 @@ body.world-arknights[data-context='if-sui-realm'] .is-topic { --ark-paper: var(-
   .world-arknights .is-story-grid,
   .world-arknights .is-topic-noscript ol{ grid-template-columns: 1fr; }
   .world-arknights .is-premise blockquote{ margin-left: 0; padding: 24px; }
-  .world-arknights .is-topology-track{ grid-template-columns: 1fr; padding: 20px 0; }
-  .world-arknights .is-topology-track::before{ left: 24px; right: auto; top: 4%; bottom: 4%; width: 1px; height: auto; }
-  .world-arknights .is-topology-node{ min-height: 112px; margin-left: 40px; }
+  .world-arknights .is-topology .is-topology-track{ grid-template-columns: minmax(0, 1fr); padding: 20px 0; }
+  .world-arknights .is-topology .is-topology-track::before{ inset: 4% auto 4% 16px; width: 1px; height: auto; border: 0; background: var(--is-accent); transform: none; }
+  .world-arknights .is-topology-node{ min-height: 112px; margin-left: 32px; padding: 16px; }
+  .world-arknights .is-topology-node strong{ max-width: calc(100% - 54px); overflow-wrap: anywhere; }
   .world-arknights .is-topology--layered .is-topology-node:nth-child(even),
 .world-arknights .is-topology--dual-layer .is-topology-node:nth-child(even),
 .world-arknights .is-topology--branching .is-topology-node:nth-child(2),

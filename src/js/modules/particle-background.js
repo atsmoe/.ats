@@ -114,10 +114,13 @@ export class ParticleBackground {
     this.nebulae.length = 0;
     let count = this.preset.nebulaCount;
     if (PERF_TIER === 'low') count = Math.min(count, 3);
+    // These textures only hold soft colour gradients. Display size need not
+    // dictate the backing store (six full-size textures can exceed 200 MB).
+    const resolution = PERF_TIER === 'high' ? 512 : 256;
     for (let i = 0; i < count; i++) {
       const size = Math.max(this.W, this.H) * (0.8 + Math.random() * 1.2);
       this.nebulae.push({
-        texture: this._createNebulaTexture(Math.ceil(size), this.preset.nebulaPalette),
+        texture: this._createNebulaTexture(Math.min(Math.ceil(size), resolution), this.preset.nebulaPalette),
         x: -size * 0.2 + Math.random() * (this.W + size * 0.4),
         y: -size * 0.2 + Math.random() * (this.H + size * 0.4),
         vx: (Math.random() - 0.5) * 0.04,
@@ -142,14 +145,19 @@ export class ParticleBackground {
     const coreX = this.W * 0.48;
     const coreY = this.H * 0.44;
 
-    const starMultiplier = PERF_TIER === 'low' ? 0.5 : 1;
+    const motif = this.preset.motif;
+    const compact = PERF_TIER === 'standard' || this.W < 720;
+    const starMultiplier = PERF_TIER === 'low' ? .5 : motif && compact ? .6 : 1;
     const effectiveStars = Math.round(this.preset.stars * starMultiplier);
 
     for (let i = 0; i < effectiveStars; i++) {
       let x, y;
       const type = Math.random();
 
-      if (type < 0.25) {
+      if (motif) {
+        x = Math.random() * this.W;
+        y = Math.random() * this.H;
+      } else if (type < 0.25) {
         const angle = Math.random() * Math.PI * 2;
         const dist = Math.abs(gaussRand(0, Math.min(this.W, this.H) * 0.12));
         x = coreX + Math.cos(angle) * dist;
@@ -182,6 +190,21 @@ export class ParticleBackground {
           ? 0.3 + Math.random() * 0.35
           : 0.65 + Math.random() * 0.35;
 
+      // Speed is expressed in CSS pixels per second, with brighter particles
+      // drifting faster at the near edge of the field.
+      const depth = .3 + brightness;
+      let vx = (Math.random() - .5) * 1.2;
+      let vy = (Math.random() - .5) * 1.2;
+      if (motif === 'dust') {
+        vx = (14 + Math.random() * 10) * depth;
+        vy = vx * .36;
+      } else if (motif === 'ember') {
+        vx = (Math.random() - .5) * 6;
+        vy = -(16 + Math.random() * 12) * depth;
+      } else if (motif === 'aether') {
+        vx = 2 * depth;
+        vy = -(2 + Math.random() * 5) * depth;
+      }
       this.stars.push({
         x, y,
         radius: 0.25 + brightness * 2.5,
@@ -190,8 +213,7 @@ export class ParticleBackground {
         twinklePhase: Math.random() * Math.PI * 2,
         twinkleSpeed: 0.15 + Math.random() * 3.5,
         twinkleAmp: 0.05 + Math.random() * 0.4,
-        vx: (Math.random() - 0.5) * 0.02,
-        vy: (Math.random() - 0.5) * 0.02,
+        vx, vy,
       });
     }
     this.stars.sort((a, b) => a.brightness - b.brightness);
@@ -233,6 +255,39 @@ export class ParticleBackground {
     });
   }
 
+  _drawMote({ x, y, radius, colorTemp }, motif, light) {
+    const ctx = this.ctx;
+    const r = radius * .78;
+    if (motif === 'dust') {
+      ctx.strokeStyle = `rgba(239,191,119,${.58 * light})`;
+      ctx.lineWidth = .6 + r * .36;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - r * 3.5, y - r * 1.26);
+      ctx.stroke();
+      return;
+    }
+    if (motif === 'ember') {
+      ctx.fillStyle = `rgba(250,${Math.round(86 + 96 * colorTemp)},64,${light * .8})`;
+      ctx.beginPath();
+      ctx.moveTo(x, y - 2 * r);
+      ctx.lineTo(x + r, y + r);
+      ctx.lineTo(x - r, y + 1.4 * r);
+      ctx.closePath();
+      ctx.fill();
+      return;
+    }
+
+    if (light > .55 && PERF_TIER !== 'low') {
+      this._drawStarGlow(x, y, r * 2, light, colorTemp);
+      this._drawDiffractionSpike(x, y, r * 7, light, colorTemp);
+    }
+    ctx.fillStyle = `rgba(181,226,255,${light * .78})`;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
   _drawCoreGlow() {
     const ctx = this.ctx;
     const c = this.preset.coreGlow;
@@ -247,11 +302,12 @@ export class ParticleBackground {
     ctx.fillRect(cx - size, cy - size, size * 2, size * 2);
   }
 
-  _frame() {
+  _frame(dt = 0) {
     const ctx = this.ctx;
     const W = this.W, H = this.H;
     const mouseInfluence = 140;
-    this.time += 0.016;
+    const motif = this.preset.motif;
+    this.time += dt;
 
     this.mouse.x += (this.mouse.tx - this.mouse.x) * 0.04;
     this.mouse.y += (this.mouse.ty - this.mouse.y) * 0.04;
@@ -261,8 +317,8 @@ export class ParticleBackground {
 
     // Nebulae
     this.nebulae.forEach(n => {
-      n.x += n.vx;
-      n.y += n.vy;
+      n.x += n.vx * dt * 60;
+      n.y += n.vy * dt * 60;
       if (n.x < -n.size) n.x = W + n.size;
       if (n.x > W + n.size) n.x = -n.size;
       if (n.y < -n.size) n.y = H + n.size;
@@ -274,8 +330,10 @@ export class ParticleBackground {
 
     // Stars
     this.stars.forEach(s => {
-      s.x += s.vx;
-      s.y += s.vy;
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      if (motif === 'ember') s.x += Math.sin(this.time * 1.6 + s.twinklePhase) * dt * 9;
+      if (motif === 'aether') s.x += Math.cos(this.time * .42 + s.twinklePhase) * dt * 4;
       if (s.x < -30) s.x = W + 30;
       if (s.x > W + 30) s.x = -30;
       if (s.y < -30) s.y = H + 30;
@@ -293,6 +351,10 @@ export class ParticleBackground {
       const eBrightness = Math.min(1, b * mouseBoost) * ef;
       if (eBrightness < 0.02) return;
 
+      if (motif) {
+        this._drawMote(s, motif, eBrightness);
+        return;
+      }
       const alpha = 0.12 + eBrightness * 0.88;
       if (s.brightness > 0.50 && ef > 0.15) {
         this._drawStarGlow(s.x, s.y, s.radius * 2, eBrightness, s.colorTemp);
@@ -344,14 +406,14 @@ export class ParticleBackground {
   _start() {
     if (this.animId !== null || this._disposed) return;
 
-    const frameInterval = PERF_TIER === 'low' ? 33 : 16; // ~30fps vs ~60fps
+    const frameInterval = PERF_TIER === 'low' || this.preset.motif ? 33 : 16;
     let lastFrame = 0;
 
     const loop = (timestamp) => {
       this.animId = null;
       if (this._disposed || document.hidden || this._pageSuspended || this.motionQuery.matches) return;
       if (timestamp - lastFrame >= frameInterval) {
-        this._frame();
+        this._frame(lastFrame ? Math.min(timestamp - lastFrame, 80) / 1000 : 0);
         lastFrame = timestamp;
       }
       this.animId = requestAnimationFrame(loop);

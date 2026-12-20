@@ -41,14 +41,22 @@ test('FFXIV chronicle owns an aether telemetry composition', () => {
   assert.match(css, /\.world-ff14\.ff-chronicle-page #main-content\s*\{[^}]*padding-top:\s*0/s);
 });
 
-test('chronicle edge telemetry remains inset at the 12px text floor', () => {
-  const arknights = read('src/arknights-chronicle.njk');
+test('the Terra histogram labels every era with the number of records and legible text', () => {
+  const { eras } = require('../src/_data/arknightsChronicle.js')();
+  const page = read('dist/arknights-chronicle.html');
+  const bars = [...page.matchAll(/data-ark-era="(\d+)"[^>]*>\s*<span>(\d+)<span[^>]*>\s*条[\s\S]*?<b>([^<]+)<\/b>/g)];
+  assert.deepEqual(bars.map(([, id, size, title]) => [Number(id), Number(size), title]),
+    eras.map((era, i) => [i + 1, era.events.length, era.title]));
+  const css = read('src/css/arknights-chronicle.css');
+  assert.match(css, /\.ark-histogram button b\s*\{[^}]*font:\s*500 12px\//);
+  assert.match(css, /\.ark-histogram\s*\{[^}]*overflow-x:\s*auto/);
+});
+
+test('Warhammer and FFXIV edge telemetry remains inset at the 12px text floor', () => {
   const wh40k = read('src/wh40k-chronicle.njk');
   const ff14 = read('src/ff14-chronicle.njk');
   const ff14Css = read('src/css/ff14-world.css');
 
-  assert.match(arknights, /<text x="790" y="101" text-anchor="end">SIGNAL \/ 07<\/text>/);
-  assert.match(arknights, /<text x="790" y="350" text-anchor="end">ORIGINIUM DENSITY 0\.71<\/text>/);
   assert.match(wh40k, /<text x="850" y="258" text-anchor="end">EASTERN FRINGE<\/text>/);
   assert.match(ff14, /<text x="875" y="470" text-anchor="end">REFLECTION ARRAY \/ I—XIII<\/text>/);
   assert.match(

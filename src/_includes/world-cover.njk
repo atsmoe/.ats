@@ -1,10 +1,11 @@
-{% from "graphics.njk" import landscape, icon with context %}
+{% from "graphics.njk" import landscape with context %}
 {% from "world-inlay.njk" import inlay %}
-{% macro worldCover(world, headingId) %}
+{% macro worldCover(world, headingId, instrument) %}
 <header class="world-cover" data-system="{{ world.id }}">
   {{ landscape(world.art, '(max-width: 680px) 140vw, 100vw', 'high') }}
   {{ inlay(world.id) }}
   <div class="frame">
+    {% if world.id == 'ff14' %}{{ instrument | safe }}{% endif %}
     <div class="cover-text">
       <div class="cover-meta">
         <span class="cover-serial">{{ world.number }}</span>
@@ -20,10 +21,7 @@
         {% endfor %}
       </nav>
     </div>
-    <a class="cover-spotlight" href="./{{ world.spotlight.href }}">
-      <span>{{ icon('diamond', 12) }}{{ world.spotlight.topic }}</span>
-      <strong>{{ world.spotlight.title }}{{ icon('arrow', 18) }}</strong>
-    </a>
+    {% if world.id != 'ff14' %}{{ instrument | safe }}{% endif %}
   </div>
 </header>
 {% endmacro %}

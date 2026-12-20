@@ -718,197 +718,11 @@
    Arknights chronicle — route telemetry cover
    Scoped so other world timelines keep their own cover language.
    ============================================================ */
-.world-arknights.ark-chronicle-page .tl-cover {
-  height: clamp(430px, 52vh, 560px);
-  min-height: 430px;
-  isolation: isolate;
-  background:
-    radial-gradient(circle at 71% 47%, rgba(212, 146, 58, .14), transparent 4%),
-    radial-gradient(ellipse at 72% 52%, rgba(212, 146, 58, .06), transparent 34%),
-    repeating-linear-gradient(0deg, transparent 0 39px, rgba(232, 220, 200, .025) 40px),
-    linear-gradient(118deg, #08090e 0 38%, #111017 64%, #08090e 100%);
-}
-
-.world-arknights.ark-chronicle-page .tl-cover::before {
-  z-index: 0;
-  background:
-    linear-gradient(107deg, transparent 0 37%, rgba(212, 146, 58, .18) 37.15% 37.35%, transparent 37.5%),
-    linear-gradient(90deg, rgba(232, 220, 200, .022) 1px, transparent 1px);
-  background-size: auto, 126px 100%;
-}
-
-.world-arknights.ark-chronicle-page .tl-cover::after {
-  z-index: 2;
-  height: 34%;
-  pointer-events: none;
-  background: linear-gradient(to top, var(--bg-deep), transparent);
-}
-
-.world-arknights.ark-chronicle-page .tl-cover-inner {
-  top: 0;
-  bottom: 0;
-  left: clamp(24px, 5vw, 72px);
-  z-index: 5;
-  justify-content: center;
-  width: min(530px, 42vw);
-}
-
-.world-arknights.ark-chronicle-page .tl-cover-kicker {
-  width: fit-content;
-  margin: 0 0 20px;
-  padding: 7px 13px;
-  border-left: 3px solid var(--ark-amber);
-  background: rgba(212, 146, 58, .08);
-  color: rgba(232, 220, 200, .72);
-  font: var(--site-min-font-size)/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
-  letter-spacing: 2px;
-}
-
-.world-arknights.ark-chronicle-page .tl-cover-back {
-  margin-bottom: 22px;
-  background: rgba(8, 9, 14, .84);
-  border-color: rgba(212, 146, 58, .42);
-}
-
-.world-arknights.ark-chronicle-page .tl-cover h1 {
-  max-width: 520px;
-  font-family: var(--font-sans);
-  font-size: clamp(44px, 5vw, 78px);
-  font-weight: 750;
-  line-height: 1.24;
-  letter-spacing: .055em;
-  text-wrap: balance;
-}
-
-.world-arknights.ark-chronicle-page .tl-cover p {
-  max-width: 490px;
-  margin-top: 18px;
-  padding-left: 14px;
-  border-left: 1px solid rgba(212, 146, 58, .4);
-  color: rgba(232, 220, 200, .62);
-  line-height: 1.8;
-}
-
-.world-arknights.ark-chronicle-page .tl-cover-footer {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-top: 22px;
-}
-
-.world-arknights.ark-chronicle-page .tl-cover .calendar-badge {
-  margin: 0;
-  border: 0;
-  border-left: 2px solid var(--ark-amber);
-  border-radius: 0;
-  background: rgba(212, 146, 58, .1);
-}
-
-.world-arknights.ark-chronicle-page .tl-cover-status {
-  color: rgba(232, 220, 200, .38);
-  font: var(--site-min-font-size)/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
-  letter-spacing: 1.6px;
-}
-
 .ark-chronicle-page .tl-cover-telemetry {
-  position: absolute;
-  inset: 20px 0 20px 34%;
-  z-index: 1;
-  overflow: hidden;
-  clip-path: polygon(10% 0, 100% 0, 100% 88%, 93% 100%, 0 100%, 5% 58%);
-  border-top: 1px solid rgba(212, 146, 58, .18);
-  border-bottom: 1px solid rgba(212, 146, 58, .14);
-  background:
-    linear-gradient(90deg, rgba(8, 9, 14, .96), transparent 23%),
-    radial-gradient(circle at 64% 50%, rgba(212, 146, 58, .085), transparent 34%),
-    rgba(10, 11, 16, .3);
+  isolation: isolate;
+  position: relative;
 }
-
-.ark-chronicle-page .tl-cover-telemetry::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, .018) 4px),
-    linear-gradient(90deg, transparent, rgba(212, 146, 58, .035) 65%, transparent);
-  mix-blend-mode: screen;
-}
-
-.ark-chronicle-page .tl-cover-telemetry svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.ark-chronicle-page .tl-telemetry-head,
-.ark-chronicle-page .tl-telemetry-foot {
-  position: absolute;
-  z-index: 2;
-  right: 28px;
-  left: 13%;
-  display: flex;
-  justify-content: space-between;
-  color: rgba(232, 220, 200, .34);
-  font: var(--site-min-font-size)/1 ui-monospace, SFMono-Regular, Consolas, monospace;
-  letter-spacing: 1.8px;
-}
-
-.ark-chronicle-page .tl-telemetry-head { top: 18px; }
-.ark-chronicle-page .tl-telemetry-foot {
-  bottom: 18px;
-  align-items: flex-end;
-}
-.ark-chronicle-page .tl-telemetry-foot strong {
-  color: rgba(212, 146, 58, .7);
-  font-weight: 500;
-}
-
-.ark-chronicle-page .tl-telemetry-grid-lines {
-  fill: none;
-  stroke: rgba(232, 220, 200, .055);
-  stroke-width: 1;
-}
-.ark-chronicle-page .tl-telemetry-orbits {
-  fill: none;
-  stroke: rgba(212, 146, 58, .14);
-  stroke-width: 1;
-}
-.ark-chronicle-page .tl-telemetry-route {
-  fill: none;
-  stroke-width: 1.5;
-}
-.ark-chronicle-page .tl-telemetry-route--ghost {
-  stroke: rgba(232, 220, 200, .18);
-}
-.ark-chronicle-page .tl-telemetry-route--active {
-  stroke: rgba(212, 146, 58, .8);
-  stroke-dasharray: 7 13;
-  animation: ark-route-scan 9s linear infinite;
-}
-.ark-chronicle-page .tl-telemetry-nodes {
-  fill: #d4923a;
-  stroke: rgba(255, 232, 196, .7);
-  stroke-width: 1;
-}
-.ark-chronicle-page .tl-telemetry-node--core {
-  fill: rgba(212, 146, 58, .2);
-  stroke-width: 2;
-}
-.ark-chronicle-page .tl-telemetry-reticle {
-  fill: none;
-  stroke: rgba(232, 220, 200, .46);
-  stroke-width: 1;
-}
-.ark-chronicle-page .tl-telemetry-labels {
-  fill: rgba(232, 220, 200, .44);
-  font: var(--site-min-font-size) ui-monospace, SFMono-Regular, Consolas, monospace;
-  letter-spacing: 2px;
-}
-
-@keyframes ark-route-scan {
-  to { stroke-dashoffset: -100; }
-}
+.ark-chronicle-page .tl-cover-telemetry[hidden] { display: none; }
 
 /* ============================================================
    Shared chronicle — full-viewport event dossier
@@ -1276,13 +1090,6 @@ body:is(.ark-chronicle-page, .wh-chronicle-page, .ff-chronicle-page) .event-moda
 }
 
 @media (max-width: 900px) {
-  .world-arknights.ark-chronicle-page .tl-cover-inner {
-    width: min(500px, calc(100vw - 48px));
-  }
-  .ark-chronicle-page .tl-cover-telemetry {
-    left: 28%;
-    opacity: .52;
-  }
   :is(.ark-chronicle-page, .wh-chronicle-page, .ff-chronicle-page) .event-modal-card {
     grid-template-columns: minmax(210px, 30vw) minmax(0, 1fr);
     column-gap: 34px;
@@ -1293,27 +1100,6 @@ body:is(.ark-chronicle-page, .wh-chronicle-page, .ff-chronicle-page) .event-moda
 }
 
 @media (max-width: 768px) {
-  .world-arknights.ark-chronicle-page .tl-cover {
-    height: 460px;
-    min-height: 460px;
-  }
-  .world-arknights.ark-chronicle-page .tl-cover-inner {
-    right: 22px;
-    left: 22px;
-    width: auto;
-  }
-  .ark-chronicle-page .tl-cover-telemetry {
-    inset: 0;
-    clip-path: none;
-    opacity: .28;
-  }
-  .ark-chronicle-page .tl-telemetry-head,
-  .ark-chronicle-page .tl-telemetry-foot { display: none; }
-  .world-arknights.ark-chronicle-page .tl-cover h1 {
-    font-size: clamp(38px, 11vw, 55px);
-  }
-  .world-arknights.ark-chronicle-page .tl-cover-status { display: none; }
-
   :is(.ark-chronicle-page, .wh-chronicle-page, .ff-chronicle-page) .event-modal-card {
     display: block;
     width: 100%;
@@ -1355,7 +1141,6 @@ body:is(.ark-chronicle-page, .wh-chronicle-page, .ff-chronicle-page) .event-moda
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ark-chronicle-page .tl-telemetry-route--active { animation: none; }
   :is(.ark-chronicle-page, .wh-chronicle-page, .ff-chronicle-page) .event-modal-card:is(.is-modal-switching-a, .is-modal-switching-b) :is(
     .event-modal-date,
     .event-modal-title,

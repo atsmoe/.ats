@@ -19,7 +19,36 @@ cssFiles:
 
 {% block content %}
 <article class="ff-portal" id="ff14-world" aria-labelledby="ff-world-title">
-  {% call worldCover(site.destination[worldId], 'ff-world-title') %}
+  {% set crystal %}
+    {% set featured = site.destination[worldId].spotlight %}
+    <div class="ff-echo">
+      <button type="button" class="ff-echo-crystal" hidden aria-controls="ff-echo-answer">
+        <svg viewBox="-130 -110 260 220" aria-hidden="true" fill="none" stroke="currentColor">
+          <g class="ff-echo-orbit">
+            <ellipse rx="108" ry="27" transform="rotate(-14)" opacity=".85" />
+            <ellipse rx="126" ry="34" transform="rotate(14)" stroke-dasharray="2 5" />
+            <path d="M-109 27q8 0 8-10 0 10 8 10-8 0-8 10 0-10-8-10M94-25q9 0 9-12 0 12 9 12-9 0-9 12 0-12-9-12" fill="currentColor" />
+          </g>
+          <g class="ff-echo-flare">
+            {% for i in range(0, 12) %}
+            <g transform="rotate({{ i * 30 }})"><path d="M0 -48V-98 M-2 -72 0 -77 2 -72 0 -67Z" /></g>
+            {% endfor %}
+          </g>
+        </svg>
+        <span class="ff-echo-prompt">{{ icon('prism', 18) }}触碰水晶<small>随机拾取一段旅途</small></span>
+      </button>
+      <div class="ff-echo-answer" id="ff-echo-answer" aria-live="polite" aria-atomic="true">
+        <a href="./{{ featured.href }}"><small>{{ featured.topic }}</small><strong>{{ featured.title }}{{ icon('arrow', 18) }}</strong></a>
+        {% for part in ff14Catalog.journeys %}
+        <a hidden href="./ff14-journeys.html?journey={{ part.id }}#{{ part.id }}">
+          <small>{{ part.version }} · {{ part.place }}</small>
+          <strong>{{ part.name }}{{ icon('arrow', 18) }}</strong>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  {% endset %}
+  {% call worldCover(site.destination[worldId], 'ff-world-title', crystal) %}
     <a class="ff-chronicle-launch" href="./ff14-chronicle.html">阅读星海编年{{ icon('arrow', 18) }}</a>
   {% endcall %}
 

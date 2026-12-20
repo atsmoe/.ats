@@ -26,7 +26,10 @@ async function startPage() {
     const { initChronicle } = await import('./chronicle-entry.js');
     return initChronicle(worldId);
   }
-  if (pageType === 'arknights-stories' || pageType === 'arknights-is-index') return; // Fully static indexes.
+  if (pageType === 'arknights-stories' || pageType === 'arknights-is-index') {
+    const { initFieldIndex } = await import('./terra-field-index.js');
+    return initFieldIndex(pageType);
+  }
   if (worldId === 'arknights') {
     const { initArknightsEntry } = await import('./arknights-entry.js');
     return initArknightsEntry();

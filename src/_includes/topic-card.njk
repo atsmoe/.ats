@@ -2,7 +2,11 @@
 {% macro topicCard(topic, compact = false) %}
 <a class="{% if compact %}terra-is-preview-card{% else %}is-index-card{% endif %} topic-card" href="./arknights-is-{{ topic.slug }}.html" data-context="{{ topic.id }}" data-theme="{{ topic.slug }}">
   <div class="topic-scene">
+    {% if not compact and topic.order == 1 %}
+    {{ landscape(topic.slug, '(max-width: 870px) 94vw, 64vw', 'high') }}
+    {% else %}
     {{ landscape(topic.slug, '(max-width: 720px) 92vw, (max-width: 1080px) 46vw, 31vw', 'auto', true) }}
+    {% endif %}
     <span class="is-index-number">IS-0{{ topic.order }}</span>
     {% if topic.status === "updating" %}<span class="is-index-state">核验中</span>{% endif %}
   </div>

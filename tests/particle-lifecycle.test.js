@@ -15,6 +15,8 @@ function fixture(reducedMotion = false) {
   const document = Object.assign(new EventTarget(), { hidden: false, body: { style: {} } });
   const canvas = { width: 0, height: 0, getContext: () => ({
     clearRect() { paints++; }, fillRect() {},
+    beginPath() {}, arc() {}, moveTo() {}, lineTo() {}, closePath() {}, fill() {}, stroke() {},
+    createLinearGradient: () => ({ addColorStop() {} }),
     createRadialGradient: () => ({ addColorStop() {} }),
   }) };
   const preset = { stars: 0, nebulaCount: 0, starColorMix: { cool: 1, neutral: 0 },
@@ -97,4 +99,35 @@ test('cached lifecycle resumes while final disposal cancels pending work permane
   f.step(400);
   assert.equal(f.frames.size, 0);
   assert.equal(f.paints(), paints, 'disposed background must not redraw or restart');
+});
+
+test('world particles use distinct currents, capped time steps and one paused clock', () => {
+  for (const motif of ['dust', 'ember', 'aether']) {
+    const f = fixture();
+    const background = f.background;
+    background.loadPreset({ ...background.preset, stars: 100, motif });
+    assert.equal(f.frames.size, 1);
+    assert.equal(background.stars.length, 60, 'compact world views use 60% of the preset');
+    for (const star of background.stars) {
+      if (motif === 'dust') assert.ok(star.vx > star.vy && star.vy > 0);
+      if (motif === 'ember') assert.ok(star.vy < -4);
+      if (motif === 'aether') assert.ok(star.vx > 0 && star.vy < 0);
+    }
+    const star = background.stars[0];
+    star.x = 320;
+    star.y = 240;
+    f.step(100);
+    f.step(140);
+    assert.ok(Math.abs(star.y - 240 - star.vy * .04) < 1e-6);
+    const y = star.y;
+    f.step(5140);
+    assert.ok(Math.abs(star.y - y) <= Math.abs(star.vy) * .081);
+    f.motion(true);
+    const frozen = star.y;
+    f.step(6200);
+    f.motion(false);
+    f.step(7200);
+    assert.equal(star.y, frozen);
+    background.destroy();
+  }
 });

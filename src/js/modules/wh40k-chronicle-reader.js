@@ -128,18 +128,55 @@ function renderChapterIndex(root, archive, openChapter, signal) {
     element('h2', '', '纪元卷宗'),
     element('p', '', `${archive.eras.length} 个纪元 · ${archive.chapters.length} 个章节 · ${archive.chapters.reduce((sum, chapter) => sum + chapter.events.length, 0)} 条记录`),
   );
+  const objections = element('details', 'wh-objections');
   if (archive.excludedIds.size) {
-    intro.appendChild(element(
-      'p',
-      'wh-reader-warning',
-      `${archive.excludedIds.size} 条记录保留原文并标记为“来源争议 / 复核中”。`,
-    ));
+    objections.append(element('summary', 'wh-reader-warning', `来源争议 / 复核中 · ${archive.excludedIds.size} 条`));
+    for (const id of archive.excludedIds) {
+      const chapterId = archive.eventToChapter.get(id);
+      const record = archive.chapterById.get(chapterId)?.events.find(event => event.id === id);
+      if (record) objections.append(button('wh-questioned-record', record.title, () => openChapter(chapterId, id, true), signal));
+    }
+    intro.append(objections);
   }
-  root.appendChild(intro);
+  const consoleView = element('div', 'wh-chronology');
+  const selector = element('nav', 'wh-era-picker');
+  selector.setAttribute('aria-label', '筛选纪元');
+  const mobile = element('select', 'wh-era-select');
+  mobile.setAttribute('aria-label', '筛选纪元');
+  const results = element('div', 'wh-era-results');
+  results.id = 'wh-dossiers';
+  const status = element('p', 'sr-only');
+  status.setAttribute('aria-live', 'polite');
+  root.append(intro, consoleView);
+  consoleView.append(selector, mobile, status, results);
+
+  function selectEra(id) {
+    for (const item of selector.children) item.setAttribute('aria-pressed', String(item.dataset.era === id));
+    for (const section of results.children) section.hidden = Boolean(id && section.id !== `era-${id}`);
+    mobile.value = id;
+    const era = archive.eras.find(entry => entry.id === id);
+    status.textContent = era ? `${era.title} · ${era.chapters.length} 章` : '全部纪元';
+    if (results.getBoundingClientRect().top < 0) consoleView.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
+  function registerEra(id, title, number, count) {
+    const item = button('wh-era-choice', '', () => selectEra(id), signal);
+    item.append(element('span', '', number), element('b', '', title), element('small', '', count + ' 章'));
+    item.dataset.era = id;
+    item.setAttribute('aria-controls', results.id);
+    item.setAttribute('aria-pressed', String(!id));
+    selector.append(item);
+    const option = element('option', '', `${number} · ${title}（${count} 章）`);
+    option.value = id;
+    mobile.append(option);
+  }
+  mobile.addEventListener('change', () => selectEra(mobile.value), { signal });
+  registerEra('', '全部纪元', '∗', archive.chapters.length);
 
   archive.eras.forEach((era, eraIndex) => {
     const section = element('section', 'wh-era-dossier');
     section.id = `era-${era.id}`;
+    registerEra(era.id, era.title.split('（')[0], String(eraIndex + 1).padStart(2, '0'), era.chapters.length);
     const head = element('header', 'wh-era-dossier-head');
     head.append(
       element('span', 'wh-era-number', String(eraIndex + 1).padStart(2, '0')),
@@ -173,7 +210,7 @@ function renderChapterIndex(root, archive, openChapter, signal) {
       list.appendChild(card);
     }
     section.appendChild(list);
-    root.appendChild(section);
+    results.appendChild(section);
   });
 }
 
@@ -212,6 +249,21 @@ function renderSourcePanel(panel, record, archive) {
   addFact('记录 ID', record.id);
   panel.appendChild(facts);
 
+  const related = element('nav', 'wh-field-links');
+  related.setAttribute('aria-label', '本条记录的关联档案');
+  for (const [entries, page, key, label] of [
+    [archive.catalog?.warZones, 'war-zones', 'zone', '战区'],
+    [archive.catalog?.factionFamilies, 'factions', 'faction', '势力'],
+  ]) {
+    for (const entry of entries || []) {
+      if (!entry.recordIds.includes(record.id)) continue;
+      const link = element('a', '', `${label} · ${entry.name} ↗`);
+      link.href = `./wh40k-${page}.html?${key}=${entry.id}#${entry.id}`;
+      related.append(link);
+    }
+  }
+  if (related.childElementCount) panel.append(related);
+
   if (record.images?.length) {
     const media = element('div', 'wh-reader-media');
     for (const image of record.images) {
@@ -248,6 +300,7 @@ function renderSourcePanel(panel, record, archive) {
 function createReader(root, archive, listenerController) {
   const { signal } = listenerController;
   const siteNav = document.getElementById('nav');
+  const cover = document.querySelector('.wh-chronicle-cover');
   const overlay = element('div', 'wh-reader-overlay');
   overlay.hidden = true;
   overlay.setAttribute('role', 'dialog');
@@ -300,6 +353,18 @@ function createReader(root, archive, listenerController) {
   directoryLink.setAttribute('aria-label', '章节目录与阅读设置');
   const dismiss = button('wh-reader-compact', '关闭', () => closeReader(true), signal);
   chapterNav.append(previousChapter, nextChapter, directoryLink, dismiss);
+  const dispatch = element('select', 'wh-dispatch');
+  dispatch.setAttribute('aria-label', '本章事件，含同期记录');
+  dispatch.addEventListener('change', () => {
+    const record = currentChapter.events[dispatch.selectedIndex];
+    const node = document.getElementById(`reader-${record.id}`);
+    const details = node.closest('details');
+    if (details) details.open = true;
+    selectEvent(record);
+    node.scrollIntoView({ block: 'start', behavior: 'instant', container: 'nearest' });
+    node.focus({ preventScroll: true });
+    rememberScrollPositions();
+  }, { signal });
   reading.append(chapterHead, chapterNav, progress, body);
 
   const context = element('aside', 'wh-reader-context');
@@ -373,6 +438,9 @@ function createReader(root, archive, listenerController) {
     readingTools.refresh();
     renderSourcePanel(contextBody, record, archive);
     const index = currentChapter.events.findIndex(item => item.id === record.id);
+    dispatch.selectedIndex = index;
+    body.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    document.getElementById(`reader-${record.id}`)?.setAttribute('aria-current', 'location');
     const percent = currentChapter.events.length ? Math.round(((index + 1) / currentChapter.events.length) * 100) : 0;
     progress.setAttribute('aria-valuenow', String(percent));
     progress.setAttribute('aria-valuetext', `${index + 1} / ${currentChapter.events.length} 条记录`);
@@ -414,6 +482,10 @@ function createReader(root, archive, listenerController) {
     const tokens = element('div', 'wh-reader-chapter-tokens');
     appendList(tokens, chapter.factions, 'wh-dossier-token');
     chapterHead.appendChild(tokens);
+    dispatch.replaceChildren(...chapter.events.map((record, position) =>
+      element('option', '', `${position + 1} / ${chapter.events.length} · ${record.title}`)));
+    dispatch.hidden = chapter.events.length <= 1;
+    chapterHead.append(dispatch);
 
     body.replaceChildren();
     for (let index = 0; index < chapter.events.length;) {
@@ -472,6 +544,7 @@ function createReader(root, archive, listenerController) {
       overlay.hidden = false;
       document.body.classList.add('wh-reader-open');
       siteNav?.setAttribute('inert', '');
+      cover?.setAttribute('inert', '');
       [...root.children]
         .filter(node => node !== overlay)
         .forEach(node => node.setAttribute('inert', ''));
@@ -491,6 +564,7 @@ function createReader(root, archive, listenerController) {
     overlay.hidden = true;
     document.body.classList.remove('wh-reader-open');
     siteNav?.removeAttribute('inert');
+    cover?.removeAttribute('inert');
     [...root.children]
       .filter(node => node !== overlay)
       .forEach(node => node.removeAttribute('inert'));
@@ -623,6 +697,7 @@ function createReader(root, archive, listenerController) {
     listenerController.abort();
     document.body.classList.remove('wh-reader-open');
     siteNav?.removeAttribute('inert');
+    cover?.removeAttribute('inert');
     [...root.children].forEach(node => node.removeAttribute('inert'));
   }
   window.addEventListener('pagehide', event => {
@@ -633,7 +708,7 @@ function createReader(root, archive, listenerController) {
   return { openChapter, closeReader, destroy };
 }
 
-export async function initWh40kChronicleReader(data) {
+export async function initWh40kChronicleReader(data, catalog) {
   const root = document.getElementById('wh40k-reader');
   if (!root) return null;
   const response = await fetch('./assets/data/wh40k-chapters.json');
@@ -644,6 +719,7 @@ export async function initWh40kChronicleReader(data) {
     throw new Error(`WH40K chapter map mismatch: ${JSON.stringify(validation)}`);
   }
   const archive = buildWh40kChapterArchive(data, mapping);
+  archive.catalog = catalog;
   root.replaceChildren();
   const listenerController = new AbortController();
   const reader = createReader(root, archive, listenerController);

@@ -142,7 +142,14 @@ function renderEvent(record, chapter) {
   article.id = record.id;
   article.dataset.eventId = record.id;
   article.tabIndex = -1;
-  appendTextElement(article, 'p', 'ff-reader-event-date', record.dateDisplay);
+  const heading = document.createElement('div');
+  heading.className = 'ff-reader-inscription';
+  appendTextElement(heading, 'p', 'ff-reader-event-date', record.dateDisplay);
+  const notes = appendTextElement(heading, 'button', 'ff-notes-toggle', '注记与来源');
+  notes.type = 'button';
+  notes.setAttribute('aria-label', record.title + '的注记与来源');
+  notes.setAttribute('aria-haspopup', 'dialog');
+  article.append(heading);
   appendTextElement(article, 'h3', null, record.title);
   if (record.location || record.characters?.length) {
     appendTextElement(article, 'p', 'ff-reader-event-meta', [
@@ -213,8 +220,18 @@ export async function initFf14Reader({ timelineData }) {
     <div class="ff-reader-bar">
       <nav class="ff-reader-branches" aria-label="记录分支"></nav>
       <select class="ff-reader-jump" aria-label="跳转章节"></select>
+      <button type="button" class="ff-focus-toggle" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M12 7C9 5 5 4 2 5v13c3-1 7 0 10 2 3-2 7-3 10-2V5c-3-1-7 0-10 2v13"/>
+        </svg>
+        <span>静心阅读</span>
+      </button>
       <div class="ff-reader-tools"></div>
     </div>
+    <dialog class="ff-notes" aria-label="记录注记与来源">
+      <form method="dialog"><button type="submit" autofocus>关闭 ×</button></form>
+      <div class="ff-notes-body"></div>
+    </dialog>
     <div class="ff-reader-return" hidden><button type="button">← 返回原记录</button></div>
     <div class="ff-reader-progress" role="progressbar" aria-label="章节进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
     <div class="ff-reader-layout">
@@ -242,6 +259,46 @@ export async function initFf14Reader({ timelineData }) {
   });
 
   const toolPanel = root.querySelector('.reader-tools');
+  const focusToggle = root.querySelector('.ff-focus-toggle');
+  const notes = root.querySelector('.ff-notes');
+  const notesBody = notes.querySelector('.ff-notes-body');
+  listenToReadingMode();
+
+  function listenToReadingMode() {
+    focusToggle.addEventListener('click', () => {
+      const target = document.getElementById(activeEventId);
+      const cursor = readingCursor(target);
+      const quiet = root.classList.toggle('ff-quiet');
+      focusToggle.setAttribute('aria-pressed', String(quiet));
+      focusToggle.querySelector('span').textContent = quiet ? '退出静心' : '静心阅读';
+      // Keep the width change from sending the reader back to the start of a long record.
+      if (target) scrollToEvent(target.id, { updateHash: false, cursor });
+      if (!quiet) indicator.reveal();
+    }, { signal });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || event.isComposing || event.defaultPrevented || event.repeat ||
+          toolPanel.open || document.querySelector('dialog[open]') || !root.classList.contains('ff-quiet')) return;
+      event.preventDefault();
+      focusToggle.click();
+      focusToggle.focus({ preventScroll: true });
+    }, { signal });
+
+    manuscript.addEventListener('click', event => {
+      const button = event.target.closest('.ff-notes-toggle');
+      if (!button) return;
+      const id = button.closest('.ff-reader-event').id;
+      renderContext(notesBody, model.records.get(id), model.chapterByEventId.get(id));
+      notes.showModal();
+      notes.scrollTop = 0;
+    }, { signal });
+    notes.addEventListener('close', () => notesBody.replaceChildren(), { signal });
+    notes.addEventListener('click', event => {
+      if (event.target !== notes) return;
+      const rect = notes.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) notes.close();
+    }, { signal });
+  }
+
   document.addEventListener('pointerdown', event => {
     if (toolPanel.open && !toolPanel.contains(event.target)) toolPanel.open = false;
   }, { signal });
@@ -281,6 +338,10 @@ export async function initFf14Reader({ timelineData }) {
 
   function setActiveRecord(recordElement, { syncUrl = true } = {}) {
     if (!recordElement) return;
+    if (activeEventId !== recordElement.dataset.eventId) {
+      document.getElementById(activeEventId)?.classList.remove('is-reading');
+      recordElement.classList.add('is-reading');
+    }
     activeEventId = recordElement.dataset.eventId;
     readingTools.refresh();
     const chapter = model.chapterByEventId.get(activeEventId);
@@ -337,23 +398,52 @@ export async function initFf14Reader({ timelineData }) {
     });
   }
 
-  function scrollToEvent(eventId, { focus = false, updateHash = true } = {}) {
+  function readingCursor(target) {
+    if (!target) return null;
+    const line = root.querySelector('.ff-reader-bar').getBoundingClientRect().bottom + 26;
+    const bounds = target.getBoundingClientRect();
+    if (bounds.top >= line || bounds.bottom <= line) return null;
+    const left = bounds.left + bounds.width / 2;
+    const pos = document.caretPositionFromPoint?.(left, line);
+    const range = pos ? document.createRange() : document.caretRangeFromPoint?.(left, line);
+    if (pos) range.setStart(pos.offsetNode, pos.offset);
+    // The caret on an empty line can have a zero rectangle. Keep the next
+    // glyph in the same place, including the gap between paragraphs.
+    const text = range?.startContainer;
+    if (text?.nodeType === Node.TEXT_NODE && text.length && target.contains(text)) {
+      let i = range.startOffset;
+      while (i < text.length && !text.data[i].trim()) i++;
+      if (i === text.length) i = text.data.trimEnd().length - 1;
+      if (i >= 0) {
+        range.setStart(text, i);
+        range.setEnd(text, i + 1);
+      }
+    }
+    const anchor = range && target.contains(text) && range.getBoundingClientRect().height ? range : target;
+    return { anchor, offset: anchor.getBoundingClientRect().top - line };
+  }
+
+  function scrollToEvent(eventId, { focus = false, updateHash = true, cursor = null } = {}) {
     const target = document.getElementById(eventId);
     if (!target) return false;
     if (positionFrame) cancelAnimationFrame(positionFrame);
     isPositioning = true;
-    target.scrollIntoView({ block: 'start', behavior: 'instant' });
-    navigationScrollY = window.scrollY;
+    const align = () => {
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+      if (cursor) {
+        const top = root.querySelector('.ff-reader-bar').getBoundingClientRect().bottom + 26;
+        window.scrollBy({ top: cursor.anchor.getBoundingClientRect().top - top - cursor.offset, behavior: 'instant' });
+      }
+      navigationScrollY = window.scrollY;
+    };
+    align();
     setActiveRecord(target, { syncUrl: updateHash });
     if (focus) target.focus({ preventScroll: true });
     // Re-align once after content-visibility has laid out the destination.
     // Observers resume on subsequent scrolling, not the initial notification.
     positionFrame = requestAnimationFrame(() => {
       positionFrame = 0;
-      if (target.isConnected) {
-        target.scrollIntoView({ block: 'start', behavior: 'instant' });
-        navigationScrollY = window.scrollY;
-      }
+      if (target.isConnected) align();
       isPositioning = false;
     });
     return true;

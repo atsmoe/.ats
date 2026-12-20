@@ -333,6 +333,99 @@ function createRouteGuide(record, selected, endingPriority) {
   return details;
 }
 
+// A run can span a reload, but never changes a bookmark or shared URL.
+// Only necessary steps count. Optional support and final conditions stay separate.
+function trackRoute(details, record, shortcut, signal) {
+  const route = details.querySelector('.is-route-sequence');
+  const steps = [...route.querySelectorAll('.is-route-step')];
+  const key = `ats.arknights.run.${record.id}.${document.body.dataset.version}`;
+  let saved = '';
+  try { saved = sessionStorage.getItem(key) || ''; } catch { /* session storage may be disabled */ }
+
+  const bar = element('div', 'is-run');
+  const counter = element('span', 'is-run-count');
+  counter.setAttribute('aria-live', 'polite');
+  const next = element('button', '', '下个未完成');
+  const reset = element('button', '', '清空');
+  next.type = reset.type = 'button';
+  bar.append(counter, next, reset);
+  route.prepend(bar);
+
+  const inputs = steps.map((step, index) => {
+    const label = element('label', 'is-run-check');
+    const input = element('input');
+    input.type = 'checkbox';
+    input.autocomplete = 'off';
+    input.checked = saved.length === steps.length && saved[index] === '1';
+    input.setAttribute('aria-label', `完成第${index + 1}步，${step.querySelector('h5').textContent}`);
+    label.append(input, element('span'));
+    step.append(label);
+    return input;
+  });
+
+  let previous;
+  function draw(write = true) {
+    const complete = inputs.filter(input => input.checked).length;
+    bar.style.setProperty('--run', `${complete / inputs.length * 100}%`);
+    counter.textContent = complete === inputs.length ? `全部勾选 · ${complete} 步` : `已勾选 ${complete} / ${inputs.length}`;
+    shortcut.textContent = complete ? `${complete} / ${inputs.length} 步` : `${inputs.length} 步`;
+    next.textContent = complete === inputs.length ? '终局判定' : '下个未完成';
+    reset.disabled = !complete && !previous;
+    reset.textContent = previous ? '撤销清空' : '清空';
+    inputs.forEach((input, index) => {
+      steps[index].classList.toggle('is-checked', input.checked);
+      input.nextElementSibling.textContent = input.checked ? '已完成' : '标记完成';
+    });
+    if (write) {
+      try {
+        if (!complete) sessionStorage.removeItem(key);
+        else sessionStorage.setItem(key, inputs.map(input => Number(input.checked)).join(''));
+      } catch { /* Keep working for this view. */ }
+    }
+  }
+
+  route.addEventListener('change', () => { previous = null; draw(); }, { signal });
+  next.addEventListener('click', () => {
+    const index = inputs.findIndex(input => !input.checked);
+    const target = index < 0 ? details.querySelector('.is-route-state-grid, .is-route-final') : steps[index];
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start' });
+  }, { signal });
+  reset.addEventListener('click', () => {
+    const undo = previous;
+    previous = undo ? null : inputs.map(input => input.checked);
+    inputs.forEach((input, index) => { input.checked = undo ? undo[index] : false; });
+    draw();
+  }, { signal });
+  draw(false);
+}
+
+function mountRoutePicker(root, ids, records, select, signal) {
+  const picker = element('nav', 'is-itinerary');
+  picker.setAttribute('aria-label', '定位结局路线');
+  picker.append(element('h2', '', '选择结局路线'));
+  for (const [index, id] of ids.entries()) {
+    const guide = root.querySelector(`[data-route-for="${id}"]`);
+    if (!guide) continue;
+    const button = element('button');
+    const count = element('small');
+    button.type = 'button';
+    button.append(element('span', '', `0${index + 1}`), element('b', '', records[id].title), count);
+    button.addEventListener('click', () => {
+      select(id);
+      const summary = guide.querySelector('summary');
+      summary.focus({ preventScroll: true });
+      summary.scrollIntoView({ block: 'start' });
+    }, { signal });
+    picker.append(button);
+    trackRoute(guide, records[id], count, signal);
+  }
+  picker.append(element('p', '', '只计必要步骤，勾选保留在本标签页。'));
+  root.querySelector('.is-topic-masthead').append(picker);
+  signal.addEventListener('abort', () => picker.remove(), { once: true });
+}
+
 function createEndingCard(record, index, selectedId, onSelect, signal, endingPriority) {
   const article = element('article', 'is-ending-card');
   article.id = record.id;
@@ -554,6 +647,7 @@ export function initIntegratedStrategyTopic({ archive, contextId }) {
     ['links', '关联', createRelations(snapshot, theme)],
     ['sources', '来源', createSources(snapshot)],
   ], signal);
+  mountRoutePicker(root, ids, snapshot.recordsById, updateSelection, signal);
   content.setAttribute('aria-busy', 'false');
   initEndingBookmarks({ root: content, records: snapshot.recordsById, signal });
   for (const card of content.querySelectorAll('.is-ending-card')) {

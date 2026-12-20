@@ -12,29 +12,46 @@ cssFiles:
   - worlds.css
   - ff14-world.css
   - responsive.css
-  - catalog-cover.css
+  - ff14-lenses.css
 ---
 {% extends "base.njk" %}
-{% from "catalog-cover.njk" import catalogCover with context %}
+{% from "graphics.njk" import landscape, icon with context %}
 
 {% block content %}
 <article class="ff-atlas" id="reflection-atlas" aria-labelledby="reflection-title">
-  {% call catalogCover('reflection-title', 'REFLECTION PRISM', '镜界', '棱镜') %}
+  <header class="ff-prism-head frame">
+    <nav class="ff-lens-nav" aria-label="星海导航"><a href="./ff14.html">← 水晶星海</a><a href="./ff14-journeys.html">旅途星座 ↗</a></nav>
+    <div><h1 id="reflection-title">镜界棱镜</h1><p>{{ description }}</p></div>
     <div class="catalog-meta ff-atlas-legend">
       <span><i class="is-source"></i>原初世界</span>
       <span><i class="is-recorded"></i>已有记录</span>
       <span><i class="is-quiet"></i>暂无独立记录</span>
     </div>
-  {% endcall %}
+  </header>
 
-  <div class="ff-reflection-layout">
-    <div class="ff-prism-map" role="group" aria-label="十四世界星盘">
-      <div class="ff-prism-orbit ff-prism-orbit--outer" aria-hidden="true"></div>
-      <div class="ff-prism-orbit ff-prism-orbit--inner" aria-hidden="true"></div>
-      <div class="ff-prism-axis" aria-hidden="true"></div>
+  <div class="ff-reflection-layout frame">
+    <div class="ff-prism-map" role="group" aria-label="十四世界星盘" aria-describedby="ff-prism-caption">
+      {{ landscape(catalogArt, '(max-width: 960px) 100vw, 62vw', 'high') }}
+      <svg class="ff-orbits" viewBox="0 0 600 600" fill="none" stroke="currentColor" aria-hidden="true">
+        <g transform="translate(300 300)">
+          <circle r="267" stroke-dasharray="1 5.99" stroke-width="9"/>
+          <circle r="258"/><circle r="247" stroke-dasharray="25 4 3 4"/>
+          <circle r="197"/><circle r="166" stroke-dasharray="2 6"/>
+          <circle r="119"/>
+          {% for i in range(0, 13) %}
+          <g transform="rotate({{ i * 360 / 13 }})">
+            <path d="M0 -245L-46 -133 0 -119 46 -133Z M-46 -133L46 -133 M0 -118V-196" opacity=".65"/>
+            <path d="M0 -253L-5 -269 0 -281 5 -269Z" fill="currentColor"/>
+          </g>
+          {% endfor %}
+        </g>
+      </svg>
+      <div class="ff-compass" aria-hidden="true"><div class="ff-bearing"><i></i></div></div>
       {% for reflection in ff14Catalog.reflections %}
       <button class="ff-reflection-node ff-reflection-node--{{ reflection.tone }}{% if loop.first %} is-active{% endif %}"
         type="button"
+        style="--azimuth:{{ (loop.index0 - 1) * 360 / 13 }}deg"
+        data-count="{{ reflection.records.length }}"
         data-reflection-id="{{ reflection.id }}"
         aria-pressed="{% if loop.first %}true{% else %}false{% endif %}"
         aria-controls="{{ reflection.id }}">
@@ -43,10 +60,14 @@ cssFiles:
         <i></i>
       </button>
       {% endfor %}
-      <div class="ff-prism-caption" aria-hidden="true"><span>THE SUNDERING</span><i></i><span>NOT TO SCALE</span></div>
+      <div class="ff-prism-caption" id="ff-prism-caption">点选世界 · 拖动指针</div>
     </div>
 
     <div class="ff-reflection-panels" aria-live="polite">
+      <nav class="ff-known" hidden aria-label="切换已有记录的世界">
+        <span></span>
+        <button type="button">下一处有记录的世界 →</button>
+      </nav>
       <button class="ff-back-to-picker" type="button" hidden>↑ 返回十四世界星盘</button>
       {% for reflection in ff14Catalog.reflections %}
       <section class="ff-reflection-panel ff-reflection-panel--{{ reflection.tone }}"
@@ -78,7 +99,7 @@ cssFiles:
     </div>
   </div>
 
-  <aside class="ff-model-rule">
+  <aside class="ff-model-rule frame">
     <strong>收录说明</strong>
     <p>第八灵灾相关未来按时间分支记录；天外文明归入星海航路；Vana’diel 作为联动外部世界单独标注。镜像世界编号仅对应世界分裂后的十三个镜像。</p>
     <a href="https://na.finalfantasyxiv.com/lodestone/topics/detail/97a2a4790be2d450e2737f8a53e8d0ce19fc122d" target="_blank" rel="noopener noreferrer">设定参考 / Encyclopædia Eorzea III ↗</a>

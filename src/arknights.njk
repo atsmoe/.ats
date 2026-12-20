@@ -20,9 +20,33 @@ cssFiles:
 
 {% block content %}
 <article class="terra-world" id="terra-world" aria-labelledby="terra-world-title">
-  {% call worldCover(site.destination[worldId], 'terra-world-title') %}
+  {% set fieldMap %}
+  <aside class="terra-brief" aria-label="按地区查阅编年">
+    <header>
+      <span>地区索引</span>
+      <button type="button" data-atlas-launch aria-haspopup="dialog" aria-controls="terra-map-dialog" hidden>放大地图 {{ icon('arrow', 16) }}</button>
+    </header>
+    <div class="terra-survey">
+      <div class="terra-survey-plane">
+        <img width="960" height="1291" src="./assets/images/arknights/terra-community-administrative-map-preview.webp" alt="">
+        {% for pin in arknightsChronicle.points %}
+        <a href="./arknights-chronicle.html?q={{ pin.name }}" style="--pin-x:{{ pin.x }}%;--pin-y:{{ pin.y }}%"
+           data-pin-count="{{ pin.count }}" aria-label="查阅{{ pin.name }}相关编年，共 {{ pin.count }} 条">{{ pin.name }}</a>
+        {% endfor %}
+      </div>
+      <span class="terra-north" aria-hidden="true">N</span>
+    </div>
+    <footer><span>社区地图节选</span><strong>选取地名，查阅相关编年 ↗</strong></footer>
+  </aside>
+  {% endset %}
+  {% call worldCover(site.destination[worldId], 'terra-world-title', fieldMap) %}
     <a class="terra-chronicle-launch" href="./arknights-chronicle.html">进入主世界线{{ icon('arrow', 18) }}</a>
   {% endcall %}
+
+  <a class="terra-latest frame" href="./{{ site.destination[worldId].spotlight.href }}">
+    <span>{{ site.destination[worldId].spotlight.topic }}</span>
+    <strong>{{ site.destination[worldId].spotlight.title }} {{ icon('arrow', 18) }}</strong>
+  </a>
 
   {% include "reading-entrance.njk" %}
 

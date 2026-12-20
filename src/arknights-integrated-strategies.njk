@@ -11,6 +11,7 @@ cssFiles:
   - worlds.css
   - arknights-world.css
   - responsive.css
+  - terra-field.css
 ---
 {% extends "base.njk" %}
 {% from "topic-card.njk" import topicCard with context %}
@@ -27,8 +28,23 @@ cssFiles:
     <h1 id="is-index-title">集成战略<span>世界线</span></h1>
     <p>按发布顺序收录 {{ arknightsTopics | length }} 个主题、{{ endingCount }} 个结局。各篇独立讲述一段探索，从共同起点走向不同的结局。</p>
   </header>
-  <div class="is-topic-grid frame" data-is-index>
+  <div class="is-console frame">
+    <div class="is-controls" hidden>
+      <div class="is-mode" role="group" aria-label="主题视图">
+        <button type="button" data-view-mode="exhibit" aria-pressed="true">主题展览</button>
+        <button type="button" data-view-mode="list" aria-pressed="false">全部清单</button>
+      </div>
+      <div class="is-channels" role="group" aria-label="选择主题">
+        {% for topic in arknightsTopics %}
+        <button type="button" data-channel="{{ topic.slug }}" aria-pressed="{{ loop.first }}">
+          <span>0{{ topic.order }}</span><strong>{{ topic.name }}</strong><small>{{ topic.endings | length }} 结局</small>
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+  <div class="is-topic-grid" data-is-index>
     {% for topic in arknightsTopics %}{{ topicCard(topic) }}{% endfor %}
+  </div>
   </div>
   <aside class="is-index-note frame">专题包含完整剧情、结局和达成条件。首次进入时会提醒你确认剧透范围。</aside>
 </article>

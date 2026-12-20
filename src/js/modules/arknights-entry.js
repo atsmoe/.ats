@@ -50,6 +50,24 @@ function initTerraMapDialog() {
     setZoomed(!viewport.classList.contains('is-zoomed'), focus);
   }
 
+  const brief = document.querySelector('.terra-brief footer strong');
+  if (brief) {
+    const hint = brief.textContent;
+    for (const pin of document.querySelectorAll('.terra-survey [data-pin-count]')) {
+      const show = () => { brief.textContent = pin.textContent + ' · ' + pin.dataset.pinCount + ' 条记录 ↗'; };
+      const clear = () => { brief.textContent = hint; };
+      pin.addEventListener('pointerenter', show);
+      pin.addEventListener('pointerleave', clear);
+      pin.addEventListener('focus', show);
+      pin.addEventListener('blur', clear);
+    }
+  }
+
+  const atlas = document.querySelector('[data-atlas-launch]');
+  if (atlas && typeof dialog.showModal === 'function') {
+    atlas.hidden = false;
+    atlas.addEventListener('click', () => dialog.showModal());
+  }
   openButton.addEventListener('click', () => {
     if (typeof dialog.showModal === 'function') dialog.showModal();
   });

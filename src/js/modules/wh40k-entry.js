@@ -1,3 +1,4 @@
+import { ANIM } from './anim-tokens.js';
 import { legacyWh40kDestination } from './wh40k-routing.js';
 
 let interactionController = null;
@@ -18,9 +19,83 @@ function listen(node, type, handler) {
   node.addEventListener(type, handler, { signal: interactionController.signal });
 }
 
+function initSignals() {
+  const controls = document.querySelector('.wh-frequencies');
+  const reports = document.querySelectorAll('[data-report]');
+  const cover = document.querySelector('.world-cover');
+  if (!controls || !reports.length) return;
+  controls.hidden = false;
+  const buttons = [...controls.children];
+  for (const [index, button] of buttons.entries()) {
+    button.tabIndex = button.getAttribute('aria-pressed') === 'true' ? 0 : -1;
+    listen(button, 'keydown', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      const directions = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -1, ArrowDown: 1 };
+      const delta = directions[event.key];
+      if (!delta && event.key !== 'Home' && event.key !== 'End') return;
+      const target = event.key === 'Home' ? buttons[0] : event.key === 'End' ? buttons.at(-1)
+        : buttons[(index + delta + buttons.length) % buttons.length];
+      event.preventDefault();
+      target.focus();
+      target.click();
+    });
+    listen(button, 'click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      for (const item of buttons) {
+        item.tabIndex = item === button ? 0 : -1;
+        item.setAttribute('aria-pressed', String(item === button));
+      }
+      for (const report of reports) report.hidden = report.dataset.report !== button.dataset.signal;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const ring = cover.querySelector('.world-inlay g[transform]');
+        ring?.getAnimations().forEach(animation => animation.cancel());
+        ring?.animate([{ rotate: '-65deg' }, { rotate: '0deg' }], { duration: ANIM.duration.acquire, easing: ANIM.easing.out });
+      }
+    });
+  }
+}
+
+function initComparison(cards) {
+  const selectors = [...document.querySelectorAll('[data-compare-side]')];
+  const output = document.querySelector('.wh-common-records');
+  const entries = new Map(cards.map(card => [
+    card.id, [...card.querySelectorAll('[data-record]')],
+  ]));
+  const [first, second] = selectors;
+
+  function compare() {
+    for (const selector of selectors) {
+      const other = selector === first ? second : first;
+      for (const option of selector.options) option.disabled = option.value === other.value;
+    }
+    const shared = entries.get(first.value).filter(link =>
+      entries.get(second.value).some(item => item.dataset.record === link.dataset.record));
+    const count = document.createElement('p');
+    count.textContent = shared.length ? `共同收录 · ${shared.length} 条` : '当前档案未收录双方的共同事件。';
+    output.replaceChildren(count);
+    for (const record of shared) {
+      const link = document.createElement('a');
+      link.href = record.href;
+      link.textContent = record.querySelector('strong').textContent + ' →';
+      output.append(link);
+    }
+  }
+
+  for (const selector of selectors) listen(selector, 'change', compare);
+  compare();
+}
+
 function initFactionIndex() {
   const cards = [...document.querySelectorAll('[data-faction-id]')];
   const filters = [...document.querySelectorAll('[data-faction-filter]')];
+
+  document.querySelector('.wh-roll-call').hidden = false;
+  for (const button of filters) {
+    const group = button.dataset.factionFilter;
+    const count = cards.filter(card => group === 'all' || card.dataset.factionGroup === group).length;
+    button.querySelector('span').textContent = String(count).padStart(2, '0');
+  }
+  initComparison(cards);
 
   function filter(group) {
     const open = cards.find(card => card.id === location.hash.slice(1));
@@ -62,10 +137,24 @@ function initWarZones() {
   const cards = [...document.querySelectorAll('[data-zone-id]')];
   const points = [...document.querySelectorAll('.wh-zone-point')];
 
-  const status = document.querySelector('.wh-map-status');
+  const map = document.getElementById('war-map');
+  map.style.setProperty('--wh-scan', `${ANIM.duration.ambient}ms ${ANIM.easing.inOut}`);
+  const coords = map.querySelector('.wh-coordinates');
+  const status = map.querySelector('.wh-map-status');
   const current = () => points.find(point => point.classList.contains('is-active'));
   function label(point) {
-    if (status) status.textContent = point?.getAttribute('aria-label') || '选择战区';
+    const title = point?.getAttribute('aria-label') || '选择战区';
+    if (status.textContent === title) return;
+    status.textContent = title;
+    map.classList.toggle('is-tracking', Boolean(point));
+    if (point) {
+      const [x, y] = ['--x', '--y'].map(key => point.style.getPropertyValue(key));
+      map.style.setProperty('--target-x', x);
+      map.style.setProperty('--target-y', y);
+      coords.textContent = `X ${parseInt(x, 10)} · Y ${parseInt(y, 10)}`;
+    } else {
+      coords.textContent = 'M42';
+    }
   }
 
   function select(zoneId, { reveal = false, focus = false } = {}) {
@@ -85,16 +174,31 @@ function initWarZones() {
     label(current());
     replaceQuery('zone', zoneId);
     if (focus) target?.querySelector('.wh-zone-trigger').focus({ preventScroll: true });
-    if (reveal) target?.scrollIntoView({ block: 'start', behavior: focus ? 'auto' : 'instant' });
+    if (reveal && target) {
+      const view = map.getBoundingClientRect();
+      const panel = target.getBoundingClientRect();
+      if (view.right < panel.left && panel.top >= view.top && panel.bottom <= window.innerHeight) return;
+      target.scrollIntoView({ block: 'start', behavior: focus ? 'auto' : 'instant' });
+    }
   }
 
   for (const point of points) {
+    listen(point, 'keydown', event => {
+      const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: 1, ArrowUp: -1 }[event.key];
+      if (!delta || event.altKey || event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      points[(points.indexOf(point) + delta + points.length) % points.length].focus();
+    });
     listen(point, 'click', () => select(point.dataset.zoneTarget, { reveal: true, focus: true }));
     for (const type of ['pointerenter', 'focus']) listen(point, type, () => label(point));
     for (const type of ['pointerleave', 'blur']) listen(point, type, () => label(current()));
   }
   for (const card of cards) {
-    listen(card.querySelector('.wh-zone-trigger'), 'click', () => {
+    const trigger = card.querySelector('.wh-zone-trigger');
+    const point = points.find(item => item.dataset.zoneTarget === card.dataset.zoneId);
+    for (const type of ['pointerenter', 'focus']) listen(trigger, type, () => label(point));
+    for (const type of ['pointerleave', 'blur']) listen(trigger, type, () => label(current()));
+    listen(trigger, 'click', () => {
       select(card.classList.contains('is-active') ? '' : card.dataset.zoneId);
     });
     listen(card.querySelector('.wh-return-map'), 'click', event => {
@@ -127,6 +231,7 @@ export function initWh40kEntry() {
     return null;
   }
 
+  if (pageType === 'wh40k-home') initSignals();
   if (pageType === 'wh40k-factions') initFactionIndex();
   if (pageType === 'wh40k-war-zones') initWarZones();
 }

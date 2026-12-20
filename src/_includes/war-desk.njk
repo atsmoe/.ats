@@ -1,0 +1,44 @@
+{% from "graphics.njk" import landscape, icon with context %}
+{% macro commandHeading(headingId, title, kicker) %}
+<header class="wh-command-heading">
+  {{ landscape(catalogArt, '100vw', 'high') }}
+  <div class="frame">
+    <div>
+      <a class="wh-command-back" href="./wh40k.html">← 破碎银河</a>
+      <h1 id="{{ headingId }}">{{ title }}<small lang="en">{{ kicker }}</small></h1>
+      <p>{{ description }}</p>
+    </div>
+    <nav class="wh-command-tabs" aria-label="银河档案">
+      <a href="./wh40k-chronicle.html">银河纪元</a>
+      <a href="./wh40k-factions.html"{% if pageType == 'wh40k-factions' %} aria-current="page"{% endif %}>势力谱系</a>
+      <a href="./wh40k-war-zones.html"{% if pageType == 'wh40k-war-zones' %} aria-current="page"{% endif %}>当前战区</a>
+    </nav>
+  </div>
+</header>
+{% endmacro %}
+
+{# Geometric field marks keyed to the nine catalog families. #}
+{% macro insignia(code) %}
+<svg class="wh-field-mark" aria-hidden="true" viewBox="0 0 56 64" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round">
+  <path opacity=".45" d="M4 5H52V42L28 60 4 42Z M9 10H47M11 46V36M45 46V36"/>
+  {% if code == 'IMP' %}
+    <path d="M27 49V16L21 22H35L29 16V49M13 18V32L23 39V28L17 24V32M43 18V32L33 39V28L39 24V32M23 43H33"/>
+  {% elif code == 'CHS' %}
+    <path d="M28 13L32 28 43 21 36 34 44 41 30 39 23 51 22 37 11 37 21 29 17 17 26 25Z M24 32L28 28 32 32 28 37Z"/>
+  {% elif code == 'AEL' %}
+    <path d="M28 13L19 29 28 50 37 29Z M16 39L28 24 40 39M28 24V50 M12 23L18 19M44 23L38 19"/>
+  {% elif code == 'NCR' %}
+    <path d="M14 17V33L28 47 42 33V17M19 16V29L28 38 37 29V16M28 14V50 M23 21H33V27H23Z"/>
+  {% elif code == 'ORK' %}
+    <path d="M11 18L19 23 25 18 30 24 39 19 43 34 35 40 33 47H23L21 40 14 36Z M17 28L24 31H17Z M38 27L32 31H38Z M24 42V37H32V42M28 42V38"/>
+  {% elif code == 'TYR' %}
+    <path d="M14 18Q8 37 28 50Q48 37 42 18L34 29 28 13 22 29ZM19 30L28 39 37 30 M28 24V49"/>
+  {% elif code == 'GSC' %}
+    <path d="M41 28A14 14 0 1 0 31 45Q17 32 27 24Q35 19 41 28Z M18 15L22 19M15 25L9 23M14 35L9 37M34 14L33 18"/><circle cx="34" cy="34" r="5"/>
+  {% elif code == 'TAU' %}
+    <circle cx="28" cy="31" r="15"/><path d="M13 31H43M28 16V37M18 26H38 M23 40H33"/>
+  {% else %}
+    <path d="M12 18H44L36 28 41 33 28 47 15 33 20 28Z M21 22H35L28 31Z M21 32L28 39 35 32M28 39V46"/>
+  {% endif %}
+</svg>
+{% endmacro %}

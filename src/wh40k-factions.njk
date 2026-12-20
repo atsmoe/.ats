@@ -12,39 +12,60 @@ cssFiles:
   - worlds.css
   - wh40k-world.css
   - responsive.css
-  - catalog-cover.css
+  - wh40k-strategy.css
 ---
 {% extends "base.njk" %}
-{% from "catalog-cover.njk" import catalogCover with context %}
+{% from "graphics.njk" import landscape, icon with context %}
+{% from "war-desk.njk" import commandHeading, insignia with context %}
 
 {% block content %}
 <article class="wh-catalog" id="faction-index" aria-labelledby="faction-title">
-  {% call catalogCover('faction-title', 'BELLIGERENT INDEX', '势力', '谱系') %}
-    <div class="wh-filter-bar" role="group" aria-label="筛选势力">
-      <button class="is-active" type="button" data-faction-filter="all" aria-pressed="true">全部</button>
-      <button type="button" data-faction-filter="humanity" aria-pressed="false">人类</button>
-      <button type="button" data-faction-filter="warp" aria-pressed="false">混沌</button>
-      <button type="button" data-faction-filter="xenos" aria-pressed="false">异形</button>
-    </div>
-  {% endcall %}
-
+  {{ commandHeading('faction-title', '势力谱系', 'BELLIGERENT INDEX') }}
+  <div class="wh-roster frame">
+    <aside class="wh-roll-call" hidden>
+      <div class="wh-desk-label">势力分类 <small>INDEX</small></div>
+      <div class="wh-filter-bar" role="group" aria-label="筛选势力">
+        {% for group, name in { 'all':'全部', 'humanity':'人类', 'warp':'混沌', 'xenos':'异形' } %}
+        <button{% if loop.first %} class="is-active"{% endif %} type="button" data-faction-filter="{{ group }}" aria-pressed="{% if loop.first %}true{% else %}false{% endif %}">{{ name }}<span aria-hidden="true"></span></button>
+        {% endfor %}
+      </div>
+      <section class="wh-concordance" aria-labelledby="wh-pair-title">
+        <h2 class="wh-desk-label" id="wh-pair-title">共同战史 <small>COMPARE</small></h2>
+        <p>选两方，查找都收录过的事件。</p>
+        <div class="wh-pair">
+          {% for side in ['甲', '乙'] %}
+          {% set sideNo = loop.index %}
+          <select aria-label="对照势力{{ side }}" data-compare-side>
+            {% for faction in wh40kCatalog.factions %}
+            <option value="{{ faction.id }}"{% if loop.index == sideNo %} selected{% endif %}>{{ faction.name }}</option>
+            {% endfor %}
+          </select>
+          {% if loop.first %}<span aria-hidden="true">×</span>{% endif %}
+          {% endfor %}
+        </div>
+        <div class="wh-common-records" aria-live="polite" aria-atomic="true"></div>
+      </section>
+    </aside>
   <div class="wh-faction-grid">
     {% for faction in wh40kCatalog.factions %}
     <article class="wh-faction-card" id="{{ faction.id }}" data-faction-id="{{ faction.id }}" data-faction-group="{{ faction.group }}" data-record-count="{{ faction.records | length }}">
       <button class="wh-faction-trigger" type="button" data-faction-toggle="{{ faction.id }}" aria-expanded="false" aria-controls="{{ faction.id }}-detail">
-        <span class="wh-faction-code">{{ faction.code }}</span>
-        <span class="wh-faction-order">0{{ loop.index }}</span>
-        <strong>{{ faction.name }}</strong>
-        <small>{{ faction.latin }}</small>
+        {{ insignia(faction.code) }}
+        <span class="wh-faction-name"><strong>{{ faction.name }}</strong>
+        <small>{{ faction.latin }}</small></span>
         <span class="wh-faction-tone">{{ faction.tone }}</span>
-        <i><span>展开档案</span><span>收起档案</span> · {{ faction.records | length }} 条关联记录</i>
+        <i>{{ faction.records | length }} 条记录 <span aria-hidden="true"></span></i>
       </button>
       <div class="wh-faction-detail" id="{{ faction.id }}-detail" hidden>
         <p>{{ faction.summary }}</p>
-        <div><span>CHRONICLE LINKS</span><strong>{{ faction.records | length }}</strong></div>
+        {% if faction.zones.length %}
+        <nav class="wh-affiliates" aria-label="{{ faction.name }}关联战区">关联战区
+          {% for zone in faction.zones %}<a href="./wh40k-war-zones.html?zone={{ zone.id }}#{{ zone.id }}">{{ zone.name }} ↗</a>{% endfor %}
+        </nav>
+        {% endif %}
         <div class="wh-record-links" aria-label="{{ faction.name }}编年关联">
           {% for record in faction.records %}
-          <a href="./wh40k-chronicle.html#{{ record.id }}"><span>{{ record.dateDisplay }}</span><strong>{{ record.title }}</strong><i>→</i></a>
+          <a data-record="{{ record.id }}" href="./wh40k-chronicle.html#{{ record.id }}"><span>{{ record.dateDisplay }}</span><strong>{{ record.title }}</strong><i>→</i></a>
           {% endfor %}
         </div>
         {% for source in faction.sources %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">来源 / {{ source.title }} ↗</a>{% endfor %}
@@ -53,7 +74,8 @@ cssFiles:
     {% endfor %}
   </div>
 
+  </div>
   <footer class="wh-catalog-note"><strong>收录说明</strong><p>事件按所属势力归类。同一场战役可能出现在多方的记录中。</p></footer>
 </article>
-<noscript><style>.wh-filter-bar,.wh-faction-trigger i{display:none!important}.world-wh40k .wh-faction-detail[hidden]{display:block!important}</style></noscript>
+<noscript><style>.wh-roster{display:block!important}.wh-filter-bar,.wh-faction-trigger i{display:none!important}.world-wh40k .wh-faction-detail[hidden]{display:block!important}</style></noscript>
 {% endblock %}

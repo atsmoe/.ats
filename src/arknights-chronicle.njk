@@ -17,76 +17,54 @@ cssFiles:
   - reading-experience.css
 ---
 {% extends "base.njk" %}
+{% from "graphics.njk" import landscape, icon with context %}
 
 {% block content %}
 <div id="timeline" class="active">
   <header class="tl-cover">
+    {{ landscape('dispatch', '100vw', 'high') }}
     <div class="tl-cover-inner">
-      <span class="tl-cover-kicker">明日方舟 · TERRA</span>
-      <a class="tl-cover-back" href="./arknights.html"><span aria-hidden="true">←</span> 泰拉档案入口</a>
+      <a class="tl-cover-back" href="./arknights.html">← 泰拉大陆</a>
       <h1>主世界线</h1>
       <p>从前文明遗迹到罗德岛当下，按时间顺序查阅这片大地的事件。</p>
-      <div class="tl-cover-footer">
-        <div class="calendar-badge">泰 拉 历</div>
-        <span class="tl-cover-status">CHRONICLE NODE ARRAY / ONLINE</span>
-      </div>
+      <a class="ark-story-launch" href="./arknights-stories.html">从故事导读开始 {{ icon('arrow', 18) }}</a>
     </div>
-
-    <div class="tl-cover-telemetry" aria-hidden="true">
-      <div class="tl-telemetry-head">
-        <span>LANDSHIP ROUTE OBSERVATION</span>
-        <span>ARK / 01-CHRONICLE</span>
-      </div>
-      <svg viewBox="0 0 920 430" preserveAspectRatio="xMidYMid slice">
-        <g class="tl-telemetry-grid-lines">
-          <path d="M40 82H880M40 162H880M40 242H880M40 322H880" />
-          <path d="M120 28V398M280 28V398M440 28V398M600 28V398M760 28V398" />
-        </g>
-        <g class="tl-telemetry-orbits">
-          <ellipse cx="592" cy="217" rx="246" ry="126" />
-          <ellipse cx="592" cy="217" rx="164" ry="82" />
-          <circle cx="592" cy="217" r="34" />
-        </g>
-        <path class="tl-telemetry-route tl-telemetry-route--ghost" d="M28 316C122 298 174 195 280 211S410 337 514 278 632 90 742 112s112 99 162 78" />
-        <path class="tl-telemetry-route tl-telemetry-route--active" d="M28 316C122 298 174 195 280 211S410 337 514 278 632 90 742 112s112 99 162 78" />
-        <g class="tl-telemetry-nodes">
-          <circle cx="118" cy="276" r="7" />
-          <circle cx="280" cy="211" r="5" />
-          <circle cx="430" cy="307" r="6" />
-          <circle cx="592" cy="217" r="12" class="tl-telemetry-node--core" />
-          <circle cx="742" cy="112" r="7" />
-          <circle cx="858" cy="185" r="5" />
-        </g>
-        <g class="tl-telemetry-reticle">
-          <path d="M592 163V188M592 246V271M538 217H563M621 217H646" />
-          <path d="M558 183L572 197M612 237L626 251M626 183L612 197M572 237L558 251" />
-        </g>
-        <g class="tl-telemetry-labels">
-          <text x="128" y="266">NODE / 02</text>
-          <text x="602" y="205">RHODES ISLAND</text>
-          <text x="790" y="101" text-anchor="end">SIGNAL / 07</text>
-          <text x="790" y="350" text-anchor="end">ORIGINIUM DENSITY 0.71</text>
-        </g>
-      </svg>
-      <div class="tl-telemetry-foot">
-        <span>ROUTE MEMORY / STABLE</span>
-        <strong>TERRA // ACTIVE</strong>
+    <div class="tl-cover-telemetry" hidden>
+      <div class="ark-density-key"><span>档案分布</span><small>按时代筛选 · 共 {{ arknightsChronicle.records }} 条</small></div>
+      <div class="ark-histogram" role="group" aria-label="按时代筛选章节">
+        {% for era in arknightsChronicle.eras %}
+        <button type="button" data-ark-era="{{ loop.index }}" aria-pressed="false">
+          <span>{{ era.events | length }}<span class="sr-only"> 条</span></span>
+          <i aria-hidden="true"></i>
+          <b>{{ era.title }}</b>
+        </button>
+        {% endfor %}
       </div>
     </div>
   </header>
 
   <div id="ark-chronicle-directory" class="ark-chronicle-directory" role="region" tabindex="-1" aria-labelledby="ark-directory-title">
-    <header class="ark-directory-head">
-      <p>CHRONICLE CHAPTER INDEX / TERRA</p>
+    <div class="ark-lookup" hidden>
       <h2 id="ark-directory-title">章节目录</h2>
-      <p>按时代与时间段查阅主世界线；关键节点可直接进入，短篇同期档案在正文中展开。</p>
-    </header>
-    <a class="reader-resume-link" href="./arknights-stories.html">故事导读：孤岛风云 · 从入狱到离开哥伦比亚 →</a>
+      <label class="ark-record-search">
+        {{ icon('search', 18) }}
+        <input type="search" id="ark-lookup" placeholder="搜事件、人物、地点、日期或编号" aria-label="搜索泰拉主线记录" maxlength="120" autocomplete="off">
+      </label>
+      <select class="ark-era-select" aria-label="选择时代">
+        <option value="">全部时代</option>
+        {% for era in arknightsChronicle.eras %}<option value="{{ loop.index }}">{{ era.title }}</option>{% endfor %}
+      </select>
+      <label class="ark-major-only"><input type="checkbox" autocomplete="off">只看关键节点</label>
+      <button type="button" class="ark-clear">重置</button>
+      <p class="ark-count" aria-live="polite"></p>
+    </div>
     <a class="ark-reader-resume" data-ark-reader-resume data-ark-reader-target hidden>
       <span>继续上次阅读</span>
       <strong data-ark-reader-resume-title></strong>
     </a>
-    <div id="ark-chapter-list" class="ark-chapter-list" aria-live="polite"></div>
+    <div id="ark-chapter-list" class="ark-chapter-list"></div>
+    <div class="ark-record-matches" hidden></div>
+    <button class="ark-more-records" type="button" hidden>显示更多记录</button>
   </div>
 </div>
 
@@ -146,8 +124,11 @@ cssFiles:
     <nav class="ark-reader-index" aria-label="时代与章节索引">
       <div id="ark-reader-index-list"></div>
     </nav>
-    <div id="ark-reader-scroll" class="ark-reader-scroll" tabindex="0">
-      <div id="ark-reader-content" class="ark-reader-content"></div>
+    <div class="ark-reader-sheet">
+      <nav class="ark-event-track" aria-label="本章记录导航"></nav>
+      <div id="ark-reader-scroll" class="ark-reader-scroll" tabindex="0">
+        <div id="ark-reader-content" class="ark-reader-content"></div>
+      </div>
     </div>
     <details class="ark-reader-context-panel" open>
       <summary>当前记录与来源</summary>

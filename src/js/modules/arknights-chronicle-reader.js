@@ -1,4 +1,5 @@
 import { createChapterIndicator } from './reader-directory.js';
+import { initTerraDirectory, initTerraTrack } from './terra-directory.js';
 import { getBranches } from './data-access.js';
 import { normalizeEventSources } from './event-sources.js';
 import { worldRecordHref } from './world-routing.js';
@@ -130,6 +131,7 @@ function renderChapter(chapter) {
 
 export async function initArknightsChronicle() {
   const directory = document.getElementById('ark-chronicle-directory');
+  const cover = document.querySelector('#timeline .tl-cover');
   const directoryList = document.getElementById('ark-chapter-list');
   const reader = document.getElementById('ark-reader');
   const readerIndex = document.getElementById('ark-reader-index-list');
@@ -163,6 +165,7 @@ export async function initArknightsChronicle() {
   let isOpen = false;
   let returnFocus = null;
   let pageScrollY = 0;
+  let openerTop = null;
   let currentEventId = null;
   let currentChapterIndex = 0;
   let currentRecordNode = null;
@@ -204,9 +207,13 @@ export async function initArknightsChronicle() {
       );
       card.append(representative);
     }
-    card.style.setProperty('--ark-chapter-order', String(index));
+    card.dataset.sequence = String(index + 1).padStart(2, '0');
     directoryList.append(card);
   });
+
+  initTerraDirectory(directory, mainline.eras, model.chapters, displayTitle, signal);
+  const setTrack = initTerraTrack(reader.querySelector('.ark-event-track'),
+    id => revealTarget({ type: 'event', id }, false), displayTitle, signal);
 
   readerIndex.innerHTML = '';
   readerContent.innerHTML = '';
@@ -253,7 +260,10 @@ export async function initArknightsChronicle() {
     currentEventId = record.id;
     readingTools.refresh();
     const position = model.recordsById.get(record.id);
-    if (position) currentChapterIndex = position.chapterPosition;
+    if (position) {
+      currentChapterIndex = position.chapterPosition;
+      setTrack(model.chapters[currentChapterIndex], position.recordIndex);
+    }
     currentRecordNode?.classList.remove('is-current');
     currentRecordNode = recordNodeById.get(record.id) || null;
     currentRecordNode?.classList.add('is-current');
@@ -390,10 +400,12 @@ export async function initArknightsChronicle() {
     if (!isOpen) {
       pageScrollY = window.scrollY;
       returnFocus = opener || document.activeElement;
+      openerTop = opener?.getBoundingClientRect().top ?? null;
       reader.hidden = false;
       reader.setAttribute('aria-hidden', 'false');
       document.body.classList.add('ark-reader-open');
       directory.setAttribute('inert', '');
+      cover?.setAttribute('inert', '');
       siteNav?.setAttribute('inert', '');
       isOpen = true;
     }
@@ -413,6 +425,7 @@ export async function initArknightsChronicle() {
     reader.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('ark-reader-open');
     directory.removeAttribute('inert');
+    cover?.removeAttribute('inert');
     siteNav?.removeAttribute('inert');
     if (scrollFrame) cancelAnimationFrame(scrollFrame);
     scrollFrame = 0;
@@ -424,8 +437,17 @@ export async function initArknightsChronicle() {
     }
     window.scrollTo({ top: pageScrollY, behavior: 'auto' });
     if (restoreFocus) requestAnimationFrame(() => {
-      if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
-      else directory.focus({ preventScroll: true });
+      if (isOpen || signal.aborted) return;
+      const target = returnFocus?.isConnected ? returnFocus : directory;
+      // History can restore scroll before the new resume link above the results
+      // has settled. Restore the entry's screen position after both changes.
+      if (openerTop !== null && target !== directory) {
+        const rect = target.getBoundingClientRect();
+        const top = Math.max((siteNav?.getBoundingClientRect().bottom || 0) + 8,
+          Math.min(openerTop, innerHeight - rect.height - 8));
+        window.scrollBy({ top: rect.top - top, behavior: 'instant' });
+      }
+      target.focus({ preventScroll: true });
     });
   }
 
@@ -498,6 +520,7 @@ export async function initArknightsChronicle() {
     recordObserver?.disconnect();
     recordObserver = null;
     directory.removeAttribute('inert');
+    cover?.removeAttribute('inert');
     siteNav?.removeAttribute('inert');
     listenerController.abort();
   }

@@ -55,16 +55,25 @@ module.exports = function () {
       .map(record => ({ ...record, eraTitle: era.title }))
   ));
 
+  // Only link catalog entries with an explicit, shared chronicle record.
+  function associations(entry, entries) {
+    return entries
+      .filter(other => other.recordIds.some(id => entry.recordIds.includes(id)))
+      .map(({ id, name }) => ({ id, name }));
+  }
+
   return {
     coverage: source.archive.coverage,
     chronicleEras,
     excludedChronicleRecords,
     factions: source.archive.factionFamilies.map(faction => ({
       ...faction,
+      zones: associations(faction, source.archive.warZones),
       records: resolveRecords(faction.recordIds, records),
     })),
     warZones: source.archive.warZones.map(zone => ({
       ...zone,
+      factions: associations(zone, source.archive.factionFamilies),
       records: resolveRecords(zone.recordIds, records),
     })),
   };

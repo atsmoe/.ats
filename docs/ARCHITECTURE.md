@@ -20,7 +20,9 @@
 | 明日方舟 | `arknights.njk` | 泰拉场景与琥珀粒子 | `bundle.js` |
 | 战锤 40K | `wh40k.njk` | 破碎银河与深红粒子 | `bundle.js` |
 | 最终幻想 XIV | `ff14.njk` | 水晶星海与银蓝粒子 | `bundle.js` |
-| 故事导读、阵营、战区、镜界、旅途 | 共用 `catalog-cover.njk` | 独立场景插画 | `bundle.js` |
+| 泰拉故事导读 | `arknights-stories.njk` | 纸质卷宗与目录 | `terra-field-index.js` 跟踪阅读分节 |
+| 势力、战区 | `wh40k-factions.njk`、`wh40k-war-zones.njk` | `war-desk.njk` 的纹章与战区图 | `wh40k-entry.js` |
+| 镜界、旅途 | `ff14-reflections.njk`、`ff14-journeys.njk` | 星盘与版本星路 | `ff14-entry.js` |
 | 集成战略与七个专题 | `arknights-integrated-strategies.njk`、`arknights-is.njk` | 七幅主题插画 | `bundle.js` |
 | 三个编年 | `*-chronicle.njk` | 世界主题 | `bundle.js` 按世界加载阅读器 |
 | 我的阅读 | `library.njk` | Canvas 2D 冷色粒子 | `bundle.js` 按需加载 `reading-home.js` |
@@ -29,6 +31,12 @@
 | 档案检索 | `search.njk` | CSS 深空渐变 | `archive-search.js`，查询后加载 Pagefind |
 
 导航、世界卡片和场景封面分别复用 `nav.njk`、`world-cards.njk` 和 `world-cover.njk`。`_data/site.js` 维护展示名称与路径，记录数由各世界的源数据计算。`_data/highlights.js` 编排导读。
+
+世界内页仍由 `main.js` 按页面加载。入口共用主导航和链接排版，地图、战报、水晶由各自模板提供。世界背景在同一条 Canvas 绘制循环中根据预设绘制斜向尘粒、上升余烬或浮动星光，隐藏页面和减少动态效果时停止连续重绘。
+
+- 泰拉的地区数量和读者搜索都用 `terra-search.cjs` 生成检索文字。目录按需展示结果，章节内的滑块只在确认时跳到新记录。集成战略的主题选择随当前历史条目恢复，路线勾选只写入当前标签页的 `sessionStorage`。
+- 战区和势力的交叉链接由 `wh40kCatalog.js` 按共同记录编号生成。势力对照使用已渲染的记录链接，阅读器用本次加载的档案找到相关战区和势力。
+- 星海的镜界和旅途选择保留查询参数和片段。星盘在拖动中只预览，松开才写入历史。静心阅读与常规阅读共用正文、书签和章节进度。
 
 **架构红线**：
 
@@ -359,3 +367,4 @@ dist/
 | 2026-09-18 | V2.8.25 | OpenAI Codex | 补齐正式星图销毁重建、隐藏暂停、bfcache 与减少动态效果的生命周期边界。 | 执行 T02 / T06，保持视觉、资料和依赖版本不变。 |
 | 2026-12-20 | V2.8.26 | OpenAI Codex | 更新星图、阅读目录、场景封面和 ES 模块构建说明。 | 记录三个世界的导航与按页加载边界，便于维护稳定链接与阅读进度。 |
 | 2026-12-20 | V2.8.27 | OpenAI Codex | 记录星河、三个世界的星团和航线各自的绘制职责。 | 更换底图或调整运动时可定位到相应模块。 |
+| 2026-12-20 | V2.9.0 | OpenAI Codex | 更新三个世界的模板、交互及本地状态说明。 | 明确各页如何复用档案与链接，移除已停用的通用目录封面说明。 |

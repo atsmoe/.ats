@@ -1,7 +1,7 @@
 ---
 permalink: ./arknights-stories.html
 title: 明日方舟 · 故事导读
-bodyClass: world-arknights
+bodyClass: world-arknights ark-stories-page
 pageType: arknights-stories
 worldId: arknights
 catalogArt: dispatch
@@ -13,15 +13,21 @@ cssFiles:
   - arknights-world.css
   - responsive.css
   - reading-experience.css
-  - catalog-cover.css
+  - terra-field.css
 ---
 {% extends "base.njk" %}
-{% from "catalog-cover.njk" import catalogCover with context %}
+{% from "graphics.njk" import landscape with context %}
 {% block content %}
 <article class="story-dossiers">
-  {% call catalogCover('stories-title', 'STORY DOSSIERS', '从一段', '故事读起') %}
-    <a class="catalog-next" href="./arknights-chronicle.html">查看完整编年 →</a>
-  {% endcall %}
+  <div class="story-field frame">
+  <aside class="story-register">
+    <header>
+      {{ landscape(catalogArt, '(max-width: 860px) 100vw, 35vw', 'high') }}
+      <a href="./arknights.html">← 泰拉大陆</a>
+      <h1 id="stories-title">从一段<span>故事读起</span></h1>
+      <p>{{ description }}</p>
+      <a href="./arknights-chronicle.html">查看完整编年 →</a>
+    </header>
   <nav class="story-directory" aria-label="选择故事">
     {% for story in storyDossiers %}
     <a href="#{{ story.id }}">
@@ -31,17 +37,24 @@ cssFiles:
     </a>
     {% endfor %}
   </nav>
+  </aside>
+  <div class="story-files">
   {% for story in storyDossiers %}
   <section id="{{ story.id }}" class="story-dossier" aria-labelledby="{{ story.id }}-title">
-    <p class="reading-kicker">故事 {{ loop.index }} / {{ story.steps.length }} 节导读</p>
+    <div class="story-tab"><span>FILE / 0{{ loop.index }}</span><span>{{ story.steps.length }} 节导读</span></div>
     <h2 id="{{ story.id }}-title">{{ story.title }}</h2>
     <p>{{ story.summary }}</p>
     <details class="story-spoiler">
       <summary>展开故事导读 · 含剧情转折</summary>
       <p>{{ story.note }}</p>
+      <nav class="story-waypoints" aria-label="{{ story.title }}分节定位" hidden>
+        {% for step in story.steps %}
+          <button type="button" aria-controls="story-{{ step.eventId }}" aria-label="0{{ loop.index }} {{ step.label }}"><span>0{{ loop.index }}</span><b>{{ step.label }}</b></button>
+        {% endfor %}
+      </nav>
       <ol class="story-sequence">
         {% for step in story.steps %}
-        <li id="story-{{ step.eventId }}">
+        <li id="story-{{ step.eventId }}" tabindex="-1">
           <span class="reading-kicker">{{ step.label }}</span>
           <h3>{{ step.title }}</h3>
           <time>{{ step.record.dateDisplay }}{% if step.record.datePrecision === "approximate" %} · 约略时间{% endif %}</time>
@@ -64,5 +77,7 @@ cssFiles:
     </details>
   </section>
   {% endfor %}
+  </div>
+  </div>
 </article>
 {% endblock %}

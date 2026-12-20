@@ -19,7 +19,32 @@ cssFiles:
 
 {% block content %}
 <article class="wh-portal" id="wh40k-world" aria-labelledby="wh-world-title">
-  {% call worldCover(site.destination[worldId], 'wh-world-title') %}
+  {% set reports %}
+  <section class="wh-signals" aria-label="前线战报">
+    <div class="wh-signal-mark" aria-hidden="true">
+      <svg viewBox="0 0 60 46" width="60" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M3 4H57M7 9H53M12 14H48M17 19H43M22 24H38M28 9V38L30 42L32 38V9M23 28L30 34L37 28"/>
+        <path d="M30 3L42 15 30 27 18 15Z" stroke-width="3"/>
+      </svg>
+      前线战报
+    </div>
+    <div class="wh-signal-copy" aria-live="polite">
+      {% for zone in wh40kCatalog.warZones %}
+      <a href="./wh40k-war-zones.html?zone={{ zone.id }}#{{ zone.id }}" data-report="{{ zone.id }}"{% if not loop.first %} hidden{% endif %}>
+        <span>0{{ loop.index }} / {{ zone.code }}　·　{{ zone.status }}</span>
+        <strong>{% if loop.first %}{{ site.destination[worldId].spotlight.title }}{% else %}{{ zone.records[0].title }}{% endif %} {{ icon('arrow', 19) }}</strong>
+        <p>{{ zone.summary }}</p>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="wh-frequencies" role="group" aria-label="切换战区" hidden>
+      {% for zone in wh40kCatalog.warZones %}
+        <button type="button" data-signal="{{ zone.id }}" aria-pressed="{{ loop.first }}" aria-label="0{{ loop.index }} {{ zone.name }}" title="{{ zone.name }}">0{{ loop.index }}</button>
+      {% endfor %}
+    </div>
+  </section>
+  {% endset %}
+  {% call worldCover(site.destination[worldId], 'wh-world-title', reports) %}
     <a class="wh-chronicle-launch" href="./wh40k-chronicle.html">阅读银河纪元{{ icon('arrow', 18) }}</a>
   {% endcall %}
 
