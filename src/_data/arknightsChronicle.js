@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const stories = require('./arknightsStories.json');
+const readingCopy = require('./readingCopy');
 const { terms } = require('../js/modules/terra-search.cjs');
 
 // Percentages on the complete community map, before the cover crop.
@@ -22,8 +22,7 @@ module.exports = function () {
   }
 
   const eras = mainline.eras || [];
-  const titles = new Map(stories.flatMap(story => story.steps.map(step => [step.eventId, step.title])));
-  const rows = eras.flatMap(era => (era.events || []).map(record => terms(record, titles.get(record.id))));
+  const rows = eras.flatMap(era => (era.events || []).map(record => terms(record, readingCopy[record.id]?.readingTitle)));
   return {
     eras, records: rows.length,
     points: points.map(([name, x, y]) => ({

@@ -9,10 +9,9 @@
     {% endfor %}
   </nav>
   <details class="reading-coverage">
-    <summary>收录范围与待补内容 · 资料核验截至 {{ entrance.checked }}</summary>
+    <summary>收录范围与待核验内容 · 截至 {{ entrance.checked }}</summary>
     <p>{{ entrance.scope }}</p>
-    <p>以上日期对应内容核验，页面功能更新不会自动延长这一范围。</p>
     <ul>{% for gap in entrance.gaps %}<li>{{ gap }}</li>{% endfor %}</ul>
   </details>
-  <div class="reading-highlights"><span>本次推荐</span>{% for item in entrance.highlights %}<a href="{{ item.href }}">{{ item.text }} →</a>{% endfor %}{% if worldId == 'ff14' %}<a href="#ff-archive-boundary">查看收录边界 →</a>{% endif %}</div>
+  <div class="reading-highlights"><span>{{ entrance.more }}</span>{% for item in entrance.highlights %}<a href="{{ item.href }}">{{ item.text }} →</a>{% endfor %}{% if worldId == 'ff14' %}<a href="#ff-archive-boundary">查看版本范围 →</a>{% endif %}</div>
 </section>

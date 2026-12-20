@@ -111,8 +111,8 @@ function createOverview(snapshot, theme) {
   const grid = element('div', 'is-overview-grid');
   grid.appendChild(element('p', 'is-overview-copy', snapshot.context.description));
   const continuity = element('aside', 'is-continuity-note');
-  continuity.appendChild(element('span', '', 'WORLDLINE STATUS'));
-  continuity.appendChild(element('strong', '', '世界线性质'));
+  continuity.appendChild(element('span', '', 'READING THE ENDINGS'));
+  continuity.appendChild(element('strong', '', '如何读这些结局'));
   continuity.appendChild(element('p', '', snapshot.context.continuityNote));
   grid.appendChild(continuity);
 
@@ -133,7 +133,6 @@ function createStoryBeats(snapshot) {
   section.appendChild(createSectionHeading(
     '03 / STORY SEQUENCE',
     '剧情脉络',
-    '从共同起点到结局分歧的关键阶段。',
   ));
   const grid = element('div', 'is-story-grid');
   for (const [index, beat] of (snapshot.context.storyBeats || []).entries()) {
@@ -167,7 +166,7 @@ function createTopology(snapshot, theme, selectedId, onSelect, signal) {
     if (priority?.triggerMode) button.dataset.triggerMode = priority.triggerMode;
     button.setAttribute('aria-controls', record.id);
     button.setAttribute('aria-pressed', String(recordId === selectedId));
-    button.setAttribute('aria-description', 'P 为终局判定优先级，选择后跳到对应结局。');
+    button.setAttribute('aria-description', 'P 后的数字表示结局判定优先级。选择后跳到对应结局。');
     const meta = element('span', 'is-topology-node-meta');
     meta.append(
       element('span', 'is-topology-code', record.code || `0${index + 1}`),
@@ -463,7 +462,7 @@ function createEndingCard(record, index, selectedId, onSelect, signal, endingPri
   article.appendChild(element('p', 'is-ending-copy', record.description || '该记录暂无摘要。'));
   if (record.conditions) {
     const conditions = element('p', 'is-ending-conditions');
-    conditions.appendChild(element('strong', '', '观测条件'));
+    conditions.appendChild(element('strong', '', '达成条件'));
     conditions.append(` ${record.conditions}`);
     article.appendChild(conditions);
   }
@@ -519,7 +518,7 @@ function createEndings(snapshot, selectedId, onSelect, signal) {
   section.appendChild(createSectionHeading(
     '05 / OUTCOME RECORDS',
     '结局记录',
-    `${recordIds(snapshot).length} 条当前已核验记录。选择节点或记录查看详情，也可以分享当前视图。`,
+    `${recordIds(snapshot).length} 个结局。选中结局可查看剧情和达成条件。`,
   ));
   const bookmarkNote = element('p', 'is-ending-bookmark-note');
   bookmarkNote.dataset.endingBookmarkNote = '';
@@ -702,7 +701,7 @@ export function renderIntegratedStrategyError(message = '主题档案暂时无�
   const error = element('div', 'is-topic-error');
   error.appendChild(element('strong', '', 'SIGNAL LOST'));
   error.appendChild(element('p', '', message));
-  const link = element('a', '', '返回泰拉观测入口');
+  const link = element('a', '', '返回泰拉大陆');
   link.href = './arknights.html';
   error.appendChild(link);
   content.replaceChildren(error);

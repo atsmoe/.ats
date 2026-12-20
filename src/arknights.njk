@@ -1,6 +1,7 @@
 ---
 permalink: ./arknights.html
-title: 明日方舟 · 泰拉观测入口
+title: 明日方舟 · 泰拉大陆
+description: 明日方舟泰拉编年、故事卷宗与集成战略专题。点地图上的地名，可查当地发生过的事件。
 bodyClass: world-arknights ark-world-home
 pageType: arknights-home
 worldId: arknights
@@ -36,7 +37,7 @@ cssFiles:
       </div>
       <span class="terra-north" aria-hidden="true">N</span>
     </div>
-    <footer><span>社区地图节选</span><strong>选取地名，查阅相关编年 ↗</strong></footer>
+    <footer><span>社区地图节选</span><strong>点地名查事件 ↗</strong></footer>
   </aside>
   {% endset %}
   {% call worldCover(site.destination[worldId], 'terra-world-title', fieldMap) %}
@@ -62,20 +63,20 @@ cssFiles:
           <span>REGIONS / COMMUNITY MAP</span>
           <span class="terra-map-card-copy">
             <strong>地域与国家</strong>
-            <small>维多利亚、卡西米尔、萨米、炎国、伊比利亚与更多事件坐标。</small>
+            <small>地图上标有各国的疆域、城市和主要地形。</small>
             <i>点击查看全图 ↗</i>
           </span>
         </button>
       </article>
-      <article><span>ORGANIZATIONS</span><h3>组织与阵营</h3><p>罗德岛、各国机构、科研团体与非国家力量的行动关系。</p>
+      <article><span>ORGANIZATIONS</span><h3>组织与阵营</h3><p>查莱茵生命的研究，或翻看罗德岛与整合运动在切城的交锋。</p>
         <div class="atlas-queries">{% for term in ['罗德岛', '莱茵生命', '整合运动'] %}<a href="./search.html?q={{ term }}&amp;world=arknights">{{ term }} ↗</a>{% endfor %}</div>
       </article>
-      <article><span>CONCEPTS</span><h3>关键概念</h3><p>源石、天灾、海嗣、坍缩，以及泰拉文明始终要面对的问题。</p>
+      <article><span>CONCEPTS</span><h3>关键概念</h3><p>伊比利亚沿海有海嗣出没。萨米北方的探险队则要提防坍缩。</p>
         <div class="atlas-queries">{% for term in ['源石', '天灾', '海嗣', '坍缩'] %}<a href="./search.html?q={{ term }}&amp;world=arknights">{{ term }} ↗</a>{% endfor %}</div>
       </article>
     </div>
     <noscript><a href="./assets/images/arknights/terra-community-administrative-map.png">查看泰拉地图原图</a></noscript>
-    <p class="terra-note">地图由社区作者绘制。六边形区域依据官方公开信息，地形与部分标注为社区补充。</p>
+    <p class="terra-note">这张地图由社区作者绘制。六边形区域参考官方资料，地形与部分标注由作者补充。</p>
   </section>
 
   <section class="terra-secondary terra-is-preview" id="observations" aria-labelledby="observations-title">
@@ -84,7 +85,7 @@ cssFiles:
       <h2 id="observations-title">集成战略专题</h2>
       <a href="./arknights-integrated-strategies.html">查看完整索引 →</a>
     </div>
-    <p class="terra-is-preview-intro">七次探索各自拥有独立的背景、规则与结局记录。</p>
+    <p class="terra-is-preview-intro">每个主题都附有结局和达成条件。首次打开时，剧情详情默认收起。</p>
     <div class="terra-is-preview-grid">
       {% for topic in arknightsTopics %}{{ topicCard(topic, true) }}{% endfor %}
     </div>
@@ -107,7 +108,7 @@ cssFiles:
         <div class="terra-map-viewport" id="terra-map-viewport" tabindex="0" aria-label="泰拉地图查看区域；双击可切换两倍放大">
           <img src="./assets/images/arknights/terra-community-administrative-map.png" width="4081" height="5488" loading="lazy" decoding="async" alt="社区绘制的泰拉诸国行政概略图" draggable="false">
         </div>
-        <figcaption>六边形区域依据官方公开信息；地形与部分标注由社区补充。地图署名保留于原图。双击地图可切换两倍放大。</figcaption>
+        <figcaption>双击地图可放大两倍，再次双击复原。六边形区域参考官方资料，地形与部分标注由社区补充。作者署名见原图。</figcaption>
       </figure>
     </div>
   </dialog>

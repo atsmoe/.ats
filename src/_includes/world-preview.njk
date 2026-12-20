@@ -1,17 +1,17 @@
 {# Only the preview associated with the selected star is exposed in the dialog. #}
 <nav data-world-preview="arknights" class="trail-preview" aria-label="泰拉故事" hidden>
-  <h3>从一段故事读起</h3>
+  <h3>三份故事卷宗</h3>
   <div class="trail-stops">
     {% for story in arknightsStories %}
       <a href="./arknights-stories.html#{{ story.id }}">
         <span>{{ story.title.split('：')[0] }}</span>
-        <small>{{ story.steps | length }} 个节点</small>
+        <small>{{ story.steps | length }} 节导读</small>
       </a>
     {% endfor %}
   </div>
 </nav>
 <nav data-world-preview="wh40k" class="zone-preview" aria-label="战区索引" hidden>
-  <h3>战区索引 <small>资料截至 {{ wh40kCatalog.coverage.asOf }}</small></h3>
+  <h3>前线战报 <small>资料截至 {{ wh40kCatalog.coverage.asOf }}</small></h3>
   <div class="zone-roster">
     {% for zone in wh40kCatalog.warZones %}
       <a href="./wh40k-war-zones.html?zone={{ zone.id }}#{{ zone.id }}">
@@ -22,7 +22,7 @@
   </div>
 </nav>
 <section data-world-preview="ff14" class="voyage-preview" aria-label="按版本选择旅途" hidden>
-  <h3>选择旅途 <span class="voyage-steps" aria-hidden="true">{% for journey in ff14Catalog.journeys %}<i{% if loop.first %} class="lit"{% endif %}></i>{% endfor %}</span></h3>
+  <h3>重访旅途 <span class="voyage-steps" aria-hidden="true">{% for journey in ff14Catalog.journeys %}<i{% if loop.first %} class="lit"{% endif %}></i>{% endfor %}</span></h3>
   <div class="voyage-switch">
     <button type="button" data-step="-1" aria-label="上一段旅途">{{ icon('arrow', 18) }}</button>
     <div aria-live="polite" aria-atomic="true">

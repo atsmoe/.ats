@@ -375,7 +375,14 @@ test('quiet reading retains a mid-paragraph position; notes and settings each cl
   const cursor = () => page.evaluate(() => {
     const y = document.querySelector('.ff-reader-bar').getBoundingClientRect().bottom + 26;
     const point = document.caretPositionFromPoint(innerWidth / 2, y);
-    return point?.offsetNode.parentElement.closest('#ff14-323 .ff-reader-prose') ? point.offset : -1;
+    const prose = document.querySelector('#ff14-323 .ff-reader-prose');
+    if (!point || !prose?.contains(point.offsetNode)) return -1;
+    // A caret offset restarts at zero in every paragraph. Measure from the
+    // start of the full article so a jump to another paragraph also fails.
+    const read = document.createRange();
+    read.selectNodeContents(prose);
+    read.setEnd(point.offsetNode, point.offset);
+    return read.toString().length;
   });
   // Wait for the reader's second layout pass before starting a fresh scroll.
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));

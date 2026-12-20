@@ -1,7 +1,7 @@
 ---
 permalink: ./about.html
 title: 关于
-description: 了解群星之间的收录范围、阅读方式与参考资料。
+description: 群星之间的收录范围和参考资料，以及剧透设置、书签和阅读进度的保存方式。
 bodyClass: archive-desk
 pageType: about
 cssFiles:
@@ -18,23 +18,29 @@ cssFiles:
   <header class="desk-heading">
     <p class="overline" lang="en">{{ icon('diamond', 14) }}About the archive</p>
     <h1>关于群星之间</h1>
-    <p>《群星之间》是一份非官方的虚构世界档案，收录明日方舟、战锤40K与最终幻想XIV的人物、地点和事件。</p>
+    <p>群星之间是一份非官方的虚构世界档案。这里收录了明日方舟、战锤40K与最终幻想XIV的故事、编年和设定。</p>
   </header>
   <div class="desk-banner">{{ landscape('orbit', '(max-width: 860px) 100vw, 860px') }}</div>
   <section>
-    <h2>从哪里读起</h2>
-    <p><a href="./index.html">星图</a>上的每颗星都通向一个世界。编年页适合按时间查阅事件，专题页可以对照不同的阵营、旅途或结局。跨世界的关联记录会以“虫洞”标出。</p>
-    <p>想追踪一个人物的经历，可以用名字或别称检索，比如<a href="./search.html?q=水月">水月</a>。档案可能涉及剧情结局，阅读前可先查看各世界的收录范围。</p>
-    <p>阅读无需登录。编年阅读位置、书签和阅读偏好保存在当前浏览器中。下次来到这里，打开<a href="./library.html">我的阅读</a>就能接着读。</p>
+    <h2>有些故事隔了几章才有下文</h2>
+    <p>《火蓝之心》里，罗德岛赶上了汐斯塔的黑曜石节。到《火山旅梦》，人们已经要和旧城道别了。中间两年，赫尔曼找谁商量过搬家的事？<a href="./arknights-stories.html#siesta">汐斯塔的卷宗</a>把这几段剧情排在了一起。</p>
+    <p>战锤 40K 的战事常常同时发生。<a href="./wh40k-war-zones.html?zone=nachmund-gauntlet#nachmund-gauntlet">纳赫蒙德走廊的战报</a>单列了争夺这条航路的军队。最终幻想 XIV 的一些往事则写在秘话里。比如梅尔维布的<a href="./ff14-chronicle.html#ff14-a-001">「胜利号」</a>，最初是一只陆行鸟的名字。</p>
+    <p>编年页适合按时间查阅事件。也可以直接搜名字，比如<a href="./search.html?q=水月">水月</a>。标有「虫洞」的链接会跳到另一个世界的相关条目。</p>
   </section>
   <section>
-    <h2>资料与出处</h2>
+    <h2>剧透与书签</h2>
+    <p>担心剧透，可以在检索页勾选<a href="./search.html#hide-excerpt">「收起剧情摘要与编年正文」</a>。标题仍可能透露情节。第一次打开集成战略专题时，页面会另行提醒。</p>
+    <p>不用登录。<a href="./library.html">我的阅读</a>里有书签和上次读到的位置。它们和阅读偏好一起保存在当前浏览器里，换浏览器不会同步，清除站点数据也会删掉这些记录。</p>
+  </section>
+  <section>
+    <h2>资料从哪里来</h2>
+    <p>短标题和导读由本站编写。核对原文时，请看记录旁的出处和校注。各世界首页另列收录范围及上次核验日期。</p>
     <dl class="desk-sources">
       <dt>明日方舟</dt><dd>游戏剧情、官方设定集与 <a href="https://prts.wiki/" target="_blank" rel="noopener noreferrer">PRTS Wiki</a>。</dd>
       <dt>战锤 40K</dt><dd>Games Workshop 出版物、<a href="https://www.warhammer-community.com/" target="_blank" rel="noopener noreferrer">Warhammer Community</a> 与 <a href="https://wh40k.lexicanum.com/" target="_blank" rel="noopener noreferrer">Lexicanum</a>。</dd>
       <dt>最终幻想 XIV</dt><dd>Square Enix 出版物、<a href="https://na.finalfantasyxiv.com/" target="_blank" rel="noopener noreferrer">官方站</a>与<a href="https://ff14.huijiwiki.com/" target="_blank" rel="noopener noreferrer">最终幻想 XIV 中文维基</a>。</dd>
     </dl>
-    <p>原作内容的版权归各权利方所有。星图、世界入口、资料页和集成战略专题的封面为 AI 生成的场景插画，仅用于营造氛围。具体设定请以原作和条目所附的参考资料为准。</p>
+    <p>原作版权归各权利方所有。星图、世界入口、资料页和集成战略专题使用了 AI 生成的场景插画。插画仅作装饰，具体设定以原作和条目所附资料为准。</p>
   </section>
 </article>
 {% endblock %}

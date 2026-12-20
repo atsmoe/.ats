@@ -6,6 +6,10 @@ const fs = require('fs');
 const path = require('path');
 const { loadFf14AdmittedData } = require('../../scripts/lib/load-ff14-admitted-data.js');
 
+const readingCopy = require('../_data/readingCopy');
+const terraGuides = require('../editorial/arknights-chapters.json');
+const paragraphStarts = require('../editorial/arknights-paragraphs.json');
+
 const SRC_DATA = path.join(__dirname, '..', '_data');
 const DIST_DATA = path.join(__dirname, '..', '..', 'dist', 'data');
 
@@ -125,10 +129,32 @@ function validateCrossRefs(globalEventIds) {
   }
 }
 
+function withReadingCopy(record) {
+  const copy = readingCopy[record.id];
+  const starts = paragraphStarts[record.id];
+  if (!starts) return copy ? { ...record, ...copy } : record;
+
+  // Keep only offsets in the published archive, never a second copy of the prose.
+  const readingBreaks = [];
+  for (const start of starts) {
+    const index = record.description.indexOf(start);
+    if (index <= (readingBreaks.at(-1) || 0) || index !== record.description.lastIndexOf(start)) {
+      throw new Error(`${record.id} needs a new paragraph boundary for “${start}”`);
+    }
+    readingBreaks.push(index);
+  }
+  return { ...record, ...copy, readingBreaks };
+}
+
 function flattenBranchEvents(branch) {
   // Only return eras — the flat events array is rebuilt at runtime
   // by data-loader.js to avoid doubling the JSON payload.
-  return { eras: branch.eras || [] };
+  return {
+    eras: (branch.eras || []).map(era => ({
+      ...era,
+      events: (era.events || []).map(withReadingCopy),
+    })),
+  };
 }
 
 function archiveValidationErrors(worldId, data) {
@@ -418,7 +444,9 @@ function flattenWorld(data) {
   for (const entity of subEntities) {
     if (!entity.timeline || !entity.timeline.branches) continue;
     for (const branch of entity.timeline.branches) {
-      flat.branches.push(flattenBranch(branch));
+      const published = flattenBranch(branch);
+      if (data.world.id === 'arknights' && branch.id === 'mainline') published.chapterGuides = terraGuides;
+      flat.branches.push(published);
     }
   }
 

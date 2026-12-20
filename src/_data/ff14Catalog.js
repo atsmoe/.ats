@@ -1,5 +1,8 @@
 const fs = require('fs');
 const path = require('path');
+// Keep site-written introductions outside the source bound to the media manifest.
+const guide = require('../editorial/ff14-guide.json');
+const { inReadingOrder } = require('../editorial/ff14-reading.cjs');
 const { loadFf14AdmittedData } = require('../../scripts/lib/load-ff14-admitted-data.js');
 
 function collectBranchRecords(branch, records) {
@@ -25,7 +28,7 @@ function collectChronicleSections(branch, sections = []) {
       contextName: branch.name,
       id: era.id || `${branch.id}-${sections.length + 1}`,
       title: era.title,
-      events: era.events || [],
+      events: inReadingOrder(era),
     });
   }
   for (const child of branch.subBranches || []) collectChronicleSections(child, sections);
@@ -52,7 +55,7 @@ module.exports = async function () {
     .reduce((total, record) => total + (record.images?.length || 0), 0);
 
   return {
-    coverage: source.archive.coverage,
+    coverage: { ...source.archive.coverage, ...guide.coverage },
     stats: {
       records: records.size,
       mainline: chronicleEras.reduce((total, era) => total + era.events.length, 0),
@@ -67,10 +70,12 @@ module.exports = async function () {
     chronicleSections,
     reflections: source.archive.reflections.map(reflection => ({
       ...reflection,
+      summary: guide.reflections[reflection.id] || (reflection.recordIds?.length ? reflection.summary : '现有资料不足以确认这里的地貌、居民和近况。'),
       records: resolveRecords(reflection.recordIds, records),
     })),
     journeys: source.archive.journeys.map(journey => ({
       ...journey,
+      summary: guide.journeys[journey.id] || journey.summary,
       records: resolveRecords(journey.recordIds, records),
     })),
   };

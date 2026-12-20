@@ -1,6 +1,7 @@
 ---
 permalink: ./wh40k.html
-title: 战锤40K · 破碎银河观测入口
+title: 战锤 40K · 破碎银河
+description: 战锤 40K 战史与战区图。收录九大势力的参战记录、六处战区的战报，以及从天堂之战至今的银河纪年。
 bodyClass: world-wh40k wh-world-home
 pageType: wh40k-home
 worldId: wh40k
@@ -53,22 +54,22 @@ cssFiles:
   <section class="wh-situation" aria-labelledby="wh-situation-title">
     <div class="wh-section-heading">
       <span>GALAXY / M42</span>
-      <h2 id="wh-situation-title">裂隙两侧，战争仍在继续</h2>
+      <h2 id="wh-situation-title">大裂隙两侧的战况</h2>
     </div>
     <div class="wh-situation-grid">
       <article>
         <span>SANCTUS</span><h3>帝国圣域</h3>
-        <p>星炬的光仍能照到这里，利维坦虫巢舰队的攻势却已迫使帝国在多个战区同时防御。</p>
+        <p>星炬仍可为舰队导航。利维坦虫巢舰队改变了进攻方向，帝国被迫分兵。</p>
         <a href="./wh40k-war-zones.html?zone=fourth-tyrannic-war#fourth-tyrannic-war">第四次泰伦战争 →</a>
       </article>
       <article>
         <span>GREAT RIFT</span><h3>大裂隙</h3>
-        <p>航路与消息一同中断，横跨裂隙的纳赫蒙德走廊成为各方争夺的咽喉。</p>
+        <p>大批航路中断，纳赫蒙德走廊仍可通行。混沌诸军正与帝国争夺桑瓜·泰拉周边的航道。</p>
         <a href="./wh40k-chronicle.html#wh-118">纳赫蒙德走廊再燃 →</a>
       </article>
       <article id="imperium-nihilus">
         <span>NIHILUS</span><h3>帝国暗面</h3>
-        <p>在星炬照不到的边缘，钛帝国的第五次扩张球正向查尔纳斯推进。</p>
+        <p>星炬的光难以抵达帝国暗面。钛帝国的第五次扩张球已推进至查尔纳斯，战火波及维迪克星系。</p>
         <a href="./wh40k-chronicle.html#wh-121">第五次扩张球 →</a>
       </article>
     </div>
@@ -76,11 +77,11 @@ cssFiles:
 
   <section class="wh-coverage" aria-labelledby="wh-coverage-title">
     <div>
-      <span>ARCHIVE DISCIPLINE</span>
-      <h2 id="wh-coverage-title">收录边界</h2>
+      <span>FIELD SOURCES</span>
+      <h2 id="wh-coverage-title">战报与纪年</h2>
     </div>
     <p>{{ wh40k.archive.coverage.notice }}</p>
-    <dl><div><dt>版本</dt><dd>{{ wh40k.archive.coverage.edition }}</dd></div><div><dt>范围</dt><dd>{{ wh40k.archive.coverage.scope }}</dd></div><div><dt>状态</dt><dd>ACTIVE / 持续核验</dd></div></dl>
+    <dl><div><dt>版本</dt><dd>{{ wh40k.archive.coverage.edition }}</dd></div><div><dt>范围</dt><dd>{{ wh40k.archive.coverage.scope }}</dd></div><div><dt>资料截至</dt><dd>{{ wh40k.archive.coverage.asOf }}</dd></div></dl>
   </section>
 </article>
 {% endblock %}

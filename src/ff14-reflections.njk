@@ -1,11 +1,11 @@
 ---
 permalink: ./ff14-reflections.html
-title: 最终幻想XIV · 镜界棱镜
+title: 最终幻想 XIV · 镜界棱镜
 bodyClass: world-ff14 ff-reflections-page
 pageType: ff14-reflections
 worldId: ff14
 catalogArt: prism
-description: 一颗星球分裂成原初世界与十三个镜像世界。选择星盘上的世界，阅读它的命运。
+description: 原初世界与十三个镜像世界曾是一体。星盘上亮起的标记代表已有编年记录的世界。
 cssFiles:
   - base.css
   - nav.css
@@ -83,12 +83,15 @@ cssFiles:
         <p>{{ reflection.summary }}</p>
         <div class="ff-reflection-records">
           {% if reflection.records.length %}
-          <span>CANONICAL RECORDS / {{ reflection.records.length }}</span>
+          <span>相关编年 · {{ reflection.records.length }} 条</span>
           {% for record in reflection.records %}
-          <a href="./ff14-chronicle.html#{{ record.id }}"><time>{{ record.dateDisplay }}</time><strong>{{ record.title }}</strong><i>→</i></a>
+          <a href="./ff14-chronicle.html#{{ record.id }}"><time>{{ readingCopy[record.id].readingDate or record.dateDisplay }}</time><strong>{{ readingCopy[record.id].readingTitle or record.title }}</strong><i>→</i></a>
           {% endfor %}
           {% else %}
-          <div class="ff-quiet-record"><i></i><strong>NO PUBLIC INDEX</strong><p>目前没有足够的公开资料确认这个世界的身份与状态。</p></div>
+          <div class="ff-quiet-record">
+            <strong>相关设定</strong>
+            <p><a href="./ff14-chronicle.html#ff14-006">世界的分裂</a> · <a href="./ff14-chronicle.html#ff14-007">灵灾与世界合并</a></p>
+          </div>
           {% endif %}
         </div>
         <footer>
@@ -101,7 +104,7 @@ cssFiles:
 
   <aside class="ff-model-rule frame">
     <strong>收录说明</strong>
-    <p>第八灵灾相关未来按时间分支记录；天外文明归入星海航路；Vana’diel 作为联动外部世界单独标注。镜像世界编号仅对应世界分裂后的十三个镜像。</p>
+    <p>编号 1 至 13 只用于镜像世界。第八灵灾发生在另一条时间线上，天外文明与联动世界 Vana’diel 也不计入这十三个世界。</p>
     <a href="https://na.finalfantasyxiv.com/lodestone/topics/detail/97a2a4790be2d450e2737f8a53e8d0ce19fc122d" target="_blank" rel="noopener noreferrer">设定参考 / Encyclopædia Eorzea III ↗</a>
   </aside>
 </article>

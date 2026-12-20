@@ -1,6 +1,7 @@
 ---
 permalink: ./ff14.html
-title: 最终幻想XIV · 水晶星海
+title: 最终幻想 XIV · 水晶星海
+description: 最终幻想 XIV 的版本年表、镜像世界和秘话。可按资料片查阅主线，或在星盘上选择世界。
 bodyClass: world-ff14 ff-world-home
 pageType: ff14-home
 worldId: ff14
@@ -35,7 +36,7 @@ cssFiles:
             {% endfor %}
           </g>
         </svg>
-        <span class="ff-echo-prompt">{{ icon('prism', 18) }}触碰水晶<small>随机拾取一段旅途</small></span>
+        <span class="ff-echo-prompt">{{ icon('prism', 18) }}触碰水晶<small>随机重访一段旅途</small></span>
       </button>
       <div class="ff-echo-answer" id="ff-echo-answer" aria-live="polite" aria-atomic="true">
         <a href="./{{ featured.href }}"><small>{{ featured.topic }}</small><strong>{{ featured.title }}{{ icon('arrow', 18) }}</strong></a>
@@ -56,34 +57,34 @@ cssFiles:
 
   <section class="ff-saga-boundary" aria-labelledby="ff-saga-title">
     <header>
-      <span>ONE STAR / TWO GREAT MOVEMENTS</span>
-      <h2 id="ff-saga-title">终章落幕，下一张地图展开</h2>
+      <span>ENDWALKER & BEYOND</span>
+      <h2 id="ff-saga-title">《晓月之终途》前后</h2>
     </header>
     <div class="ff-saga-grid">
       <article>
         <span>1.x — 6.0</span>
-        <h3>旧星长篇</h3>
-        <p>海德林与佐迪亚克的故事在 6.0《晓月之终途》收束。这趟旅途从艾欧泽亚出发，一路走向星海深处。</p>
-        <a href="./ff14-journeys.html?journey=endwalker#endwalker">抵达终途 →</a>
+        <h3>海德林与佐迪亚克</h3>
+        <p>从旧艾欧泽亚延续至今的故事，最后一战远在宇宙尽头。海德林与佐迪亚克的篇章至此完结。</p>
+        <a href="./ff14-journeys.html?journey=endwalker#endwalker">重读 6.0 →</a>
       </article>
       <div class="ff-saga-crystal" aria-hidden="true"><i></i><i></i><i></i></div>
       <article>
         <span>6.1 — 7.x / EDITORIAL ARC</span>
         <h3>终章之后</h3>
-        <p>从 6.1 起，一张藏宝图把冒险者引向了第十三世界。本站将这段新旅程暂称为“终章之后”。</p>
-        <a href="./ff14-journeys.html?journey=newfound#newfound">重新启程 →</a>
+        <p>6.1 起，伙伴们有了各自的打算。从第十三世界的见闻到横渡大洋的远航，本站统称为「终章之后」。</p>
+        <a href="./ff14-journeys.html?journey=newfound#newfound">从 6.1 读起 →</a>
       </article>
     </div>
   </section>
 
   <section class="ff-archive-boundary" id="ff-archive-boundary" aria-labelledby="ff-boundary-title">
     <div>
-      <span>ARCHIVE ATTUNEMENT</span>
-      <h2 id="ff-boundary-title">收录边界</h2>
+      <span>PATCH NOTES</span>
+      <h2 id="ff-boundary-title">版本与收录范围</h2>
       <p>{{ ff14Catalog.coverage.notice }}</p>
     </div>
     <dl>
-      <div><dt>已收录记录</dt><dd>{{ ff14Catalog.stats.records }}</dd></div>
+      <div><dt>全部记录</dt><dd>{{ ff14Catalog.stats.records }}</dd></div>
       <div><dt>主编年</dt><dd>{{ ff14Catalog.stats.mainline }}</dd></div>
       <div><dt>镜像记录</dt><dd>{{ ff14Catalog.stats.reflections }}</dd></div>
       <div><dt>核验日期</dt><dd>{{ ff14Catalog.coverage.asOf }}</dd></div>

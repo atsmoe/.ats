@@ -25,9 +25,14 @@ const copySurfaces = collectFiles(
   filePath => {
     const relative = path.relative(SRC, filePath).replaceAll('\\', '/');
     if (relative.includes('prototype')) return false;
-    if (relative.endsWith('.njk')) return true;
+    if (relative.endsWith('.njk') || relative.startsWith('editorial/') && relative.endsWith('.json')) return true;
     return relative.startsWith('js/modules/') && relative.endsWith('.js');
   },
+);
+
+copySurfaces.push(
+  ...['site.js', 'readingEntrances.js', 'readingCopy.js', 'arknightsStories.json'].map(name => path.join(DATA, name)),
+  path.join(SRC, 'assets', 'data', 'wh40k-chapters.json'),
 );
 
 const rhetoricalPatterns = [
@@ -74,6 +79,7 @@ const editorialFieldNames = new Set([
   'synopsis',
   'sharedPremise',
   'topologyNote',
+  'continuityNote',
   'tone',
   'summary',
   'sourceNote',

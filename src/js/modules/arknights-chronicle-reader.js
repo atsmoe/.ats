@@ -8,6 +8,7 @@ import { initReaderTools } from './reader-tools.js';
 import { createWorldArchive } from './world-archive.js';
 import stories from '../../_data/arknightsStories.json';
 import {
+  arknightsParagraphs,
   arknightsReaderProgress,
   arknightsReaderTarget,
   buildArknightsChapters,
@@ -19,8 +20,8 @@ const storySteps = new Map(stories.flatMap(story => story.steps.map((step, index
   ...step, story, index, previous: story.steps[index - 1], next: story.steps[index + 1],
 }])));
 
-function displayTitle(record) { return storySteps.get(record.id)?.title || record.title || '未命名记录'; }
-function displayRecord(record) { return record ? { ...record, title: displayTitle(record) } : null; }
+function displayTitle(record) { return record.readingTitle || storySteps.get(record.id)?.title || record.title || '未命名记录'; }
+function displayRecord(record) { return record ? { ...record, title: displayTitle(record), dateDisplay: record.readingDate || record.dateDisplay } : null; }
 
 function element(name, className, text) {
   const node = document.createElement(name);
@@ -59,9 +60,14 @@ function renderRecord(record) {
   header.append(date, title);
   article.append(header);
 
-  const description = element('p', 'ark-reader-record-description', record.description || '');
-  description.dataset.arknightsDescription = '';
-  article.append(description);
+  if (record.description && record.description !== displayTitle(record)) {
+    const description = element('div', 'ark-reader-record-description');
+    for (const paragraph of arknightsParagraphs(record.description, record.readingBreaks)) {
+      description.append(element('p', '', paragraph));
+    }
+    description.dataset.arknightsDescription = '';
+    article.append(description);
+  }
   const related = storySteps.get(record.id);
   if (related) {
     const link = element('a', 'ark-reader-crossref', `故事导读 · ${related.story.title}`);
@@ -107,7 +113,7 @@ function renderChapter(chapter) {
   const header = element('header', 'ark-reader-chapter-head');
   header.tabIndex = -1;
   header.append(
-    element('p', 'ark-reader-chapter-era', chapter.eraTitle),
+    element('p', 'ark-reader-chapter-era', chapter.period),
     element('h2', '', chapter.title),
     element('p', 'ark-reader-chapter-intro', chapter.intro),
   );
@@ -151,7 +157,7 @@ export async function initArknightsChronicle() {
   const branches = await getBranches(WORLD_ID);
   const mainline = branches.find(branch => branch.id === 'mainline');
   if (!mainline) throw new Error('Arknights chronicle requires the canonical mainline branch');
-  const model = buildArknightsChapters(mainline.eras || []);
+  const model = buildArknightsChapters(mainline.eras || [], { chapterGuides: mainline.chapterGuides });
   const allRecords = model.chapters.flatMap(chapter => chapter.records);
   const bookmarkRecords = createWorldArchive({ world: { id: WORLD_ID }, branches }).explore().recordsById;
   const chapterById = new Map(model.chapters.map((chapter, index) => [chapter.id, { chapter, index }]));
@@ -188,7 +194,7 @@ export async function initArknightsChronicle() {
   directoryList.innerHTML = '';
   model.chapters.forEach((chapter, index) => {
     const card = element('article', 'ark-chapter-card');
-    const meta = element('p', 'ark-chapter-card-meta', `${chapter.records.length} 条记录 · ${chapter.keyEventCount} 个关键节点`);
+    const meta = element('p', 'ark-chapter-card-meta', `${chapter.period} · ${chapter.records.length} 条记录${chapter.keyEventCount ? ` · ${chapter.keyEventCount} 个关键节点` : ''}`);
     const title = element('h2');
     const link = element('a', 'ark-chapter-open', chapter.title);
     link.href = `#${chapter.id}`;
@@ -275,6 +281,11 @@ export async function initArknightsChronicle() {
       element('h2', 'ark-reader-context-title', displayTitle(record)),
       element('p', 'ark-reader-context-date', record.dateDisplay || '时间待确认'),
     );
+    if (record.readingNote) {
+      const note = element('section', 'ark-reader-context-section');
+      note.append(element('h3', '', '日期校注'), element('p', '', record.readingNote));
+      context.append(note);
+    }
     if (record.characters?.length) {
       const people = element('section', 'ark-reader-context-section');
       people.append(element('h3', '', '人物与组织'), element('p', '', record.characters.join('、')));
@@ -300,7 +311,7 @@ export async function initArknightsChronicle() {
       record.images.forEach((image, index) => {
         const img = element('img');
         img.src = image.src;
-        img.alt = image.alt || record.title || '';
+        img.alt = image.alt || displayTitle(record);
         img.loading = index === 0 ? 'eager' : 'lazy';
         img.decoding = 'async';
         if (image.width) img.width = image.width;

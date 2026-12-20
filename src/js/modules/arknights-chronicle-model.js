@@ -6,6 +6,19 @@ function clean(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
+// Split only at hand-checked clause boundaries. Keep every character from the archive.
+export function arknightsParagraphs(text, offsets = []) {
+  const parts = [];
+  let position = 0;
+  for (const offset of offsets) {
+    if (offset <= position || offset >= text.length) continue;
+    parts.push(text.slice(position, offset));
+    position = offset;
+  }
+  parts.push(text.slice(position));
+  return parts;
+}
+
 function eventSources(event) {
   if (Array.isArray(event.sources) && event.sources.length > 0) return event.sources;
   return Array.isArray(event.prtsSources) ? event.prtsSources : [];
@@ -170,15 +183,20 @@ export function buildArknightsChapters(eras = [], options = {}) {
   const recordsById = new Map();
 
   eras.forEach((era, eraIndex) => {
-    const records = Array.isArray(era.events) ? era.events.filter(Boolean) : [];
+    const records = (Array.isArray(era.events) ? era.events.filter(Boolean) : [])
+      .map(record => record.readingDate ? { ...record, dateDisplay: record.readingDate } : record);
     const partitions = partitionEra(records, minSize, maxSize);
     partitions.forEach((partition, chapterIndex) => {
       const id = `ark-chapter-${eraIndex + 1}-${chapterIndex + 1}`;
+      const key = `${partition[0].id}..${partition.at(-1).id}`;
+      const guide = options.chapterGuides?.[key];
+      const eraTitle = clean(era.title) || `时代 ${eraIndex + 1}`;
       const chapter = {
         id,
-        eraTitle: clean(era.title) || `时代 ${eraIndex + 1}`,
-        title: chapterTitle(clean(era.title) || `时代 ${eraIndex + 1}`, partition, chapterIndex, partitions.length),
-        intro: chapterIntro(partition),
+        eraTitle,
+        period: /^\d/.test(eraTitle) ? `泰拉历 ${eraTitle.replace('-', '–').replace('+', ' 年起')}` : eraTitle,
+        title: guide?.title || chapterTitle(eraTitle, partition, chapterIndex, partitions.length),
+        intro: guide?.intro || chapterIntro(partition),
         records: partition,
         entries: groupArknightsChapterRecords(partition),
         keyEventCount: partition.filter(isMajorArknightsEvent).length,

@@ -1,7 +1,7 @@
 ---
 permalink: ./arknights-integrated-strategies.html
 title: 明日方舟 · 集成战略世界线
-description: 按发布顺序浏览七个集成战略主题，查阅故事前提、剧情脉络、结局条件和完整路线。
+description: 查阅明日方舟七个集成战略主题的探索背景、结局与解锁路线，分清每局必须完成的步骤和可选支援。
 bodyClass: world-arknights ark-is-index-page
 pageType: arknights-is-index
 worldId: arknights
@@ -26,7 +26,7 @@ cssFiles:
     <a class="ark-backlink" href="./arknights.html">← 泰拉大陆</a>
     <p class="terra-kicker" lang="en">Integrated Strategies</p>
     <h1 id="is-index-title">集成战略<span>世界线</span></h1>
-    <p>按发布顺序收录 {{ arknightsTopics | length }} 个主题、{{ endingCount }} 个结局。各篇独立讲述一段探索，从共同起点走向不同的结局。</p>
+    <p>按发布时间收录 {{ arknightsTopics | length }} 个主题、{{ endingCount }} 个结局。部分结局发生在梦境或推演中，不能据此断定主线的后续。</p>
   </header>
   <div class="is-console frame">
     <div class="is-controls" hidden>
@@ -46,6 +46,6 @@ cssFiles:
     {% for topic in arknightsTopics %}{{ topicCard(topic) }}{% endfor %}
   </div>
   </div>
-  <aside class="is-index-note frame">专题包含完整剧情、结局和达成条件。首次进入时会提醒你确认剧透范围。</aside>
+  <aside class="is-index-note frame">首次打开专题时，结局和达成条件会先收起。</aside>
 </article>
 {% endblock %}

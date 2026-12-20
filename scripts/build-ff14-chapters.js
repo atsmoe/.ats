@@ -1,5 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const { inReadingOrder } = require('../src/editorial/ff14-reading.cjs');
+const guides = require('../src/editorial/ff14-chapters.json');
 
 const ROOT = path.resolve(__dirname, '..');
 const SOURCE = path.join(ROOT, 'src', '_data', 'ff14.json');
@@ -33,7 +35,7 @@ function splitEra(era) {
   const runs = [];
   let current = [];
   let currentVersion = null;
-  for (const record of era.events || []) {
+  for (const record of inReadingOrder(era)) {
     const version = versionOf(record);
     if (current.length && version && currentVersion && version !== currentVersion) {
       runs.push(current);
@@ -73,6 +75,8 @@ function collectBranch(branch, rootBranchId, chapters) {
       const rangePart = (rangeSeen.get(range) || 0) + 1;
       rangeSeen.set(range, rangePart);
       const summarySourceEventIds = records.slice(0, 2).map(record => record.id);
+      const key = `${records[0].id}..${records.at(-1).id}`;
+      const guide = guides[key];
       chapters.push({
         id: `${branch.id}--${era.id || 'era'}--${String(index + 1).padStart(2, '0')}`,
         rootBranchId,
@@ -80,8 +84,9 @@ function collectBranch(branch, rootBranchId, chapters) {
         branchName: branch.name,
         eraId: era.id || null,
         eraTitle: era.title,
-        title: chapterTitle(era, records, rangePart, rangeCounts.get(range)),
-        versionRange: range,
+        title: guide?.title || chapterTitle(era, records, rangePart, rangeCounts.get(range)),
+        introduction: guide?.intro || '',
+        versionRange: era.id === 'sixth-astral-era' ? '第六星历 · 按条目编号连读' : range,
         eventIds: records.map(record => record.id),
         keyEventIds: records.filter(record => record.isKeyEvent || record.isLargeEvent).map(record => record.id),
         summarySourceEventIds,
@@ -113,7 +118,8 @@ function build() {
     schemaVersion: 1,
     baselineSha: BASELINE_SHA,
     rules: {
-      sourceOrder: 'branch.eras[].events[]',
+      sourceOrder: 'branch.eras[].events[] except sixth-astral-era, which uses consecutive archive IDs',
+      introduction: 'site-written chapter introductions keyed by the first and last record IDs',
       boundaries: ['world branch', 'era', 'version tag', `maximum ${MAX_EVENTS_PER_CHAPTER} events`],
       summary: 'verbatim leading sentence(s) from summarySourceEventIds',
     },

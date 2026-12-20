@@ -26,7 +26,7 @@ export function resolveSavedReading(data, saved) {
       for (const record of entries) {
         if (!validId(record.id)) continue;
         records.set(record.id, {
-          eventId: record.id, title: record.title, date: record.dateDisplay || record.dateRaw || '',
+          eventId: record.id, title: record.readingTitle || record.title, date: record.readingDate || record.dateDisplay || record.dateRaw || '',
           rootId: root, context: roots.get(root),
           href: worldRecordHref({ worldId, eventId: record.id, branchId: branch.id }),
         });

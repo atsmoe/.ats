@@ -1,6 +1,7 @@
 ---
 permalink: ./wh40k-chronicle.html
-title: 战锤40K · 银河纪元
+title: 战锤 40K · 银河纪元
+description: 沿银河纪元追溯天堂之战、人类帝国兴起、荷鲁斯之乱与大裂隙后的战局。争议记录单列，便于核对来源。
 bodyClass: world-wh40k wh-chronicle-page
 pageType: world
 worldId: wh40k
@@ -133,7 +134,7 @@ cssFiles:
       <a class="wh-backlink" href="./wh40k.html">← GALAXY / 破碎银河入口</a>
       <p class="wh-eyebrow">ORDO CHRONOS / CURATED SEQUENCE</p>
       <h1>银河纪元</h1>
-      <p>记录按目前可核验的年代顺序排列；精确日期与个别细节仍在复核，相关条目会标注状态。</p>
+      <p>战史按十一个纪元编排，始于天堂之战。荷鲁斯之乱单列一个纪元，大裂隙后的六处战区各有专章。</p>
       <p class="wh-chronicle-notice">{{ wh40k.archive.coverage.notice }}</p>
       <nav class="wh-chronicle-jumps" aria-label="银河资料"><a href="./wh40k-factions.html">九大势力 ↗</a><a href="./wh40k-war-zones.html">当前战区 ↗</a></nav>
     </div>
@@ -149,7 +150,7 @@ cssFiles:
   <article class="wh-noscript-chronicle" aria-labelledby="wh-noscript-title">
     <header>
       <p class="wh-eyebrow">OFFLINE CODEX / CURATED SEQUENCE</p>
-      <h2 id="wh-noscript-title">银河纪元静态档案</h2>
+      <h2 id="wh-noscript-title">银河纪元全文</h2>
       <p>{{ wh40kCatalog.coverage.notice }}</p>
     </header>
     {% for era in wh40kCatalog.chronicleEras %}
@@ -173,7 +174,7 @@ cssFiles:
     {% if wh40kCatalog.excludedChronicleRecords.length %}
     <section class="wh-noscript-era wh-noscript-disputed">
       <h3>待核验记录附录</h3>
-      <p>以下 {{ wh40kCatalog.excludedChronicleRecords.length }} 条记录保留原文与来源，内容存在年代、表述或来源争议，不计入已核验序列。</p>
+      <p>以下 {{ wh40kCatalog.excludedChronicleRecords.length }} 条记录保留原文与来源，内容存在年代、表述或来源争议，未编入常规纪年。</p>
       {% for record in wh40kCatalog.excludedChronicleRecords %}
       <article id="{{ record.id }}" class="wh-noscript-record is-disputed">
         <strong>来源争议 / 复核中 · {{ record.eraTitle }}</strong>

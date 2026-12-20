@@ -32,6 +32,12 @@
  * @property {string} title
  * @property {string} [dateDisplay]
  * @property {string} [dateRaw]
+ * @property {string} [readingTitle]
+ * @property {string} [readingDate]
+ * @property {string} [readingNote]
+ * @property {number[]} [readingBreaks] Offsets within the original description
+ * @property {string} [readingIntro]
+ * @property {{eventId: string, label: string}[]} [furtherReading]
  * @property {string} [description]
  * @property {string} [location]
  * @property {string[]} [characters]
@@ -55,6 +61,7 @@
  * @property {string} [description]
  * @property {import('./data-loader.js').Era[]} [eras]
  * @property {Branch[]} [subBranches]
+ * @property {Record<string, {title: string, intro: string}>} [chapterGuides]
  * @property {Event[]} [endings]
  * @property {Event[]} [events]
  */

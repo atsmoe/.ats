@@ -1,3 +1,4 @@
+import { formatFf14Prose } from './ff14-prose.js';
 import { createWorldArchive } from './world-archive.js';
 import { worldRecordHref } from './world-routing.js';
 import { getWh40kVerificationState } from './wh40k-verification.js';
@@ -50,13 +51,16 @@ export function buildSearchRecords(worlds, stories = []) {
       const context = contexts.get(section.contextId);
       const guide = worldId === 'arknights' ? storyByRecord.get(recordId) : null;
       if (guide) unresolvedStories.delete(recordId);
-      const title = guide?.step.title || record.title;
+      const title = guide?.step.title || record.readingTitle || record.title;
+      const description = worldId === 'ff14'
+        ? formatFf14Prose(record).blocks.map(block => block.text).join('\n\n')
+        : record.description;
       const verification = worldId === 'wh40k'
         ? getWh40kVerificationState(record, excludedIds)
         : null;
       const fields = [
-        ['标题', title], ['原记录标题', guide ? record.title : ''], ['正文', record.description],
-        ['时间', record.dateDisplay], ['人物与地点', textValues([record.location, record.characters, record.tags]).join(' ')],
+        ['标题', title], ['原记录标题', title !== record.title ? record.title : ''], ['正文', description],
+        ['时间', record.readingDate || record.dateDisplay], ['人物与地点', textValues([record.location, record.characters, record.tags]).join(' ')],
         ['结局条件', record.conditions], ['后续', record.aftermath],
         ['路线步骤', textValues(record.routeGuide).join(' ')],
         ['所属专题', [context.name, section.title, data.world.name].join(' ')],
@@ -67,10 +71,11 @@ export function buildSearchRecords(worlds, stories = []) {
         url: worldRecordHref({ worldId, eventId: recordId, branchId: context.id }),
         language: 'zh',
         content: textValues([
-          record.title, record.description, record.dateDisplay, record.location,
+          record.title, description, record.readingDate || record.dateDisplay, record.location,
           record.characters, record.tags, record.conditions, record.aftermath, record.routeGuide,
           context.name, section.title, data.world.name,
-          ...(guide ? [title, guide.story.title, guide.step.label, guide.step.summary, guide.step.dateNote] : []),
+          ...(title !== record.title ? [title] : []),
+          ...(guide ? [guide.story.title, guide.step.label, guide.step.summary, guide.step.dateNote] : []),
         ]).join('\n').normalize('NFC'),
         meta: {
           title,
@@ -79,7 +84,7 @@ export function buildSearchRecords(worlds, stories = []) {
           worldId,
           context: context.name,
           section: section.title,
-          date: record.dateDisplay || '',
+          date: record.readingDate || record.dateDisplay || '',
           warning: verification?.code === 'disputed' ? verification.label : '',
           matchFields: JSON.stringify(fields),
           ...(guide ? {

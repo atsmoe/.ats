@@ -36,12 +36,12 @@ cssFiles:
   </header>
 
   <div class="is-topic-content" data-topic-content aria-live="polite" aria-busy="false">
-    <div class="is-topic-loading" role="status"><i></i><span>正在载入主题记录</span></div>
+    <div class="is-topic-loading" role="status"><i></i><span>正在打开探索记录…</span></div>
     <noscript>
       <style>.is-topic-loading{display:none}</style>
       <details class="is-topic-noscript">
         <summary class="is-topic-noscript-warning">展开完整档案 · 含剧情转折、结局与相关条件</summary>
-        <section><span>01 / OVERVIEW</span><h2>主题概览</h2><p>{{ topic.description }}</p><aside><strong>世界线性质：</strong>{{ topic.continuityNote }}</aside></section>
+        <section><span>01 / OVERVIEW</span><h2>主题概览</h2><p>{{ topic.description }}</p><aside><strong>如何读这些结局　</strong>{{ topic.continuityNote }}</aside></section>
         <section><span>02 / COMMON PREMISE</span><h2>共同起点</h2><p>{{ topic.sharedPremise }}</p></section>
         <section><span>03 / STORY SEQUENCE</span><h2>剧情脉络</h2><ol>{% for beat in topic.storyBeats %}<li><h3>{{ beat.title }}</h3><p>{{ beat.description }}</p></li>{% endfor %}</ol></section>
         <section><span>04 / ENDING PATHS</span><h2>结局路径</h2><p>{{ topic.endingPriority.note }}</p>
@@ -52,8 +52,8 @@ cssFiles:
             <article id="{{ ending.id }}">
               <h3>{{ ending.title }}</h3>
               <p>{{ ending.description }}</p>
-              {% if ending.conditions %}<p><strong>观测条件：</strong>{{ ending.conditions }}</p>{% endif %}
-              <p><strong>后续：</strong>{{ ending.aftermath }}</p>
+              {% if ending.conditions %}<p><strong>达成条件　</strong>{{ ending.conditions }}</p>{% endif %}
+              <p><strong>后续　</strong>{{ ending.aftermath }}</p>
               {% if ending.routeGuide %}
                 <details class="is-route-guide">
                   <summary class="is-route-summary"><span>ROUTE GUIDE</span><strong>查看完整路线</strong><small>{{ ending.routeGuide.steps | length }} 个必要步骤{% if ending.routeGuide.optionalSteps | length %} / {{ ending.routeGuide.optionalSteps | length }} 个可选步骤{% endif %}</small></summary>
@@ -78,7 +78,7 @@ cssFiles:
           {% endfor %}
         </section>
         <section><span>06 / RELATED RECORDS</span><h2>关联记录</h2><div>{% for entity in topic.entities %}<a href="{{ entity.url }}" target="_blank" rel="noopener noreferrer">{{ entity.label }} ↗</a>{% endfor %}</div></section>
-        <section><span>07 / SOURCES & REVIEW</span><h2>来源与核验</h2><p>最近核验：{{ topic.lastReviewedAt }}</p>{% for source in topic.sources %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }} ↗</a>{% endfor %}</section>
+        <section><span>07 / SOURCES & REVIEW</span><h2>来源与核验</h2><p>最近核验　{{ topic.lastReviewedAt }}</p>{% for source in topic.sources %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }} ↗</a>{% endfor %}</section>
       </details>
     </noscript>
   </div>
@@ -86,8 +86,8 @@ cssFiles:
   <div class="ark-spoiler-gate" id="ark-spoiler-gate" role="dialog" aria-modal="true" aria-labelledby="ark-spoiler-title" aria-describedby="ark-spoiler-description" hidden>
     <div class="ark-spoiler-card">
       <span>{{ topic.name }} · 剧透提醒</span>
-      <h2 id="ark-spoiler-title">本专题展示完整结局信息</h2>
-      <p id="ark-spoiler-description">继续后会显示故事转折、结局与相关条件。允许本地存储时，浏览器会记住这次选择。</p>
+      <h2 id="ark-spoiler-title">要查看全部结局吗？</h2>
+      <p id="ark-spoiler-description">完整档案包含关键剧情和解锁路线。浏览器记住这次选择后，其他集成战略主题也会直接显示结局。</p>
       <div>
         <button type="button" data-spoiler-accept>进入完整档案</button>
         <a href="./arknights-integrated-strategies.html">返回主题索引</a>

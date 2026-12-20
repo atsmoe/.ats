@@ -1,6 +1,7 @@
 ---
 permalink: ./arknights-chronicle.html
 title: 明日方舟 · 主世界线
+description: 查阅泰拉主世界线，按年代、人物、地点或事件编号检索。展开同一天的多条记录，对照剧情出处与故事导读。
 bodyClass: world-arknights ark-chronicle-page
 pageType: arknights-chronicle
 worldId: arknights
@@ -26,8 +27,8 @@ cssFiles:
     <div class="tl-cover-inner">
       <a class="tl-cover-back" href="./arknights.html">← 泰拉大陆</a>
       <h1>主世界线</h1>
-      <p>从前文明遗迹到罗德岛当下，按时间顺序查阅这片大地的事件。</p>
-      <a class="ark-story-launch" href="./arknights-stories.html">从故事导读开始 {{ icon('arrow', 18) }}</a>
+      <p>按泰拉历排列。输入人名或地名可以缩小范围，展开「同期记录」可查看同一时期的其他事件。</p>
+      <a class="ark-story-launch" href="./arknights-stories.html">查看故事卷宗 {{ icon('arrow', 18) }}</a>
     </div>
     <div class="tl-cover-telemetry" hidden>
       <div class="ark-density-key"><span>档案分布</span><small>按时代筛选 · 共 {{ arknightsChronicle.records }} 条</small></div>
@@ -72,16 +73,17 @@ cssFiles:
   <article class="ark-noscript-chronicle" aria-labelledby="ark-noscript-title">
     <header>
       <p>STATIC TERRA RECORD / FULL ARCHIVE</p>
-      <h2 id="ark-noscript-title">泰拉主编年静态档案</h2>
-      <span>当前浏览器未启用脚本；以下直接展示主世界线的 {{ arknightsChronicle.records }} 条记录。</span>
+      <h2 id="ark-noscript-title">泰拉编年</h2>
+      <span>未启用脚本。你可以按年代阅读主世界线的全部 {{ arknightsChronicle.records }} 条记录。</span>
     </header>
     {% for era in arknightsChronicle.eras %}
     <section class="ark-noscript-era">
       <h3>{{ era.title }}</h3>
       {% for record in era.events %}
       <article id="{{ record.id }}" class="ark-noscript-record" data-arknights-record="{{ record.id }}">
-        <time>{{ record.dateDisplay }}</time>
-        <h4>{{ record.title }}</h4>
+        <time>{{ readingCopy[record.id].readingDate or record.dateDisplay }}</time>
+        <h4>{{ readingCopy[record.id].readingTitle or record.title }}</h4>
+        {% if readingCopy[record.id].readingNote %}<p>{{ readingCopy[record.id].readingNote }}</p>{% endif %}
         <p data-arknights-description>{{ record.description }}</p>
         {% if record.sources and record.sources.length %}
         <footer>

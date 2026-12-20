@@ -1,11 +1,11 @@
 ---
 permalink: ./wh40k-war-zones.html
-title: 战锤40K · 当前战区
+title: 战锤 40K · 当前战区
 bodyClass: world-wh40k wh-war-zones-page
 pageType: wh40k-war-zones
 worldId: wh40k
 catalogArt: frontier
-description: 选择星图上的编号或战区名称，查阅战况与相关事件。
+description: 选择地图上的战区编号，查看参战势力、战况与相关纪年。位置仅作示意。
 cssFiles:
   - base.css
   - nav.css
@@ -54,7 +54,7 @@ cssFiles:
         <span>0{{ loop.index }}</span><small aria-hidden="true">{{ zone.name }}</small>
       </a>
       {% endfor %}
-      <div class="wh-map-legend"><span>示意坐标 · 不按比例绘制</span><span>战况截至 {{ wh40kCatalog.coverage.asOf }}</span></div>
+      <div class="wh-map-legend"><span>战区位置仅作示意</span><span>战况截至 {{ wh40kCatalog.coverage.asOf }}</span></div>
     </div>
 
     <div class="wh-zone-list">
@@ -75,7 +75,7 @@ cssFiles:
           </nav>
           {% endif %}
           {% for source in zone.sources %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">官方战区记录 / {{ source.title }} ↗</a>{% endfor %}
-          {% for record in zone.records %}<a href="./wh40k-chronicle.html#{{ record.id }}">查看相关事件 / {{ record.title }} →</a>{% endfor %}
+          {% for record in zone.records %}<a href="./wh40k-chronicle.html#{{ record.id }}">查阅纪年 / {{ record.title }} →</a>{% endfor %}
           <a class="wh-return-map" href="#war-map">↑ 返回星图</a>
         </div>
       </article>

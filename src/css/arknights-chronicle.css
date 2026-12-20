@@ -207,6 +207,8 @@ body.ark-reader-open #nav {
 .ark-reader-record-date { color: var(--ark-amber); font-size: 13px; letter-spacing: .08em; }
 .ark-reader-record-title { margin: 9px 0 14px; padding-right: 64px; font: 700 20px/1.45 var(--font-serif); }
 .ark-reader-record-description { margin: 0; color: var(--ark-paper); font-size: 1rem; line-height: 1.95; white-space: pre-line; overflow-wrap: anywhere; }
+.ark-reader-record-description > p { margin: 0; font: inherit; }
+.ark-reader-record-description > p + p { margin-block-start: var(--reading-gap, .8em); }
 .ark-reader-record-title,
 .ark-reader-chapter-head h2,
 .ark-reader-context-title { overflow-wrap: anywhere; }

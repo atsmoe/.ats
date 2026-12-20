@@ -1,6 +1,7 @@
 ---
 permalink: ./ff14-chronicle.html
-title: 最终幻想XIV · 星海编年
+title: 最终幻想 XIV · 星海编年
+description: 最终幻想 XIV 星海编年收录主线、镜像世界、秘话和设定。主线截至 7.5 第一部，注记附有插图和出处。
 bodyClass: world-ff14 ff-chronicle-page
 pageType: world
 worldId: ff14
@@ -102,7 +103,7 @@ cssFiles:
       <a class="ff-backlink" href="./ff14.html">← ÆTHERIS / 水晶星海入口</a>
       <p class="ff-eyebrow">THE UNENDING JOURNEY / CANONICAL CHRONICLE</p>
       <h1>星海编年</h1>
-      <p>从未分割的古代世界读到 7.5 第一部，主线、镜像世界、秘话与设定记录都在这里查阅。</p>
+      <p>主线最早的一章写亚马乌罗提，最近的一章是 7.5《向天之路》第一部。奥尔什方、梅尔维布等人的往事另见「秘话合集」。</p>
       <p class="ff-chronicle-notice">{{ ff14Catalog.coverage.legacyNotice }}</p>
       <div class="calendar-badge">伊修加德历 / 版本纪年</div>
     </div>
@@ -118,16 +119,21 @@ cssFiles:
   <article class="ff-noscript-chronicle" aria-labelledby="ff14-noscript-title">
     <header>
       <p class="ff-eyebrow">STATIC CRYSTAL RECORD / FULL SPOILERS</p>
-      <h2 id="ff14-noscript-title">星海编年静态档案</h2>
-      <p>当前浏览器未启用脚本；以下直接展示主线、镜像世界、秘话与设定索引中的记录。</p>
+      <h2 id="ff14-noscript-title">星海编年全文</h2>
+      <p>未启用脚本。以下依次收录主线、镜像世界、秘话和设定。</p>
     </header>
     {% for era in ff14Catalog.chronicleSections %}
     <section class="ff-noscript-era">
       <h3><small>{{ era.contextName }}</small>{{ era.title }}</h3>
       {% for record in era.events %}
       <article id="{{ record.id }}" class="ff-noscript-record" data-ff14-record="{{ record.id }}">
-        <time>{{ record.dateDisplay }}</time>
-        <h4>{{ record.title }}</h4>
+        <time>{{ readingCopy[record.id].readingDate or record.dateDisplay }}</time>
+        <h4>{{ readingCopy[record.id].readingTitle or record.title }}</h4>
+        {% if readingCopy[record.id].readingNote %}<p>{{ readingCopy[record.id].readingNote }}</p>{% endif %}
+        {% if readingCopy[record.id].readingIntro %}
+        <p>{{ readingCopy[record.id].readingIntro }}</p>
+        {% for link in readingCopy[record.id].furtherReading %}<a href="#{{ link.eventId }}">{{ link.label }}</a>{% endfor %}
+        {% endif %}
         <p data-ff14-description>{{ record.description }}</p>
         {% for source in record.sources %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }} ↗</a>{% endfor %}
       </article>

@@ -21,12 +21,53 @@ export function aliasExplanation(query) {
   return queryGroups(query).filter(group => group.length > 1).map(([alias, name]) => `${alias} → ${name}`).join('；');
 }
 
-export function matchLocations(serializedFields, query) {
+function parseFields(value) {
   let fields;
-  try { fields = JSON.parse(serializedFields); } catch { return []; }
+  try { fields = JSON.parse(value); } catch { return []; }
   if (!Array.isArray(fields)) return [];
+  return fields.filter(field => Array.isArray(field)
+    && typeof field[0] === 'string' && typeof field[1] === 'string');
+}
+
+// Pagefind excerpts can straddle two adjacent fields, repeating a clipped title.
+// Stay inside the matching passage. Preserve a long search term in its entirety.
+function passage(text, terms) {
+  const value = text.replace(/\s+/gu, ' ').trim();
+  if (value.length <= 112) return value;
+  const lower = value.toLocaleLowerCase();
+  const first = Math.min(...terms.map(term => lower.indexOf(term)).filter(index => index >= 0));
+  const index = Number.isFinite(first) ? first : 0;
+  let start = Math.max(0, index - 30);
+  const boundary = value.slice(start, index).search(/[。！？][^。！？]*$/u);
+  if (boundary >= 0) start += boundary + 1;
+  const max = Math.max(112, ...terms.map(term => term.length + 32));
+  const sentence = value.slice(index, start + max).match(/[。！？][”」]?/u);
+  const end = sentence ? index + sentence.index + sentence[0].length : start + max;
+  return (start && boundary < 0 ? '…' : '') + value.slice(start, end).trim()
+    + (end < value.length && !sentence ? '…' : '');
+}
+
+export function recordMatch(serializedFields, query) {
   const terms = queryGroups(query).flat().map(term => term.toLocaleLowerCase());
-  return fields.filter(field => Array.isArray(field) && typeof field[0] === 'string' && typeof field[1] === 'string'
-    && terms.some(term => field[1].toLocaleLowerCase().includes(term)))
-    .map(([label]) => label);
+  const fields = parseFields(serializedFields);
+  const hits = fields.filter(([, text]) => terms.some(term => text.toLocaleLowerCase().includes(term)));
+  const locations = hits.map(([key]) => key);
+  const direct = hits.find(([key]) => key === '正文')
+    || hits.find(([key]) => ['路线步骤', '结局条件', '后续', '日期提示'].includes(key));
+  let excerpt = '';
+  if (direct) {
+    excerpt = passage(direct[1], terms);
+  } else {
+    const body = fields.find(([key]) => key === '正文')?.[1];
+    if (body && hits.length) {
+      const [key, text] = hits[0];
+      const prefix = key === '标题' && !fields.some(([name]) => name === '结局条件') ? '' : text + ' · ';
+      excerpt = prefix + passage(body, terms);
+    }
+  }
+  return { locations, excerpt };
+}
+
+export function matchLocations(serializedFields, query) {
+  return recordMatch(serializedFields, query).locations;
 }

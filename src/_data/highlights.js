@@ -2,10 +2,11 @@
 const stories = require('./arknightsStories.json');
 const { warZones, factionFamilies } = require('./wh40k.json').archive;
 const { journeys, reflections } = require('./ff14.json').archive;
+const guide = require('../editorial/ff14-guide.json');
 
-function selection(entries, file, param, label, context) {
+function selection(entries, file, param, label, context, summaries = {}) {
   return entries.map(item => ({
-    label, title: item.name, summary: item.summary, context: context(item),
+    label, title: item.name, summary: summaries[item.id] || item.summary, context: context(item),
     href: `${file}.html?${param}=${item.id}#${item.id}`,
   }));
 }
@@ -23,8 +24,8 @@ module.exports = {
   ],
   ff14: [
     ...selection(journeys, 'ff14-journeys', 'journey', '旅途',
-      journey => `${journey.version} · ${journey.place}`),
+      journey => `${journey.version} · ${journey.place}`, guide.journeys),
     ...selection(reflections.filter(item => item.recordIds?.length), 'ff14-reflections', 'reflection', '镜界',
-      reflection => `${reflection.status} · ${reflection.recordIds.length} 条关联事件`),
+      reflection => `${reflection.status} · ${reflection.recordIds.length} 条关联事件`, guide.reflections),
   ],
 };

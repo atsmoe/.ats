@@ -1,3 +1,4 @@
+import { formatFf14Prose } from './ff14-prose.js';
 import { createChapterIndicator } from './reader-directory.js';
 import { createReaderProgressStore } from './reader-progress.js';
 import { initReaderTools } from './reader-tools.js';
@@ -17,7 +18,12 @@ function findBranch(branches, branchId) {
 function indexRecords(branches, records = new Map()) {
   for (const branch of branches || []) {
     for (const era of branch.eras || []) {
-      for (const record of era.events || []) records.set(record.id, record);
+      for (const record of era.events || []) {
+        records.set(record.id, record.readingTitle ? {
+          ...record, title: record.readingTitle, sourceDate: record.dateDisplay,
+          dateDisplay: record.readingDate || record.dateDisplay,
+        } : record);
+      }
     }
     for (const child of branch.subBranches || []) indexRecords([child], records);
   }
@@ -110,6 +116,10 @@ function renderContext(panel, record, chapter) {
   panel.innerHTML = '';
   appendTextElement(panel, 'p', 'ff-reader-context-kicker', chapter.branchName);
   appendTextElement(panel, 'h2', null, record.title);
+  if (record.readingDate) {
+    appendTextElement(panel, 'h3', null, '年表校注');
+    appendTextElement(panel, 'p', null, `原表记为「${record.sourceDate}」，年份可能缺位。请对照下方出处阅读。`);
+  }
   if (record.location) {
     appendTextElement(panel, 'h3', null, '地点');
     appendTextElement(panel, 'p', null, record.location);
@@ -158,20 +168,34 @@ function renderEvent(record, chapter) {
     ].filter(Boolean).join(' · '));
   }
 
-  const segments = splitLongText(record.description);
-  segments.forEach((segment, index) => {
-    const section = document.createElement('section');
-    section.className = 'ff-reader-prose';
-    if (segments.length > 1) appendTextElement(section, 'h4', null, index ? `续记 ${index + 1}` : '正文');
-    appendTextElement(section, 'p', null, segment);
-    article.appendChild(section);
-  });
+  const { blocks, notes: sourceNotes } = formatFf14Prose(record);
+  const prose = document.createElement('div');
+  prose.className = 'ff-reader-prose';
+  if (record.readingNote) appendTextElement(prose, 'p', 'ff-reader-copy-note', record.readingNote);
+  let headingDepth;
+  for (const block of blocks) {
+    if (block.type === 'heading') {
+      headingDepth = Math.min(headingDepth ?? block.depth, block.depth);
+      appendTextElement(prose, block.depth > headingDepth ? 'h5' : 'h4', null, block.text);
+    } else {
+      for (const text of splitLongText(block.text)) appendTextElement(prose, 'p', null, text);
+    }
+  }
+  if (sourceNotes.length) {
+    const extra = document.createElement('details');
+    extra.className = 'ff-reader-source-notes';
+    appendTextElement(extra, 'summary', null, '原页目录与附注');
+    for (const note of sourceNotes) appendTextElement(extra, 'p', null, note);
+    prose.appendChild(extra);
+  }
+  article.appendChild(prose);
 
-  if (record.crossRefs?.length) {
+  const related = [...(record.crossRefs || []), ...(record.furtherReading || [])];
+  if (related.length) {
     const refs = document.createElement('nav');
     refs.className = 'ff-reader-crossrefs';
     refs.setAttribute('aria-label', `${record.title}的关联世界线`);
-    for (const ref of record.crossRefs) {
+    for (const ref of related) {
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.readerTarget = ref.eventId || ref.id || '';
@@ -506,7 +530,11 @@ export async function initFf14Reader({ timelineData }) {
       const header = document.createElement('header');
       appendTextElement(header, 'p', 'ff-reader-chapter-range', chapter.versionRange || chapter.eraTitle);
       appendTextElement(header, 'h2', null, chapter.title);
-      if (chapter.summary) appendTextElement(header, 'p', 'ff-reader-chapter-summary', chapter.summary);
+      const introduction = chapter.introduction || chapter.summary;
+      if (introduction) appendTextElement(header, 'p', 'ff-reader-chapter-summary', introduction);
+      if (chapter.eraId === 'sixth-astral-era') {
+        appendTextElement(header, 'p', 'ff-reader-date-note', '部分年份仅余一位数字。原年标与出处见「注记与来源」。');
+      }
       section.appendChild(header);
       for (const event of chapter.events) section.appendChild(renderEvent(event, chapter));
       const footer = document.createElement('footer');

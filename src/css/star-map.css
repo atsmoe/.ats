@@ -436,7 +436,6 @@
   .map-heading .overline { letter-spacing: .2em; }
   .map-search { width: 41vw; }
   .map-lead { max-width: 39%; }
-  .map-lead span { display: block; }
   #map-title { font-size: 6.9vw; }
   .map-selection a { padding-right: 8px; }
 }
@@ -465,7 +464,6 @@
   .map-heading .overline { font-size: 12px; letter-spacing: .13em; gap: 6px; }
   .map-heading .overline .glyph { width: 13px; }
   .map-heading .overline::after { display: none; }
-  .map-lead span { display: block; }
   .map-lead { font-size: 14px; letter-spacing: .02em; max-width: 15.2em; line-height: 1.8; text-shadow: 0 1px 4px var(--ink); }
   .map-search { width: 100%; margin-top: clamp(36px, 10vw, 58px); }
   .map-controls { top: calc(var(--nav-h) + 6px); bottom: auto; right: var(--gutter); }

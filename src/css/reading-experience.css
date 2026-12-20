@@ -113,7 +113,7 @@
 [data-reading-content][data-reader-size="larger"] { --reader-font: 1.25rem; }
 [data-reading-content][data-reader-leading="relaxed"] { --reader-leading: 2.2; }
 [data-reading-content][data-reader-width="wide"] { --reader-width: 88ch; }
-[data-reading-content] :is(.ark-reader-record-description, .wh-reader-copy, .ff-reader-prose p) { font-size: max(var(--reader-font), var(--site-min-font-size)); line-height: var(--reader-leading); max-width: var(--reader-width); }
+[data-reading-content] :is(.ark-reader-record-description, .wh-reader-copy, .ff-reader-prose p) { font-size: max(var(--reader-font), var(--site-min-font-size)); line-height: var(--reader-leading); max-width: var(--reader-width); text-wrap: pretty; }
 [data-reading-content][data-reader-spoilers="titles"] :is(.ark-reader-record-description, .wh-reader-copy, .ff-reader-prose, .ark-reader-chapter-intro, .ff-reader-chapter-summary) { display: none; }
 .reader-resume-link { display: block; margin: 1rem 0; padding: 1rem; border: 1px solid currentColor; color: inherit; overflow-wrap: anywhere; }
 .reader-resume-link[hidden] { display: none; }

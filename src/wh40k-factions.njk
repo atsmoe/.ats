@@ -1,11 +1,11 @@
 ---
 permalink: ./wh40k-factions.html
-title: 战锤40K · 势力谱系
+title: 战锤 40K · 势力谱系
 bodyClass: world-wh40k wh-factions-page
 pageType: wh40k-factions
 worldId: wh40k
 catalogArt: standards
-description: 从九大势力的立场回看银河战争。选择势力，查阅它的来历和相关战役。
+description: 九大势力的来历与参战记录。选定两个阵营，可查阅双方都参与过的战事。
 cssFiles:
   - base.css
   - nav.css
@@ -31,7 +31,7 @@ cssFiles:
       </div>
       <section class="wh-concordance" aria-labelledby="wh-pair-title">
         <h2 class="wh-desk-label" id="wh-pair-title">共同战史 <small>COMPARE</small></h2>
-        <p>选两方，查找都收录过的事件。</p>
+        <p>选定两个阵营，查找同时收录在双方档案中的战役。</p>
         <div class="wh-pair">
           {% for side in ['甲', '乙'] %}
           {% set sideNo = loop.index %}
@@ -75,7 +75,7 @@ cssFiles:
   </div>
 
   </div>
-  <footer class="wh-catalog-note"><strong>收录说明</strong><p>事件按所属势力归类。同一场战役可能出现在多方的记录中。</p></footer>
+  <footer class="wh-catalog-note"><strong>收录说明</strong><p>这里只列出两边都有记载的战事。结果为空时，两军仍有可能在其他战场交过手。</p></footer>
 </article>
 <noscript><style>.wh-roster{display:block!important}.wh-filter-bar,.wh-faction-trigger i{display:none!important}.world-wh40k .wh-faction-detail[hidden]{display:block!important}</style></noscript>
 {% endblock %}

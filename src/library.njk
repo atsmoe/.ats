@@ -1,7 +1,7 @@
 ---
 permalink: ./library.html
 title: 我的阅读
-description: 在这台设备上继续上次的阅读，查看三个世界的编年位置和书签。
+description: 回到上次读过的章节，按世界查看编年进度和书签。阅读记录保存在当前浏览器中。
 bodyClass: archive-desk
 pageType: library
 cssFiles:
@@ -19,8 +19,8 @@ cssFiles:
   <header class="desk-heading">
     <p class="overline" lang="en">{{ icon('bookmark', 16) }}Reading list</p>
     <h1>我的阅读</h1>
-    <p>阅读编年时会自动记下位置。你也可以在“阅读设置与书签”里标记喜欢的章节。</p>
-    <p>记录只保存在当前浏览器中。清除站点数据后，记录会一并删除。</p>
+    <p>展开「接着读」可回到上次的位置。要收藏一条记录，请在编年页打开「阅读设置与书签」。</p>
+    <p>进度和书签只保存在当前浏览器里，清除站点数据后会丢失。</p>
   </header>
   {% for world in site.worldList %}
   {% set worldId = world.id %}

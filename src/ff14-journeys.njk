@@ -1,11 +1,11 @@
 ---
 permalink: ./ff14-journeys.html
-title: 最终幻想XIV · 旅途星座
+title: 最终幻想 XIV · 旅途星座
 bodyClass: world-ff14 ff-journeys-page
 pageType: ff14-journeys
 worldId: ff14
 catalogArt: pilgrimage
-description: 沿八段旅途重访艾欧泽亚和更远的地方。6.0 的终章与 6.1 的新开端各自成篇。
+description: 八颗星各代表一段旅途。选中一个版本，就能看到那一路经过的地方和相关故事。
 cssFiles:
   - base.css
   - nav.css
@@ -29,7 +29,7 @@ cssFiles:
       <p lang="en">Journey Constellation</p>
       <h1 id="journey-title">旅途星座</h1>
       <p>{{ description }}</p>
-      <span>1.x — 7.5 上篇　·　含完整剧情</span>
+      <span>1.x — 7.5 第一部　·　含主线剧透</span>
     </div>
     <div class="ff-constellation frame">
     {% set coast = ['M75 158 Q155 151 225 103','M225 103 Q304 52 375 66','M375 66 Q444 74 525 112','M525 112 Q622 169 675 159','M675 159 Q736 158 825 123','M825 123 Q919 64 975 54','M975 54 Q1052 41 1125 87'] %}
@@ -75,7 +75,7 @@ cssFiles:
       <p class="ff-journey-summary">{{ journey.summary }}</p>
       <div class="ff-journey-records">
         {% for record in journey.records %}
-        <a href="./ff14-chronicle.html#{{ record.id }}"><time>{{ record.dateDisplay }}</time><strong>{{ record.title }}</strong><i>查看记录 →</i></a>
+        <a href="./ff14-chronicle.html#{{ record.id }}"><time>{{ readingCopy[record.id].readingDate or record.dateDisplay }}</time><strong>{{ readingCopy[record.id].readingTitle or record.title }}</strong><i>查看记录 →</i></a>
         {% endfor %}
       </div>
       <footer>{% for source in journey.sources %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }} ↗</a>{% endfor %}</footer>
@@ -84,8 +84,8 @@ cssFiles:
   </div>
 
   <aside class="ff-current-boundary frame">
-    <span>CURRENT PUBLIC BOUNDARY</span>
-    <strong>Patch {{ ff14Catalog.coverage.currentPatch }} / Story {{ ff14Catalog.coverage.storyThrough }}</strong>
+    <span>PATCH NOTES</span>
+    <strong>版本资料与主线进度</strong>
     <p>{{ ff14Catalog.coverage.notice }}</p>
     <div class="ff-boundary-sources">
       {% for source in ff14Catalog.coverage.sources %}

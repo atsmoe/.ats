@@ -5,6 +5,19 @@ description: 搜索明日方舟、战锤40K与最终幻想XIV的人物、地点�
 bodyClass: archive-search-page
 pageType: search
 scriptFile: archive-search.js
+suggestions:
+  all:
+    hint: 可用人名、地名、事件名或常用别称检索。
+    words: [水月, 临光姐妹, 荷鲁斯, 亚马乌罗提]
+  arknights:
+    hint: 支持干员名、行动代号和结局条件。搜「小刻」也能找到刻俄柏。
+    words: [临光姐妹, 莱茵生命, 汐斯塔, 水月]
+  wh40k:
+    hint: 可以查军团、战区或指挥官。年代存疑的战报另有标记。
+    words: [阿米吉多顿, 亚瑞克, 荷鲁斯, 天堂之战]
+  ff14:
+    hint: 检索范围包括主线、镜像世界、秘话与设定。
+    words: [亚马乌罗提, 伊修加德, 诺弗兰特, 水晶塔]
 cssFiles:
   - base.css
   - nav.css
@@ -23,13 +36,20 @@ cssFiles:
   </header>
 
   <form class="search-form" role="search" action="./search.html" method="get">
-    <label for="archive-query">搜索人物、地点或事件，多个关键词用空格分隔。</label>
+    <label for="archive-query">多个词用空格隔开，只显示同时命中的记录。</label>
     <div class="search-input-row">
       <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-      <input id="archive-query" aria-keyshortcuts="/" name="q" type="search" maxlength="160" enterkeyhint="search" placeholder="试试水月、荷鲁斯" autocomplete="off" spellcheck="false" aria-describedby="search-spoilers" disabled>
+      <input id="archive-query" aria-keyshortcuts="/" name="q" type="search" maxlength="160" enterkeyhint="search" placeholder="输入人物、地点或事件" autocomplete="off" spellcheck="false" aria-describedby="search-spoilers" disabled>
       <button class="search-clear" type="button" aria-label="清空搜索" hidden>×</button>
       <button class="search-submit" type="submit" disabled>检索 <span aria-hidden="true">↗</span></button>
     </div>
+    <noscript>
+      <p class="search-noscript">启用 JavaScript 后可检索。下方档案可直接阅读。</p>
+      <style>
+        .search-form > label, .search-options, .search-spoilers, .search-feedback, .search-suggestions { display: none; }
+        .search-noscript { margin: var(--search-space-3) 0 var(--search-space-6); }
+      </style>
+    </noscript>
     <div class="search-options">
       <fieldset class="search-worlds" disabled>
         <legend class="sr-only">检索范围</legend>
@@ -40,7 +60,7 @@ cssFiles:
       </fieldset>
       <label class="search-privacy"><input type="checkbox" id="hide-excerpt" disabled>收起剧情摘要与编年正文</label>
     </div>
-    <p class="search-spoilers" id="search-spoilers">搜索结果可能包含结局。即使收起摘要，标题仍可能涉及剧透。</p>
+    <p class="search-spoilers" id="search-spoilers">收起正文后仍会显示标题。标题可能含有剧透。</p>
   </form>
 
   <div class="search-feedback">
@@ -50,13 +70,14 @@ cssFiles:
 
   <section class="search-discover" aria-labelledby="search-discover-title">
     <div class="search-suggestions">
-      <h2 id="search-discover-title">从这些线索开始</h2>
-      <div>
-        <a href="./search.html?q=水月" data-search-query="水月">水月 <span aria-hidden="true">↗</span></a>
-        <a href="./search.html?q=临光姐妹" data-search-query="临光姐妹">临光姐妹 <span aria-hidden="true">↗</span></a>
-        <a href="./search.html?q=荷鲁斯" data-search-query="荷鲁斯">荷鲁斯 <span aria-hidden="true">↗</span></a>
-        <a href="./search.html?q=亚马乌罗提" data-search-query="亚马乌罗提">亚马乌罗提 <span aria-hidden="true">↗</span></a>
+      <h2 id="search-discover-title">检索示例</h2>
+      {% for scope, examples in suggestions %}
+      <div data-search-scope="{{ scope }}" data-hint="{{ examples.hint }}"{% if scope != 'all' %} hidden{% endif %}>
+        {% for query in examples.words %}
+        <a href="./search.html?q={{ query }}{% if scope != 'all' %}&amp;world={{ scope }}{% endif %}" data-search-query="{{ query }}">{{ query }} <span aria-hidden="true">↗</span></a>
+        {% endfor %}
       </div>
+      {% endfor %}
     </div>
     {% include "world-cards.njk" %}
   </section>
@@ -65,7 +86,5 @@ cssFiles:
     <ol class="search-results"></ol>
     <button class="search-more" type="button" hidden>显示更多记录</button>
   </section>
-
-  <noscript><p class="search-noscript">启用 JavaScript 后可检索档案。你也可以通过上方三个世界入口继续阅读。</p><style>#search-status, .search-suggestions { display: none; }</style></noscript>
 </div>
 {% endblock %}

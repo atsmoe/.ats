@@ -1,6 +1,6 @@
 import { createReadingStore, READER_PREFERENCE_KEY } from './reader-preferences.js';
 import { searchTerms, compactSearchExcerpt } from './archive-search-text.js';
-import { queryGroups, aliasExplanation, matchLocations } from './archive-search-aliases.js';
+import { queryGroups, aliasExplanation, recordMatch } from './archive-search-aliases.js';
 
 const WORLD_IDS = ['all', 'arknights', 'wh40k', 'ff14'];
 const PAGE_SIZE = 10;
@@ -58,13 +58,15 @@ function resultCard(result, query) {
   link.href = url.href;
   title.append(link);
   const excerpt = element('p', 'search-excerpt');
-  const matches = matchLocations(meta.matchFields, query);
+  const { locations: matches, excerpt: matchedText } = recordMatch(meta.matchFields, query);
   const guideMatch = matches.includes('故事导读')
     || (matches.includes('标题') && !matches.includes('正文') && !matches.includes('原记录标题'));
-  if (meta.storySummary && guideMatch) appendStoryExcerpt(excerpt, meta.storySummary, query);
+  const passage = meta.storySummary && guideMatch ? meta.storySummary : matchedText;
+  if (passage) appendTextExcerpt(excerpt, passage, query);
   else appendExcerpt(excerpt, result.excerpt);
   item.append(title, excerpt);
-  if (matches.length) item.append(element('p', 'search-match-location', `命中：${matches.join('、')}`));
+  const labels = matches.filter(label => label !== '原记录标题' || matches.length === 1);
+  if (labels.length) item.append(element('p', 'search-match-location', `命中：${labels.join('、')}`));
   if (meta.dateNote) {
     const note = element('details', 'search-date-note');
     note.append(element('summary', '', '日期待复核'), element('p', '', meta.dateNote));
@@ -80,7 +82,7 @@ function resultCard(result, query) {
   return item;
 }
 
-function appendStoryExcerpt(parent, value, query) {
+function appendTextExcerpt(parent, value, query) {
   const text = String(value);
   const folded = text.toLocaleLowerCase();
   const terms = queryGroups(query).flat().map(term => term.toLocaleLowerCase()).filter(Boolean);
@@ -114,6 +116,12 @@ export function initArchiveSearch(root) {
   const status = root.querySelector('#search-status');
   const retry = root.querySelector('.search-retry');
   const discover = root.querySelector('.search-discover');
+  const examples = [...discover.querySelectorAll('[data-search-scope]')];
+
+  function showExamples(world) {
+    for (const group of examples) group.hidden = group.dataset.searchScope !== world;
+    return examples.find(group => !group.hidden)?.dataset.hint || '';
+  }
   const section = root.querySelector('.search-results-section');
   const list = root.querySelector('.search-results');
   const more = root.querySelector('.search-more');
@@ -236,9 +244,10 @@ export function initArchiveSearch(root) {
     syncLocation(mode === 'typing' ? (typingSession ? 'replace' : 'push') : mode);
     typingSession = mode === 'typing';
     clear.hidden = !input.value;
+    const hint = showExamples(state.world);
     discover.hidden = Boolean(state.query);
     if (!state.query) {
-      status.textContent = '也可以搜索“小刻”“萨米肉鸽”等别称，或按故事线查找导读。';
+      status.textContent = hint;
       return;
     }
     status.textContent = '正在检索档案…';
@@ -255,7 +264,10 @@ export function initArchiveSearch(root) {
       const matches = responses.slice(1).map(response => new Set(response.results.map(result => result.id)));
       results = (responses[0]?.results || []).filter(result => matches.every(ids => ids.has(result.id)));
       if (!results.length) {
-        status.textContent = `没有找到与“${state.query}”相关的记录。试试更短的关键词，或切换到全部世界。`;
+        const suggestion = state.world === 'all'
+          ? '试试更短的名字，或去掉一个关键词。'
+          : '试试其他关键词，或切换到「全部世界」。';
+        status.textContent = `没有找到与「${state.query}」相关的记录。${suggestion}`;
         discover.hidden = false;
         return;
       }
@@ -268,7 +280,7 @@ export function initArchiveSearch(root) {
   function schedule() {
     invalidate();
     clear.hidden = !input.value;
-    status.textContent = cleanQuery(input.value) ? '等待检索…' : '也可以搜索“小刻”“萨米肉鸽”等别称，或按故事线查找导读。';
+    status.textContent = cleanQuery(input.value) ? '等待检索…' : showExamples(state.world);
     discover.hidden = Boolean(cleanQuery(input.value));
     if (!composing) timer = setTimeout(() => search('typing'), 220);
   }
@@ -298,7 +310,6 @@ export function initArchiveSearch(root) {
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
     input.value = link.dataset.searchQuery;
-    worlds.querySelector('[value="all"]').checked = true;
     search('push');
     input.focus();
   });

@@ -23,7 +23,7 @@ cssFiles:
   <div class="map-heading frame">
     <p class="overline" lang="en">{{ icon('diamond', 16) }}Between the Stars</p>
     <h1 id="map-title">群星之间<span class="sr-only"> · 世界档案</span></h1>
-    <p class="map-lead">从泰拉大陆到水晶星海，<span>翻阅三个世界的编年史。</span></p>
+    <p class="map-lead">三个世界的编年与设定索引</p>
     <form class="map-search" role="search" action="./search.html" method="get">
       {{ icon('search', 22) }}
       <input type="search" id="map-query" enterkeyhint="search" aria-label="检索全部世界档案" name="q" maxlength="160" placeholder="搜索人物、地点或事件" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
@@ -43,7 +43,7 @@ cssFiles:
       <span class="marker-star">{{ icon('prism', 18) }}</span><span class="marker-name">水晶星海</span>
     </a>
   </div>
-  <p class="star-map-fallback-message" role="status">星图已切换为静态视图，仍可直接进入世界。</p>
+  <p class="star-map-fallback-message" role="status">星图动画未开启。点星标或下方的卡片可进入档案。</p>
   <div class="map-controls" role="group" aria-label="星图视角" hidden>
     <button type="button" id="map-motion" aria-label="暂停星空动画" data-playing="true" title="暂停星空动画">
       {{ icon('pause', 17) }}{{ icon('play', 17) }}
@@ -54,7 +54,7 @@ cssFiles:
     </button>
   </div>
   <div class="map-instructions">
-    <p>拖动旋转 · 滚轮或双指缩放 · 选择星标查看档案</p>
+    <p>拖动星图 · 滚轮或双指缩放 · 点星标选世界</p>
     <div class="map-zoom">
       <button id="map-minus" type="button" aria-label="缩小星图">−</button>
       <button id="map-plus" type="button" aria-label="放大星图">+</button>
@@ -113,7 +113,7 @@ cssFiles:
     <p id="detail-desc"></p>
     {% include "world-preview.njk" %}
     {% for world in site.worldList %}
-    <div data-world-detail="{{ world.id }}" data-cover="{{ world.preview }}" data-title="{{ world.region }}" data-sub="{{ world.title }} · {{ world.count }} 条记录" data-desc="{{ world.intro }}" hidden>
+    <div data-world-detail="{{ world.id }}" data-cover="{{ world.preview }}" data-title="{{ world.region }}" data-sub="{{ world.title }} · {{ world.count }} 条记录" data-desc="{{ world.previewText }}" hidden>
       <a href="./{{ world.chroniclePage }}">{{ world.chronicle }}</a>
       {% for feature in world.features %}<a href="./{{ feature.href }}">{{ feature.label }}</a>{% endfor %}
     </div>
