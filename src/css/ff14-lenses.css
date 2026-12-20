@@ -18,9 +18,17 @@
   color: var(--ff-text);
 }
 .world-ff14 :is(.ff-journeys,.ff-atlas) .frame { max-width: var(--sky-frame); }
-.world-ff14 :is(.ff-journeys,.ff-atlas) a { color: var(--ff-crystal); text-decoration: none; text-underline-offset: 5px; }
-.world-ff14 :is(.ff-journeys,.ff-atlas) a:hover { color: var(--porcelain); text-decoration: underline; }
+.world-ff14 :is(.ff-journeys,.ff-atlas) a:where(:not([role="button"])) { color: var(--ff-crystal); text-decoration: none; text-underline-offset: 5px; }
+.world-ff14 :is(.ff-journeys,.ff-atlas) a:where(:not([role="button"])):hover { color: var(--porcelain); text-decoration: underline; }
 .world-ff14 :is(.ff-journeys,.ff-atlas) button { background: none; border: none; color: var(--ff-crystal); cursor: pointer; font-family: var(--font-sans); }
+.world-ff14 :is(.ff-journey-node,.ff-reflection-node) {
+  text-align: center; text-decoration: none; line-height: normal; font-family: var(--font-sans);
+}
+/* Keep the complete no-script archive while following early selections. */
+@media (scripting: enabled) {
+  .world-ff14 :is(.ff-journey-panels,.ff-reflection-panels):not(.is-interactive):has(> section:target) > section:not(:target) { display: none; }
+  .world-ff14 :is(.ff-journey-panels,.ff-reflection-panels):not(.is-interactive) > section:target[hidden] { display: block; padding-top: 1rem; }
+}
 .world-ff14 .ff-lens-nav {
   display: flex; justify-content: space-between; align-items: center;
   gap: 18px; padding-block: 10px; text-shadow: 0 1px 5px var(--ff-ink);

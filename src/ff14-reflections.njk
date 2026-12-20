@@ -48,8 +48,8 @@ cssFiles:
       </svg>
       <div class="ff-compass" aria-hidden="true"><div class="ff-bearing"><i></i></div></div>
       {% for reflection in ff14Catalog.reflections %}
-      <button class="ff-reflection-node ff-reflection-node--{{ reflection.tone }}{% if loop.first %} is-active{% endif %}"
-        type="button"
+      <a class="ff-reflection-node ff-reflection-node--{{ reflection.tone }}{% if loop.first %} is-active{% endif %}"
+        href="#{{ reflection.id }}" role="button"
         style="--azimuth:{{ (loop.index0 - 1) * 360 / 13 }}deg"
         data-count="{{ reflection.records.length }}"
         data-reflection-id="{{ reflection.id }}"
@@ -58,7 +58,7 @@ cssFiles:
         <span>{{ reflection.code }}</span>
         <strong>{{ reflection.name }}</strong>
         <i></i>
-      </button>
+      </a>
       {% endfor %}
       <div class="ff-prism-caption" id="ff-prism-caption">点选世界 · 拖动指针</div>
     </div>

@@ -50,9 +50,9 @@ cssFiles:
       <div class="wh-target" aria-hidden="true"></div>
       <div class="wh-map-top"><p class="wh-map-status" aria-live="polite">选择战区</p><span class="wh-coordinates" aria-hidden="true">M42</span></div>
       {% for zone in wh40kCatalog.warZones %}
-      <button class="wh-zone-point" type="button" data-zone-target="{{ zone.id }}" style="--x:{{ zone.coordinates.x }}%;--y:{{ zone.coordinates.y }}%" aria-controls="{{ zone.id }}" aria-pressed="false" aria-label="0{{ loop.index }} · {{ zone.name }}">
+      <a class="wh-zone-point" href="#{{ zone.id }}" role="button" data-zone-target="{{ zone.id }}" style="--x:{{ zone.coordinates.x }}%;--y:{{ zone.coordinates.y }}%" aria-controls="{{ zone.id }}" aria-pressed="false" aria-label="0{{ loop.index }} · {{ zone.name }}">
         <span>0{{ loop.index }}</span><small aria-hidden="true">{{ zone.name }}</small>
-      </button>
+      </a>
       {% endfor %}
       <div class="wh-map-legend"><span>示意坐标 · 不按比例绘制</span><span>战况截至 {{ wh40kCatalog.coverage.asOf }}</span></div>
     </div>
@@ -61,11 +61,11 @@ cssFiles:
       <h2 class="wh-desk-label">前线战报 <small>{{ wh40kCatalog.coverage.edition }}</small></h2>
       {% for zone in wh40kCatalog.warZones %}
       <article class="wh-zone-card" id="{{ zone.id }}" data-zone-id="{{ zone.id }}" data-record-count="{{ zone.records | length }}">
-        <button type="button" class="wh-zone-trigger" data-zone-target="{{ zone.id }}" aria-expanded="false" aria-controls="{{ zone.id }}-details">
+        <a href="#{{ zone.id }}" role="button" class="wh-zone-trigger" data-zone-target="{{ zone.id }}" aria-expanded="false" aria-controls="{{ zone.id }}-details">
           <em>0{{ loop.index }}</em>
           <span><strong>{{ zone.name }}</strong><small>{{ zone.sector }}</small></span>
           <i>{{ zone.status }}</i><span class="wh-zone-action" aria-hidden="true"></span>
-        </button>
+        </a>
         <div class="wh-zone-source" id="{{ zone.id }}-details" hidden>
           <small>{{ zone.code }}　/　THREAT · {{ zone.threat }}</small>
           <p>{{ zone.summary }}</p>

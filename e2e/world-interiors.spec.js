@@ -343,6 +343,15 @@ test('the journey can be turned in order and the mobile sky remains reachable', 
     await send('touchEnd');
     await expect(page).toHaveURL(/journey=heavensward#heavensward$/);
     await expect(page.locator('#heavensward h2')).toBeFocused();
+    // Immediately swipe back at the same height, before a smooth scroll could settle.
+    await send('touchStart', 130);
+    await send('touchMove', 210);
+    await send('touchMove', 280);
+    await send('touchEnd');
+    await expect(page).toHaveURL(/journey=reborn#reborn$/);
+    await expect(heading).toBeFocused();
+    await page.locator('[data-voyage-step="1"]').click();
+    await expect(page).toHaveURL(/journey=heavensward#heavensward$/);
     await prev.click();
     await page.locator('.ff-back-to-picker').click();
     await expect(page.locator('[data-journey-id=reborn]')).toBeFocused();

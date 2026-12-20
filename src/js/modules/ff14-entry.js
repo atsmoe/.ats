@@ -1,3 +1,4 @@
+import { bindCatalogLink } from './catalog-links.js';
 import {
   ff14SelectionUrl,
   legacyFf14Destination,
@@ -71,7 +72,8 @@ function initJourneyRoad(picker, reader, ids, select) {
   nav.hidden = false;
 
   function turn(step) {
-    if (ids[index + step]) select(ids[index + step], { reveal: true });
+    // A second swipe must hit the new page, not a link moving under the finger.
+    if (ids[index + step]) select(ids[index + step], { reveal: true, pageTurn: true });
   }
   for (const button of stops) listen(button, 'click', () => turn(Number(button.dataset.voyageStep)));
 
@@ -149,7 +151,7 @@ function initPrism(picker, reader, buttons, ids, select) {
     point(current);
   }
   listen(picker, 'pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+    if (!event.isPrimary || event.button !== 0 || event.target.closest('button, a')) return;
     drag = event.pointerId;
     picker.classList.add('is-turning');
     picker.setPointerCapture(drag);
@@ -201,7 +203,7 @@ function initSelectableLens({
     });
   }
 
-  function select(selection, { updateUrl = true, focus = false, reveal = false } = {}) {
+  function select(selection, { updateUrl = true, focus = false, reveal = false, pageTurn = false } = {}) {
     const targetIndex = allowedIds.indexOf(selection);
     if (targetIndex < 0) return;
 
@@ -226,7 +228,7 @@ function initSelectableLens({
       const panel = panels.find(node => !node.hidden);
       const heading = panel.querySelector('h2');
       if (back?.getClientRects().length) {
-        reader.scrollIntoView({ block: 'start', behavior: updateUrl ? 'auto' : 'instant' });
+        reader.scrollIntoView({ block: 'start', behavior: updateUrl && !pageTurn ? 'auto' : 'instant' });
         heading.tabIndex = -1;
         heading.focus({ preventScroll: true });
       } else if (heading.getBoundingClientRect().bottom > innerHeight || heading.getBoundingClientRect().top < 80) {
@@ -236,7 +238,7 @@ function initSelectableLens({
   }
 
   for (const [index, button] of buttons.entries()) {
-    listen(button, 'click', () => select(button.dataset[buttonDataKey], { reveal: true }));
+    bindCatalogLink(button, () => select(button.dataset[buttonDataKey], { reveal: true }), interactionController.signal);
     listen(button, 'keydown', event => {
       if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
       const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
@@ -261,8 +263,15 @@ function initSelectableLens({
     parameter,
     allowedIds,
   );
-  const requested = new URLSearchParams(location.search).get(parameter) || location.hash.slice(1);
-  select(initial, { updateUrl: false, reveal: initial === requested });
+  const query = new URLSearchParams(location.search).get(parameter);
+  const fromHash = initial === location.hash.slice(1);
+  // A click on a native link already created its history entry. Keep the
+  // share URL consistent without adding a second Back step.
+  if (fromHash && query && query !== initial) {
+    history.replaceState(history.state, '', ff14SelectionUrl(location.href, parameter, initial));
+  }
+  select(initial, { updateUrl: false, reveal: fromHash || initial === query });
+  reader.classList.add('is-interactive');
 
   listen(window, 'popstate', () => {
     const selection = resolveFf14Selection(

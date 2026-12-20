@@ -1,3 +1,4 @@
+import { bindCatalogLink } from './catalog-links.js';
 import { ANIM } from './anim-tokens.js';
 import { legacyWh40kDestination } from './wh40k-routing.js';
 
@@ -110,7 +111,7 @@ function initFactionIndex() {
 
   for (const button of filters) listen(button, 'click', () => filter(button.dataset.factionFilter));
   for (const button of document.querySelectorAll('[data-faction-toggle]')) {
-    listen(button, 'click', () => {
+    bindCatalogLink(button, () => {
       const card = button.closest('[data-faction-id]');
       const detail = card?.querySelector('.wh-faction-detail');
       if (!card || !detail) return;
@@ -119,7 +120,7 @@ function initFactionIndex() {
       card.classList.toggle('is-open', opening);
       button.setAttribute('aria-expanded', String(opening));
       replaceQuery('faction', opening ? card.dataset.factionId : '');
-    });
+    }, interactionController.signal);
   }
 
   function openRequested(requested) {
@@ -129,7 +130,9 @@ function initFactionIndex() {
     if (!target.classList.contains('is-open')) target.querySelector('[data-faction-toggle]').click();
     target.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
-  openRequested(new URLSearchParams(location.search).get('faction') || location.hash.slice(1));
+  const target = cards.find(card => card.id === location.hash.slice(1));
+  openRequested(target?.id || new URLSearchParams(location.search).get('faction'));
+  document.querySelector('.wh-catalog').classList.add('is-interactive');
   listen(window, 'hashchange', () => openRequested(location.hash.slice(1)));
 }
 
@@ -189,7 +192,7 @@ function initWarZones() {
       event.preventDefault();
       points[(points.indexOf(point) + delta + points.length) % points.length].focus();
     });
-    listen(point, 'click', () => select(point.dataset.zoneTarget, { reveal: true, focus: true }));
+    bindCatalogLink(point, () => select(point.dataset.zoneTarget, { reveal: true, focus: true }), interactionController.signal);
     for (const type of ['pointerenter', 'focus']) listen(point, type, () => label(point));
     for (const type of ['pointerleave', 'blur']) listen(point, type, () => label(current()));
   }
@@ -198,9 +201,9 @@ function initWarZones() {
     const point = points.find(item => item.dataset.zoneTarget === card.dataset.zoneId);
     for (const type of ['pointerenter', 'focus']) listen(trigger, type, () => label(point));
     for (const type of ['pointerleave', 'blur']) listen(trigger, type, () => label(current()));
-    listen(trigger, 'click', () => {
+    bindCatalogLink(trigger, () => {
       select(card.classList.contains('is-active') ? '' : card.dataset.zoneId);
-    });
+    }, interactionController.signal);
     listen(card.querySelector('.wh-return-map'), 'click', event => {
       event.preventDefault();
       const point = current();
@@ -209,8 +212,10 @@ function initWarZones() {
     });
   }
 
-  const requested = new URLSearchParams(location.search).get('zone') || location.hash.slice(1);
+  const target = cards.find(card => card.id === location.hash.slice(1));
+  const requested = target?.id || new URLSearchParams(location.search).get('zone');
   if (requested) select(requested, { reveal: true });
+  document.querySelector('.wh-catalog').classList.add('is-interactive');
   listen(window, 'hashchange', () => select(location.hash.slice(1), { reveal: true }));
 }
 

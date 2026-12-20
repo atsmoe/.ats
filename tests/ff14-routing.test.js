@@ -96,6 +96,14 @@ test('selectable FFXIV lenses accept only known query or hash IDs', () => {
     'reflection-1',
   );
   assert.equal(
+    resolveFf14Selection('?reflection=source', '#reflection-9', 'reflection', allowed),
+    'reflection-9',
+  );
+  assert.equal(
+    resolveFf14Selection('?reflection=source', '#missing', 'reflection', allowed),
+    'source',
+  );
+  assert.equal(
     resolveFf14Selection('?reflection=missing', '#missing', 'reflection', allowed),
     'source',
   );

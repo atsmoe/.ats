@@ -11,10 +11,15 @@
   --wh-tile: rgb(12 10 10 / .76);
   --wh-red-faint: rgb(196 60 41 / .18);
 }
-.world-wh40k .wh-catalog a { text-decoration: none; color: var(--wh-brass-bright); }
-.world-wh40k .wh-catalog a:hover { color: var(--porcelain); text-decoration: underline; text-underline-offset: 5px; }
+.world-wh40k .wh-catalog a { text-decoration: none; }
+.world-wh40k .wh-catalog a:where(:not([role="button"])) { color: var(--wh-brass-bright); }
+.world-wh40k .wh-catalog a:where(:not([role="button"])):hover { color: var(--porcelain); text-decoration: underline; text-underline-offset: 5px; }
 .world-wh40k .wh-catalog :is(a,button,select):focus-visible { outline: 2px solid var(--gold-bright); outline-offset: -2px; }
 .world-wh40k .wh-catalog [hidden] { display: none; }
+/* Follow a map or roster link even on the first paint of a slow connection. */
+.world-wh40k .wh-catalog:not(.is-interactive) :is(.wh-zone-card,.wh-faction-card):target > [hidden] { display: grid; }
+.world-wh40k .wh-catalog a[role="button"] { line-height: normal; }
+.world-wh40k .wh-zone-point { text-align: center; }
 .world-wh40k .wh-command-heading {
   isolation: isolate;
   position: relative;
@@ -181,6 +186,7 @@
 
 /* A side-by-side concordance remains in view while the roster unfolds. */
 .world-wh40k .wh-roster { display: grid; grid-template-columns: minmax(300px, 26%) minmax(0,1fr); align-items: start; gap: clamp(28px,4vw,72px); }
+.world-wh40k .wh-roster > .wh-faction-grid { grid-column: -2 / -1; }
 .world-wh40k .wh-roll-call { position: sticky; top: calc(var(--nav-h) + 20px); }
 .world-wh40k .wh-filter-bar { display: grid; padding-top: 12px; gap: 2px; }
 .world-wh40k .wh-filter-bar button {

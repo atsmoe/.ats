@@ -27,11 +27,13 @@ export function resolveFf14Selection(
   allowedIds = [],
 ) {
   const allowed = new Set(allowedIds);
-  const fromQuery = new URLSearchParams(search).get(parameter);
-  if (allowed.has(fromQuery)) return fromQuery;
-
+  // A native click during loading may have moved the fragment since the
+  // original query was requested. The most recent valid destination wins.
   const fromHash = cleanHash(hash);
   if (allowed.has(fromHash)) return fromHash;
+
+  const fromQuery = new URLSearchParams(search).get(parameter);
+  if (allowed.has(fromQuery)) return fromQuery;
 
   return allowedIds[0] || null;
 }

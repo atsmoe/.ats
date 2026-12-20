@@ -49,13 +49,13 @@ cssFiles:
   <div class="wh-faction-grid">
     {% for faction in wh40kCatalog.factions %}
     <article class="wh-faction-card" id="{{ faction.id }}" data-faction-id="{{ faction.id }}" data-faction-group="{{ faction.group }}" data-record-count="{{ faction.records | length }}">
-      <button class="wh-faction-trigger" type="button" data-faction-toggle="{{ faction.id }}" aria-expanded="false" aria-controls="{{ faction.id }}-detail">
+      <a class="wh-faction-trigger" href="#{{ faction.id }}" role="button" data-faction-toggle="{{ faction.id }}" aria-expanded="false" aria-controls="{{ faction.id }}-detail">
         {{ insignia(faction.code) }}
         <span class="wh-faction-name"><strong>{{ faction.name }}</strong>
         <small>{{ faction.latin }}</small></span>
         <span class="wh-faction-tone">{{ faction.tone }}</span>
         <i>{{ faction.records | length }} 条记录 <span aria-hidden="true"></span></i>
-      </button>
+      </a>
       <div class="wh-faction-detail" id="{{ faction.id }}-detail" hidden>
         <p>{{ faction.summary }}</p>
         {% if faction.zones.length %}

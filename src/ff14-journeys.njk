@@ -44,8 +44,8 @@ cssFiles:
     {% set mobileY = [58,43,62,43,165,185,167,180] %}
     <div class="ff-journey-nodes" role="group" aria-label="选择旅途篇章">
       {% for journey in ff14Catalog.journeys %}
-      <button class="ff-journey-node{% if loop.first %} is-active{% endif %}{% if journey.id === 'dawntrail' %} is-current{% endif %}"
-        type="button"
+      <a class="ff-journey-node{% if loop.first %} is-active{% endif %}{% if journey.id === 'dawntrail' %} is-current{% endif %}"
+        href="#{{ journey.id }}" role="button"
         style="--stop:{{ loop.index0 }};--sky-position:{{ y[loop.index0] }};--row:{{ mobileY[loop.index0] }};--col:{% if loop.index < 5 %}{{ loop.index0 }}{% else %}{{ 8 - loop.index }}{% endif %}"
         data-journey-id="{{ journey.id }}"
         aria-pressed="{% if loop.first %}true{% else %}false{% endif %}"
@@ -53,7 +53,7 @@ cssFiles:
         <i aria-hidden="true"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor">
           <circle cx="22" cy="22" r="16" stroke-dasharray="1 3.19"/><path d="M22 0Q23 21 40 22Q23 23 22 44Q21 23 4 22Q21 21 22 0Z" fill="currentColor" stroke="none"/>
           <path d="M22 9L30 22 22 35 14 22Z"/></svg></i><span>{{ journey.version }}</span><strong>{{ journey.name }}</strong>
-      </button>
+      </a>
       {% endfor %}
     </div>
   </div>
