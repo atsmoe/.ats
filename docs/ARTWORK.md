@@ -1,6 +1,6 @@
 # 群星之间 · 场景插画
 
-V2.8.26 的 16 幅场景由 OpenAI 内置 ImageGen 根据下列提示词生成。构图用于衬托标题和阅读入口，人的身份、事件经过及时间均以档案正文与所列来源为准。
+V2.8.27 使用的 17 幅场景由 OpenAI 内置 ImageGen 根据下列提示词生成。构图用于衬托标题和阅读入口，人的身份、事件经过及时间均以档案正文与所列来源为准。
 
 [图片目录](../src/assets/images/observatory/)中每幅插画都有三个 WebP 版本。原尺寸适合大屏，另两份分别宽 1080 与 640 像素。浏览器依据 `srcset`、`sizes` 和屏幕像素密度选择文件。全尺寸宽高由 [Eleventy 数据模块](../src/_data/illustrations.js) 读取，[图片模板](../src/_includes/graphics.njk) 将实际尺寸写入页面。首页与专题页保留标题及链接，插画本身的替代文本留空。
 
@@ -8,7 +8,7 @@ V2.8.26 的 16 幅场景由 OpenAI 内置 ImageGen 根据下列提示词生成�
 
 ## 画面与生成提示词
 
-### 01 · 首页星图
+### 01 · 关于本站与默认分享图
 
 [orbit.webp · 1914 × 822](../src/assets/images/observatory/orbit.webp) · [1080 px](../src/assets/images/observatory/orbit-1080.webp) · [640 px](../src/assets/images/observatory/orbit-640.webp)
 
@@ -134,4 +134,14 @@ Use case: stylized-concept. Create a single original ultra-wide 2.35:1 cinematic
 
 ```text
 Use case: stylized-concept. Create a single original ultra-wide 2.35:1 cinematic environment panorama, edge-to-edge matte painting for a beautifully printed science fantasy atlas. No typography. Composition for a shallow banner crop: the iconic main sight is to the RIGHT of center at x=66%, y=47%, keep it away from the top and bottom edges. Far left quarter falls to shadow. Fantastic sense of depth, luminous and shadowed planes, rich painterly surfaces with exquisite details, a bold clear silhouette readable at small size. Cinematic Japanese industrial science fiction. An empty observation deck high inside a dark armored moving city. View from the back of a dark control room past near-black metal support struts, a low foreground silhouette of folded parchment maps, an open field notebook lit by a single small amber reading light and an old analogue radio with knobs, pinprick amber lights on a console at the base of the window. Through vast angled panoramic windows a beautiful ochre sunset over a dust-swept barren plain, distant horizon of angular industrial towers and a very distant sprawling crawler landship crossing the wastes. Dust catches the low blinding rays of the last sun in a dark charcoal stormy sky. The bright landscape through the slanting windows occupies the majority of the right two thirds. Atmospheric, subtle reflections, nostalgic quiet. Dark graphite, cool slate and rich warm amber. Absolutely no people, figures or characters. No recognizable game assets, logos, emblems, lettering, words, watermarks, borders, diagrams, numbers or overlays. Widescreen environment, pure art.
+```
+
+### 17 · 首页星河
+
+[nebula.webp · 1942 × 809](../src/assets/images/observatory/nebula.webp) · [1080 px](../src/assets/images/observatory/nebula-1080.webp) · [640 px](../src/assets/images/observatory/nebula-640.webp)
+
+这张图只包含远处的星空。两股星尘、世界入口周围的断环、裂隙、晶簇，以及连接三个世界的航线都由浏览器实时绘制。
+
+```text
+Create a completely original panoramic 2.4:1 ultra wide, full-bleed celestial illustration for a literary fantasy star atlas. View directly into a vast, infinite night universe. A sinuous RIVER OF STARS, a weightless tidal wave made of countless specks of luminous stardust and fine mineral filaments, suspended against the deepest blue-black. This is a bespoke work of contemporary Asian art with the delicate energy of flowing ink, the delicacy of gold leaf on dark indigo lacquer, and the pin-sharp star depth and delicate glowing interstellar gas of a high-end observatory photograph. The many thin layers travel together in a striking broad S sweep. From the dim bottom middle they crest in a sweeping weightless arc near the upper middle-right, then dip in crossing currents of gold dust, ultramarine and luminous peacock teal, before dispersing into a fine spray of stars and deep violet at the far right. Strong sense of motion and depth. The subtle blue and emerald strands are separated by dark openings of deep space, glimmering torn gold thread and microscopic champagne sparks catching their edges in places. Distant starfields and a few brilliant diffraction stars between the strands. Twilit jewel tones, restrained and exquisite, intricate filament structure with a handmade character in the composition. The luminous section goes across the middle-right part of the image occupying about one third of the canvas, airy and not overbright. At least 60 percent deep ink-dark universe overall. The LEFT 38 percent is negative space in nearly black midnight navy with quiet fine scattered stars and very faint wisps, an open void. All celestial action is on the right. It must feel like outer space and the Milky Way to the horizonless edges, no actual physical sea, no terrain, no mountains, no clouds in an earthly sky. No planet, no moon, no round orb, no sun, no spiral galaxy, no black hole, no character, no architectural objects, no spacecraft, no maps or constellation lines, no icons, no logo, no border, no type, no letters, no watermark. Pure immersive cosmic artwork, extra wide horizontal composition.
 ```

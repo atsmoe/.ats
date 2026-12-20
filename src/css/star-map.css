@@ -2,6 +2,8 @@
   --sky: #050b13;
   --starlight: #f5dca8;
   --map-border: rgba(208, 220, 235, .26);
+  --map-action: rgb(4 11 22 / 70%);
+  --map-halo: rgb(3 9 18 / 94%);
   --map-gap: clamp(16px, 1.65vw, 30px);
   background: var(--sky);
   color: var(--porcelain);
@@ -26,15 +28,19 @@
   background: radial-gradient(ellipse at 65% 50%, var(--panel), var(--sky));
   mask-image: linear-gradient(#000 62%, transparent);
 }
-.map-sky .landscape { object-position: 52% 32%; }
+.map-sky .landscape {
+  object-position: 58.5% 33.5%;
+  transform-origin: 50% 50%;
+  transform: scale(1.12);
+}
 .map-sky::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, rgb(4 10 17 / 52%), transparent 52%);
+  background: linear-gradient(90deg, rgb(4 10 17 / 58%), rgb(4 10 17 / 35%) 27%, transparent 54%);
 }
-.observatory #bg-canvas { position: absolute; pointer-events: auto; }
+.observatory #bg-canvas { position: absolute; width: 100%; height: 100%; pointer-events: auto; }
 .observatory #bg-canvas.interactive { cursor: grab; }
 .observatory #bg-canvas.interactive:active { cursor: grabbing; }
 .map-heading {
@@ -135,7 +141,7 @@
 }
 #marker-arknights { left: 48%; top: 52%; --marker: var(--terra); }
 #marker-wh40k { left: 83%; top: 27%; --marker: var(--rift); }
-#marker-ff14 { left: 72%; top: 73%; --marker: var(--aether); }
+#marker-ff14 { left: 72%; top: min(73%, 100% - 119px); --marker: var(--aether); }
 .marker-star {
   position: relative;
   display: grid;
@@ -143,7 +149,7 @@
   width: 28px;
   height: 28px;
   color: inherit;
-  background: rgb(5 11 19 / 68%);
+  background: rgb(5 11 19 / 84%);
   border: 1px solid currentColor;
   border-radius: 50%;
   box-shadow: 0 0 14px -2px currentColor;
@@ -157,6 +163,15 @@
   opacity: .45;
   border-radius: inherit;
 }
+.marker-star::after {
+  content: '';
+  position: absolute;
+  inset: -11px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(currentColor 0deg 1.8deg, transparent 1.8deg 15deg);
+  mask-image: radial-gradient(closest-side, transparent 84%, #000 88%);
+  opacity: .8;
+}
 .marker-star .glyph { filter: drop-shadow(0 0 4px currentColor); }
 .marker-name {
   position: absolute;
@@ -166,7 +181,15 @@
   letter-spacing: .14em;
   text-indent: .14em;
   white-space: nowrap;
-  text-shadow: 0 0 4px var(--ink), 0 2px 6px var(--ink), 0 1px 12px var(--ink);
+  text-shadow: 0 0 3px var(--map-halo), 0 2px 5px var(--map-halo), 0 0 12px var(--map-halo);
+}
+.marker-name::before {
+  content: '';
+  position: absolute;
+  inset: -8px -16px;
+  background: radial-gradient(ellipse, var(--map-halo), transparent 73%);
+  z-index: -1;
+  pointer-events: none;
 }
 .galaxy-marker:is(:hover,:focus-visible) .marker-star {
   transform: scale(1.18);
@@ -183,16 +206,28 @@
 .star-map-fallback-message { display: none; }
 .star-map-fallback .star-map-fallback-message { display: block; }
 .map-controls, .map-zoom { display: flex; align-items: center; gap: 4px; }
+.map-controls {
+  gap: 0;
+  color: var(--porcelain);
+  border: 1px solid var(--map-border);
+  border-radius: var(--radius-md);
+  background: var(--map-action);
+  backdrop-filter: blur(12px);
+}
 .map-controls button { min-width: 44px; font-size: 13px; }
 .map-controls button:hover, .map-zoom button:hover { color: var(--champagne); }
-#map-reset { border-radius: 50%; }
-#map-expand { gap: 8px; }
+.map-controls button:focus-visible { outline-offset: -3px; }
+#map-motion[data-playing="true"] .glyph:last-child,
+#map-motion[data-playing="false"] .glyph:first-child { display: none; }
+#map-expand { gap: 8px; padding-right: 14px; }
+#map-expand::before { content: ''; width: 1px; height: 16px; background: var(--map-border); margin-right: 6px; }
 .map-instructions { display: none; }
 .observatory.chart-open, .observatory:has(#galaxy-detail[open]) { overflow: hidden; }
 .chart-open #star-map { position: fixed; inset: 0; min-height: 0; z-index: var(--layer-content-raised); }
 .chart-open #galaxy-markers { bottom: calc(44px + var(--safe-bottom, 0px)); }
 .chart-open .map-sky { inset: 0; mask-image: none; }
-.chart-open .map-sky .landscape { opacity: .19; }
+.chart-open .map-sky .landscape { opacity: .38; }
+.chart-open .map-sky::after { background: none; }
 .chart-open #marker-arknights { left: 23%; top: 44%; }
 .chart-open #marker-wh40k { left: 77%; top: 58%; }
 .chart-open #marker-ff14 { left: 53%; top: 27%; }
@@ -215,7 +250,6 @@
   text-shadow: 0 1px 6px var(--ink);
 }
 .map-zoom button, .chart-open .map-controls { background: var(--glass); border: 1px solid var(--map-border); border-radius: var(--radius-sm); }
-.chart-open .map-controls { padding-right: 14px; }
 .map-zoom button { width: 44px; font-size: 22px; }
 
 /* Archive shelf */
@@ -229,16 +263,70 @@
 .map-guides { margin: clamp(42px, 4.2vw, 78px) 0 28px; }
 #map-shuffle:hover, .map-versions :is(summary,a):hover { color: var(--champagne); }
 .map-selections { display: grid; gap: var(--map-gap); grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.map-selection a { position: relative; display: grid; gap: 12px; color: inherit; text-decoration: none; padding: 10px 28px 20px 0; }
+.map-selection a { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; height: 100%; gap: 12px; color: inherit; text-decoration: none; padding: 10px 28px 20px 0; }
 .map-selection small { color: var(--tint); display: flex; align-items: center; gap: 10px; letter-spacing: .06em; font: 14px var(--font-sans); }
 .map-selection i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
 .map-selection strong { font: 600 21px/1.6 var(--font-serif); text-wrap: pretty; }
 .map-selection a > span { font-size: 15px; line-height: 1.9; color: var(--quiet); }
+.guide-context {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--tint);
+  font: 13px/1.6 var(--font-sans);
+  letter-spacing: .04em;
+}
+.guide-line { display: inline-flex; gap: 9px; background: linear-gradient(currentColor 0 0) center / 100% 1px no-repeat; }
+.guide-line i { width: 5px; height: 5px; border-radius: 0; transform: rotate(45deg); }
+.map-selection[data-system="wh40k"] .guide-context::before {
+  content: "";
+  width: 18px;
+  height: 11px;
+  background: repeating-linear-gradient(120deg, currentColor 0 2px, transparent 2px 5px);
+}
+.map-selection[data-system="ff14"] .guide-context::before {
+  content: "";
+  width: 8px;
+  height: 13px;
+  background: linear-gradient(100deg, currentColor 50%, #4285ae 50%);
+  clip-path: polygon(50% 0, 100% 38%, 50% 100%, 0 38%);
+}
 .map-selection .glyph { position: absolute; right: 0; top: 12px; color: var(--quiet); }
 .map-selection a:hover :is(strong,.glyph) { color: var(--tint); }
 .map-versions { border-top: 1px solid var(--hairline); padding-top: 12px; }
 .map-versions a { color: var(--mist); margin-right: 22px; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .map-versions[open] summary .glyph { transform: rotate(180deg); }
+
+/* The map and its directory share the same three navigable landmarks. */
+#marker-arknights .marker-star { border-radius: 3px; }
+#marker-arknights .marker-star::before { inset: -5px; border-style: dashed; }
+#marker-arknights .marker-star::after { display: none; }
+#marker-wh40k .marker-star::before {
+  border-radius: 0;
+  border: 0;
+  opacity: .88;
+  background: linear-gradient(currentColor 0 0) 0 50% / 7px 1px,
+    linear-gradient(currentColor 0 0) 100% 50% / 7px 1px,
+    linear-gradient(currentColor 0 0) 50% 0 / 1px 7px,
+    linear-gradient(currentColor 0 0) 50% 100% / 1px 7px;
+  background-repeat: no-repeat;
+}
+#marker-ff14 .marker-star { border-radius: 2px; rotate: 45deg; }
+#marker-ff14 .marker-star .glyph { rotate: -45deg; }
+#marker-ff14 .marker-star::before { inset: -4px; }
+#marker-ff14 .marker-star::after { display: none; }
+@media (hover: hover) {
+  .observatory:has(.world-card[data-system="arknights"]:hover) #marker-arknights,
+  .observatory:has(.world-card[data-system="wh40k"]:hover) #marker-wh40k,
+  .observatory:has(.world-card[data-system="ff14"]:hover) #marker-ff14 {
+    filter: drop-shadow(0 0 8px var(--marker));
+  }
+}
+.observatory:has(.world-card[data-system="arknights"]:focus-visible) #marker-arknights,
+.observatory:has(.world-card[data-system="wh40k"]:focus-visible) #marker-wh40k,
+.observatory:has(.world-card[data-system="ff14"]:focus-visible) #marker-ff14 {
+  filter: drop-shadow(0 0 8px var(--marker));
+}
 
 /* The native dialog handles isolation, keyboard focus and escape. */
 #galaxy-detail {
@@ -260,6 +348,10 @@
 @keyframes detail-open { from { opacity: 0; transform: translateY(10px); } }
 .detail-close { position: absolute; right: 12px; top: 12px; background: var(--glass); width: 44px; border-radius: 50%; z-index: 1; }
 .detail-close:hover { color: var(--tint); }
+@media (max-height: 780px) {
+  #galaxy-detail { scroll-padding-block: 64px 16px; }
+  .detail-close { display: flex; position: sticky; top: 12px; margin: 12px 12px -56px auto; }
+}
 .detail-cover { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(180px, 29vh, 245px); padding: 28px 32px 0; }
 .detail-cover::after, .detail-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
 .detail-cover::after { content: ''; background: linear-gradient(transparent 25%, var(--panel)); }
@@ -273,6 +365,72 @@
 .detail-copy > div a:hover { color: var(--tint); text-decoration: underline; text-underline-offset: .3em; }
 .detail-copy .btn-detail-enter { display: flex; padding: 15px 22px; align-items: center; justify-content: space-between; color: var(--ink); background: var(--tint); border-radius: var(--radius-sm); font-weight: 600; }
 .btn-detail-enter:hover { background: var(--porcelain); }
+
+/* The three atlas previews lead into different parts of the actual archive. */
+#galaxy-detail[data-system="arknights"] { border-radius: 2px; border-top: 3px solid var(--tint); }
+#galaxy-detail[data-system="arknights"] #detail-title { font-family: var(--font-sans); font-weight: 700; }
+#galaxy-detail[data-system="arknights"] :is(.btn-detail-enter,.detail-close) { border-radius: 1px; }
+#galaxy-detail[data-system="wh40k"] { --panel: #180f13; border-radius: 3px; border-color: rgb(255 159 138 / 46%); }
+#galaxy-detail[data-system="wh40k"] .btn-detail-enter { outline: 1px solid var(--panel); outline-offset: -4px; border-radius: 0; }
+#galaxy-detail[data-system="wh40k"] .btn-detail-enter:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+#galaxy-detail[data-system="ff14"] { --panel: #0b172c; border-color: rgb(166 218 255 / 46%); }
+#galaxy-detail[data-system="ff14"] #detail-title { text-shadow: 0 2px 12px #061229; letter-spacing: .16em; }
+#galaxy-detail[data-system="ff14"] .btn-detail-enter { border-radius: 32px; }
+[data-world-preview] { padding-top: 16px; margin-top: 14px; border-top: 1px solid var(--hairline); }
+[data-world-preview] h3 { color: var(--tint); display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 550 15px/1.5 var(--font-sans); letter-spacing: .08em; }
+[data-world-preview] small { color: var(--mist); font: 12px/1.4 var(--font-sans); letter-spacing: normal; }
+[data-world-preview] a:is(:hover,:focus-visible) { color: var(--tint); }
+.trail-stops { display: flex; margin: 12px -5px 0; }
+.trail-stops a {
+  position: relative;
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  font: 600 15px/1.6 var(--font-sans);
+  letter-spacing: .03em;
+}
+.trail-stops a::after { content: ''; position: absolute; top: 9px; left: 57%; right: -43%; border-bottom: 1px dashed var(--tint); opacity: .55; }
+.trail-stops a:last-child::after { display: none; }
+.trail-stops a::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--tint);
+  border: 2px solid var(--panel);
+  outline: 1px solid var(--tint);
+  margin: 4px auto;
+  transform: rotate(45deg);
+}
+.trail-stops a:is(:hover,:focus-visible)::before { box-shadow: 0 0 14px var(--tint); }
+.zone-roster { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; margin-top: 8px; }
+.zone-roster a { display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 1.55; padding: 7px 0; border-bottom: 1px solid var(--hairline); }
+.zone-roster a span:first-child { font: 14px var(--font-code); color: var(--tint); }
+.zone-roster small { display: block; }
+.zone-roster a:is(:hover,:focus-visible) { border-bottom-color: currentColor; }
+.voyage-steps { display: flex; gap: 10px; padding-right: 4px; }
+.voyage-steps i { width: 7px; height: 7px; border: 1px solid var(--tint); transform: rotate(45deg); opacity: .5; }
+.voyage-steps i.lit { opacity: 1; background: var(--tint); box-shadow: 0 0 10px var(--tint); }
+.voyage-switch {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 44px auto 44px;
+  align-items: center;
+  padding: 6px 0;
+  background: radial-gradient(ellipse closest-side, rgb(84 144 216 / 20%), transparent 100%);
+}
+.voyage-switch button { color: var(--tint); border: 1px solid var(--map-border); border-radius: 50%; }
+.voyage-switch button:first-child .glyph { transform: rotate(180deg); }
+.voyage-switch button:hover { background: rgb(156 217 254 / 14%); }
+.voyage-switch a { display: grid; place-items: center; gap: 4px; font: 600 18px/1.6 var(--font-serif); text-align: center; }
+.voyage-switch a span small { color: var(--tint); font: 14px var(--font-display); }
+.voyage-switch a .glyph { vertical-align: middle; margin-left: 4px; transform: rotate(-45deg); }
+@media (max-width: 400px) {
+  .zone-roster { column-gap: 10px; }
+  .zone-roster a { gap: 5px; font-size: 13px; }
+  .zone-roster a span:first-child { font-size: 12px; }
+  .voyage-switch a { font-size: 16px; }
+}
 
 @media (max-width: 1060px) {
   .map-heading .overline { letter-spacing: .2em; }
@@ -301,7 +459,6 @@
 @media (max-width: 700px) {
   #star-map { min-height: 0; display: block; }
   .map-sky { inset: 0 0 -3%; mask-image: linear-gradient(#000 60%, transparent 94%); }
-  .map-sky .landscape { object-position: 48% 50%; }
   .map-sky::after { background: linear-gradient(90deg, rgb(4 10 17 / 70%), transparent 85%); }
   .map-heading { padding-block: clamp(54px, 15vw, 106px) 24px; }
   #map-title { font-size: clamp(42px, 11vw, 66px); margin-block: 14px; letter-spacing: .05em; }
@@ -312,18 +469,15 @@
   .map-lead { font-size: 14px; letter-spacing: .02em; max-width: 15.2em; line-height: 1.8; text-shadow: 0 1px 4px var(--ink); }
   .map-search { width: 100%; margin-top: clamp(36px, 10vw, 58px); }
   .map-controls { top: calc(var(--nav-h) + 6px); bottom: auto; right: var(--gutter); }
-  .observatory:not(.chart-open) #map-expand {
-    color: var(--porcelain);
-    padding: 0 10px;
-    margin-right: -10px;
-    text-shadow: 0 1px 2px var(--ink), 0 1px 7px var(--ink);
-    background: radial-gradient(ellipse, #050b13c2, #050b1300 76%);
-  }
-  .observatory:not(.chart-open) #map-expand .glyph { filter: drop-shadow(0 1px 2px var(--ink)); }
+  .observatory:not(.chart-open) #map-expand { padding-right: 10px; }
+  .observatory:not(.chart-open) .map-controls { background: rgb(4 11 22 / 52%); }
+  .observatory #map-expand { gap: 6px; }
+  .observatory #map-expand::before { margin-right: 3px; }
   .chart-open .map-controls { top: auto; }
   .observatory:not(.chart-open) #map-reset, .observatory:not(.chart-open) .marker-name { display: none; }
   .observatory:not(.chart-open) .marker-star { width: 20px; height: 20px; }
   .observatory:not(.chart-open) .marker-star::before { inset: -5px; }
+  .observatory:not(.chart-open) .marker-star::after { display: none; }
   .observatory:not(.chart-open) .marker-star .glyph { width: 14px; }
   #marker-arknights { left: 68%; top: 32%; }
   #marker-wh40k { left: 88%; top: 42%; }
@@ -343,13 +497,38 @@
   .map-search { margin-top: 24px; }
   .observatory .world-card { min-height: clamp(180px, min(17.8vw, 26.7svh), 240px); }
 }
+/* Keep the controls and the form reachable together in landscape. */
+@media (min-width: 501px) and (max-height: 430px) {
+  .observatory:not(.chart-open) #star-map { min-height: min(100svh, 410px); }
+  .map-heading { padding-block: 16px 20px; }
+  #map-title { font-size: clamp(40px, 14svh, 58px); margin-block: 7px; }
+  .map-lead { font-size: 14px; line-height: 1.6; }
+  .map-search { margin-top: 15px; }
+  .map-search input { height: 46px; }
+  .map-search button { width: 44px; height: 44px; }
+}
+@media (min-width: 501px) and (max-width: 700px) and (max-height: 430px) {
+  .map-heading { padding-top: 30px; }
+  .map-search { width: 60%; }
+  #marker-arknights { top: 38%; }
+}
+@media (min-width: 701px) and (max-height: 430px) {
+  .observatory:not(.chart-open) .map-controls { bottom: 6px; }
+  #marker-arknights { left: 51.5%; top: 46%; }
+  #marker-ff14 { top: min(66%, 100% - 112px); }
+  #marker-wh40k { top: 22%; }
+}
 @media (max-height: 510px) {
   .chart-open #galaxy-markers { bottom: calc(76px + var(--safe-bottom, 0px)); }
+  .chart-open .marker-star::after { display: none; }
   .chart-open .marker-name { top: calc(100% - 1px); font-size: 14px; }
   .chart-open .map-controls, .chart-open .map-instructions { bottom: calc(6px + var(--safe-bottom, 0px)); }
 }
 @media (max-width: 360px) {
   .map-lead { max-width: 13em; }
+  .chart-open #map-expand::before { display: none; }
+  .chart-open #map-expand { padding-right: 9px; }
+  .chart-open .map-controls { gap: 2px; }
   .map-count { letter-spacing: normal; }
   .map-section-title { gap: 10px; }
 }

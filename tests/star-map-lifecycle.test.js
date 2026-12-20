@@ -1,8 +1,13 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
+const { buildSync } = require('esbuild');
 const vm = require('node:vm');
 const Three = require('three');
+
+const source = buildSync({
+  entryPoints: ['src/js/modules/star-map-3d.js'], bundle: true, format: 'cjs',
+  platform: 'node', external: ['three'], write: false,
+}).outputFiles[0].text;
 
 // The scene code is real; only browser scheduling and the GPU/controls adapter
 // are replaced so lifecycle behaviour can be observed without a WebGL device.
@@ -24,6 +29,9 @@ function fixture({ reducedMotion = false, failAt = null } = {}) {
   };
   const nodes = Object.fromEntries(['bg-canvas', 'marker-arknights', 'marker-wh40k', 'marker-ff14']
     .map(id => [id, element()]));
+  nodes['map-motion'] = Object.assign(new EventTarget(), {
+    dataset: {}, setAttribute(key, value) { this[key] = value; },
+  });
   const media = Object.assign(new EventTarget(), { matches: reducedMotion });
   const removeMediaListener = media.removeEventListener;
   media.removeEventListener = function (...args) {
@@ -40,7 +48,7 @@ function fixture({ reducedMotion = false, failAt = null } = {}) {
     constructor() { super(); this.disposals = 0; resources.push(this); }
     dispose() { this.disposals++; super.dispose(); }
   }
-  class Material extends Three.PointsMaterial {
+  class Material extends Three.ShaderMaterial {
     constructor(options) {
       super(options);
       if (failAt === 'material' && ++materialCount === 3) throw new Error('synthetic material failure');
@@ -75,14 +83,17 @@ function fixture({ reducedMotion = false, failAt = null } = {}) {
     update() {}
     dispose() { this.disposals++; }
   }
-  class Clock {
-    constructor() { this.start = now; }
-    getElapsedTime() { return (now - this.start) / 1000; }
+  class DataTexture extends Three.DataTexture {
+    constructor(...args) { super(...args); this.disposals = 0; resources.push(this); }
+    dispose() { this.disposals++; super.dispose(); }
   }
-  const source = fs.readFileSync('src/js/modules/star-map-3d.js', 'utf8');
   const context = {
-    THREE: { ...Three, WebGLRenderer: Renderer, BufferGeometry: Geometry, PointsMaterial: Material, Clock },
-    OrbitControls: Controls, GALAXIES: {}, ANIM: { duration: { fast: 150 }, galaxy: { enterDelay: 400 } },
+    module: { exports: {} },
+    require(name) {
+      if (name === 'three/examples/jsm/controls/OrbitControls') return { OrbitControls: Controls };
+      assert.equal(name, 'three');
+      return { ...Three, WebGLRenderer: Renderer, BufferGeometry: Geometry, ShaderMaterial: Material, DataTexture };
+    },
     window, document, navigator: { userAgent: 'Test', deviceMemory: 2, hardwareConcurrency: 2 },
     performance: { now: () => now }, console: { ...console, warn() {} }, AbortController,
     requestAnimationFrame(fn) { const id = ++nextId; frames.set(id, fn); return id; },
@@ -90,8 +101,8 @@ function fixture({ reducedMotion = false, failAt = null } = {}) {
     setTimeout(fn) { const id = ++nextId; timers.set(id, fn); return id; },
     clearTimeout: id => timers.delete(id),
   };
-  const api = vm.runInNewContext(source.replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, '')
-    + '\n({ init, destroy });', context);
+  vm.runInNewContext(source, context);
+  const api = context.module.exports;
   return { ...api, frames, timers, renderers, controllers, resources, nodes, window, document,
     setFailure(value) { failAt = value; },
     step(timestamp) { now = timestamp; const pending = [...frames.values()]; frames.clear(); pending.forEach(fn => fn(now)); },
@@ -233,7 +244,8 @@ test('static marker positions use the camera from the current interaction', () =
   f.controllers[0].dispatchEvent(new Event('change'));
   f.step(1000);
   const projected = new Three.Vector3(-12, 2, -8).project(camera);
-  const expected = (projected.x * .5 + .5) * f.window.innerWidth;
+  const expected = (projected.x * .5 + .5) * 100;
+  assert.match(f.nodes['marker-arknights'].style.left, /%$/);
   assert.ok(Math.abs(parseFloat(f.nodes['marker-arknights'].style.left) - expected) < .01);
   f.destroy();
 });
@@ -262,4 +274,39 @@ test('a listener cleanup exception does not prevent GPU resource cleanup', () =>
   assert.equal(f.frames.size, 0);
   assert.equal(f.timers.size, 0);
   assert.doesNotThrow(() => f.destroy());
+});
+
+test('sky, route lights and distinct world effects pause together and resume without a jump', () => {
+  const f = fixture();
+  const view = f.init('bg-canvas');
+  const button = f.nodes['map-motion'];
+  assert.equal(button['aria-label'], '暂停星空动画');
+  assert.equal(button.dataset.playing, 'true');
+  const { scene } = f.renderers[0];
+  const stars = scene.children.filter(child => child.isPoints);
+  assert.equal(new Set(stars.map(child => child.material.uniforms.kind.value)).size, 4);
+  const clock = stars[0].material.uniforms.time;
+  scene.traverse(node => {
+    if (node.material) assert.equal(node.material.uniforms.time, clock);
+  });
+  f.step(80);
+  assert.equal(clock.value, .08);
+  button.dispatchEvent(new Event('click'));
+  assert.equal(button['aria-label'], '播放星空动画');
+  assert.equal(button.dataset.playing, 'false');
+  f.step(200);
+  assert.equal(f.frames.size, 0);
+  view.setExpanded(true);
+  f.step(1100);
+  assert.equal(f.frames.size, 0);
+  assert.equal(clock.value, .08, 'manual navigation cannot play the background');
+  button.dispatchEvent(new Event('click'));
+  f.step(5000);
+  assert.equal(clock.value, .08, 'resume skips the gap');
+  f.step(5080);
+  assert.equal(clock.value, .16);
+  f.destroy();
+  button.dispatchEvent(new Event('click'));
+  assert.equal(button.dataset.playing, 'true', 'no listener after destroy');
+  assert.equal(f.frames.size, 0);
 });

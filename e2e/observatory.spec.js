@@ -415,3 +415,43 @@ test('Warhammer keeps the next chapter and its directory reachable in landscape'
   }
   await expect(page.locator('.wh-reader-rail-list [aria-current]')).toHaveText('古圣与网道');
 });
+
+test('story stops, war zones and selectable journeys open the corresponding dossiers', async ({ page }) => {
+  await page.goto('/.ats/');
+  const dialog = page.locator('#galaxy-detail');
+  await page.locator('#marker-arknights').click();
+  await expect(dialog.locator('.trail-stops a')).toHaveCount(3);
+  await expect(dialog.locator('.zone-roster')).toBeHidden();
+  await dialog.getByRole('link', { name: /临光姐妹/ }).click();
+  await expect(page).toHaveURL(/arknights-stories\.html#nearl$/);
+  await expect(page.locator('#nearl .story-spoiler')).not.toHaveAttribute('open', '');
+
+  await page.goto('/.ats/');
+  await page.locator('#marker-wh40k').click();
+  await expect(dialog.locator('.zone-roster a')).toHaveCount(6);
+  await dialog.getByRole('link', { name: /纳赫蒙德走廊/ }).click();
+  await expect(page.locator('#nachmund-gauntlet .wh-zone-trigger')).toHaveAttribute('aria-expanded', 'true');
+
+  await page.goto('/.ats/');
+  await page.locator('#marker-ff14').click();
+  const link = dialog.locator('.voyage-switch a:visible');
+  const next = dialog.getByRole('button', { name: '下一段旅途' });
+  await expect(dialog.locator('.voyage-switch a')).toHaveCount(8);
+  await expect(link).toContainText('陨落之前');
+  await dialog.getByRole('button', { name: '上一段旅途' }).click();
+  await expect(link).toContainText('金曦之遗辉');
+  await next.focus();
+  await page.keyboard.press('Enter');
+  await expect(link).toContainText('陨落之前');
+  await page.keyboard.press('Enter');
+  await expect(link).toContainText('重生之境');
+  await page.keyboard.press('Escape');
+  await page.locator('#marker-arknights').click();
+  await expect(dialog.locator('.voyage-switch')).toBeHidden();
+  await page.keyboard.press('Escape');
+  await page.locator('#marker-ff14').click();
+  await expect(link).toContainText('重生之境');
+  await expect(dialog.locator('.voyage-steps .lit')).toHaveCount(1);
+  await link.click();
+  await expect(page.locator('#reborn')).toBeVisible();
+});

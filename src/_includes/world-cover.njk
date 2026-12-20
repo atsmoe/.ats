@@ -1,7 +1,9 @@
 {% from "graphics.njk" import landscape, icon with context %}
+{% from "world-inlay.njk" import inlay %}
 {% macro worldCover(world, headingId) %}
 <header class="world-cover" data-system="{{ world.id }}">
   {{ landscape(world.art, '(max-width: 680px) 140vw, 100vw', 'high') }}
+  {{ inlay(world.id) }}
   <div class="frame">
     <div class="cover-text">
       <div class="cover-meta">

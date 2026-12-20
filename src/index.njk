@@ -3,6 +3,7 @@ permalink: ./index.html
 title: 群星之间
 bodyClass: world-index observatory
 pageType: star-map
+skyArt: nebula
 scriptFile: star-map-3d.js
 cssFiles:
   - base.css
@@ -16,7 +17,7 @@ cssFiles:
 {% block content %}
 <section id="star-map" aria-labelledby="map-title">
   <div class="map-sky">
-    {{ landscape('orbit', '(max-width: 680px) 175vw, 100vw', 'high') }}
+    {{ landscape(skyArt, '(max-width: 700px) 970px, (max-width: 1150px) 1200px, 110vw', 'high') }}
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
   </div>
   <div class="map-heading frame">
@@ -33,17 +34,20 @@ cssFiles:
 
   <div id="galaxy-markers" role="group" aria-label="星图坐标">
     <a class="galaxy-marker" id="marker-arknights" data-world="arknights" href="./arknights.html" aria-label="{{ site.destination.arknights.region }} · {{ site.destination.arknights.title }}">
-      <span class="marker-star">{{ icon('diamond', 18) }}</span><span class="marker-name">泰拉大陆</span>
+      <span class="marker-star">{{ icon('arch', 18) }}</span><span class="marker-name">泰拉大陆</span>
     </a>
     <a class="galaxy-marker" id="marker-wh40k" data-world="wh40k" href="./wh40k.html" aria-label="{{ site.destination.wh40k.region }} · {{ site.destination.wh40k.title }}">
-      <span class="marker-star">{{ icon('diamond', 18) }}</span><span class="marker-name">破碎银河</span>
+      <span class="marker-star">{{ icon('fracture', 18) }}</span><span class="marker-name">破碎银河</span>
     </a>
     <a class="galaxy-marker" id="marker-ff14" data-world="ff14" href="./ff14.html" aria-label="{{ site.destination.ff14.region }} · {{ site.destination.ff14.title }}">
-      <span class="marker-star">{{ icon('diamond', 18) }}</span><span class="marker-name">水晶星海</span>
+      <span class="marker-star">{{ icon('prism', 18) }}</span><span class="marker-name">水晶星海</span>
     </a>
   </div>
   <p class="star-map-fallback-message" role="status">星图已切换为静态视图，仍可直接进入世界。</p>
   <div class="map-controls" role="group" aria-label="星图视角" hidden>
+    <button type="button" id="map-motion" aria-label="暂停星空动画" data-playing="true" title="暂停星空动画">
+      {{ icon('pause', 17) }}{{ icon('play', 17) }}
+    </button>
     <button type="button" id="map-reset" title="复位" aria-label="重置星图视角">{{ icon('reset', 17) }}</button>
     <button type="button" id="map-expand" aria-pressed="false" aria-controls="star-map">
       {{ icon('expand', 16) }}<span>展开星图</span>
@@ -81,6 +85,10 @@ cssFiles:
           <small>{{ world.title }}<i></i>{{ article.label }}</small>
           <strong>{{ article.title }}</strong>
           <span>{{ article.summary }}</span>
+          <em class="guide-context">
+            {% if article.steps %}<span class="guide-line" aria-hidden="true">{% for n in range(article.steps) %}<i></i>{% endfor %}</span>{% endif %}
+            {{ article.context }}
+          </em>
           {{ icon('arrow', 18) }}
         </a>
         {% endfor %}
@@ -103,8 +111,9 @@ cssFiles:
   </div>
   <div class="detail-copy">
     <p id="detail-desc"></p>
+    {% include "world-preview.njk" %}
     {% for world in site.worldList %}
-    <div data-world-detail="{{ world.id }}" data-cover="{{ world.art }}" data-title="{{ world.region }}" data-sub="{{ world.title }} · {{ world.count }} 条记录" data-desc="{{ world.intro }}" hidden>
+    <div data-world-detail="{{ world.id }}" data-cover="{{ world.preview }}" data-title="{{ world.region }}" data-sub="{{ world.title }} · {{ world.count }} 条记录" data-desc="{{ world.intro }}" hidden>
       <a href="./{{ world.chroniclePage }}">{{ world.chronicle }}</a>
       {% for feature in world.features %}<a href="./{{ feature.href }}">{{ feature.label }}</a>{% endfor %}
     </div>

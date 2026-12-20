@@ -12,12 +12,17 @@ const page = file => fs.readFileSync(path.join(dist, file), 'utf8');
 test('the directory, details and personal reading shelves follow the actual search index', () => {
   const manifest = JSON.parse(page('pagefind/archive.json'));
   const home = page('index.html');
+  assert.match(home, /<meta property="og:image" content="[^"]+\/nebula\.webp"/);
+  assert.doesNotMatch(home, /observatory\/orbit(-\d+)?\.webp/);
   const library = page('library.html');
   assert.deepEqual(Object.fromEntries(site.worldList.map(world => [world.id, world.count])), manifest.worlds);
   assert.equal(site.total, manifest.total.toLocaleString('zh-CN'));
   assert.ok(home.includes('<b>' + site.total + '</b>'));
   for (const world of site.worldList) {
     assert.ok(home.includes('data-sub="' + world.title + ' · ' + world.count + ' 条记录"'), world.id);
+    assert.ok(home.includes('data-cover="' + world.preview + '"'));
+    assert.notEqual(world.preview, world.art, 'the world preview has a separate scene');
+    assert.ok(fs.existsSync(path.join(dist, 'assets/images/observatory', world.preview + '-1080.webp')));
     assert.ok(library.includes('data-reading-home="' + world.id + '"'), world.id);
     assert.ok(library.includes('href="./' + world.chroniclePage + '" data-reading-start'), world.id);
     const portal = page(world.page);
@@ -26,7 +31,8 @@ test('the directory, details and personal reading shelves follow the actual sear
     }
     assert.ok(highlights[world.id].length > 1);
     for (const item of highlights[world.id]) {
-      assert.ok(item.summary && item.title && item.href, world.id);
+      assert.ok(item.summary && item.title && item.href && item.context, world.id);
+      assert.ok(home.includes(item.context) && !item.context.includes('undefined'), item.title);
       assert.ok(home.includes('href="./' + item.href + '"'), item.href);
     }
   }
@@ -35,7 +41,7 @@ test('the directory, details and personal reading shelves follow the actual sear
 test('all responsive artwork resolves locally with the declared width descriptors', async () => {
   const files = new Map();
   const catalogs = ['wh40k-factions', 'wh40k-war-zones', 'ff14-journeys', 'ff14-reflections', 'arknights-stories'];
-  for (const file of ['index.html', ...site.worldList.map(world => world.page), ...catalogs.map(name => name + '.html')]) {
+  for (const file of ['index.html', 'about.html', ...site.worldList.map(world => world.page), ...catalogs.map(name => name + '.html')]) {
     const sets = [...page(file).matchAll(/<img class="landscape"[^>]*srcset="([^"]+)"/g)];
     assert.ok(sets.length, file);
     for (const [, candidates] of sets) {
@@ -48,7 +54,7 @@ test('all responsive artwork resolves locally with the declared width descriptor
     }
   }
   const topics = require('../src/_data/arknightsTopics.js')();
-  assert.equal(files.size, 3 * (site.worldList.length + 1 + topics.length + catalogs.length));
+  assert.equal(files.size, 3 * (site.worldList.length + 2 + topics.length + catalogs.length));
   for (const [file, width] of files) {
     const image = await sharp(path.join(dist, file)).metadata();
     assert.equal(image.width, width, file);

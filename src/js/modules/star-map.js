@@ -16,6 +16,10 @@ export function initStarMap(view) {
   const expand = get('map-expand');
   const controls = get('star-map')?.querySelector?.('.map-controls');
   const panels = [...dialog.querySelectorAll('[data-world-detail]')];
+  const previews = [...dialog.querySelectorAll('[data-world-preview]')];
+  const voyages = [...dialog.querySelectorAll('.voyage-switch a')];
+  const steps = [...dialog.querySelectorAll('.voyage-steps i')];
+  let currentVoyage = 0;
   let expanded = false;
   let trigger = null;
 
@@ -52,7 +56,20 @@ export function initStarMap(view) {
     }
   };
 
+  // Keep the reader's place in the voyage list when switching between stars.
+  function stepVoyage(delta) {
+    currentVoyage = (currentVoyage + delta + voyages.length) % voyages.length;
+    voyages.forEach((link, index) => {
+      link.hidden = index !== currentVoyage;
+      steps[index].classList.toggle('lit', !link.hidden);
+    });
+  }
+  for (const button of dialog.querySelectorAll('.voyage-switch button')) {
+    listen(button, 'click', () => stepVoyage(Number(button.dataset.step)));
+  }
+
   function open(marker, panel) {
+    for (const preview of previews) preview.hidden = preview.dataset.worldPreview !== marker.dataset.world;
     for (const node of panels) node.hidden = node !== panel;
     const { title, sub, desc, cover } = panel.dataset;
     get('detail-title').textContent = title;

@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="./assets/compass.svg" type="image/svg+xml">
-  <meta property="og:image" content="{{ site.canonicalBase }}/assets/images/observatory/{{ catalogArt or topic.slug or site.destination[worldId].art or 'orbit' }}.webp">
+  <meta property="og:image" content="{{ site.canonicalBase }}/assets/images/observatory/{{ skyArt or catalogArt or topic.slug or site.destination[worldId].art or 'orbit' }}.webp">
   {% for sheet in cssFiles %}
   <link rel="stylesheet" href="./css/{{ sheet }}?v={{ buildVersion }}">
   {% endfor %}

@@ -15,8 +15,20 @@ const harness = buildSync({
 test.beforeEach(async ({ page }) => {
   await page.route('https://fonts.loli.net/**', route => route.fulfill({ contentType: 'text/css', body: '' }));
   await page.addInitScript(() => {
-    window.starAudit = { paints: 0, buffers: 0, programs: 0 };
+    window.starAudit = { paints: 0, buffers: 0, programs: 0, skyUploads: 0, uploadErrors: [] };
     for (const Type of [WebGLRenderingContext, WebGL2RenderingContext]) {
+      for (const method of ['texImage2D', 'texSubImage2D']) {
+        const upload = Type.prototype[method];
+        Type.prototype[method] = function (...args) {
+          const result = upload.apply(this, args);
+          if (this.canvas.id === 'bg-canvas' && args.at(-1) instanceof HTMLImageElement) {
+            window.starAudit.skyUploads++;
+            const error = this.getError();
+            if (error !== this.NO_ERROR) window.starAudit.uploadErrors.push(error);
+          }
+          return result;
+        };
+      }
       for (const [method, field, delta] of [
         ['clear', 'paints', 1], ['createBuffer', 'buffers', 1], ['deleteBuffer', 'buffers', -1],
         ['createProgram', 'programs', 1], ['deleteProgram', 'programs', -1],
@@ -31,6 +43,11 @@ test.beforeEach(async ({ page }) => {
     }
   });
 });
+
+async function skyReady(page, previous = 0) {
+  await expect.poll(() => page.evaluate(() => starAudit.skyUploads)).toBeGreaterThan(previous);
+  expect(await page.evaluate(() => starAudit.uploadErrors)).toEqual([]);
+}
 
 const paints = page => page.evaluate(() => window.starAudit.paints);
 async function settled(page) {
@@ -103,6 +120,7 @@ test('repeat lifecycle releases GPU buffers and programs without growth', async 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/.ats/');
   await expect.poll(() => paints(page)).toBeGreaterThan(0);
+  await skyReady(page);
   const live = await page.evaluate(() => ({ buffers: starAudit.buffers, programs: starAudit.programs }));
   expect(live.buffers).toBeGreaterThan(0);
   for (let i = 0; i < 3; i++) {
@@ -110,13 +128,11 @@ test('repeat lifecycle releases GPU buffers and programs without growth', async 
     expect(await page.evaluate(() => ({ buffers: starAudit.buffers, programs: starAudit.programs })))
       .toEqual({ buffers: 0, programs: 0 });
     await settled(page);
+    const uploads = await page.evaluate(() => starAudit.skyUploads);
     await page.evaluate(() => StarMapLifecycle.init('bg-canvas'));
+    await skyReady(page, uploads);
     const current = await page.evaluate(() => ({ buffers: starAudit.buffers, programs: starAudit.programs }));
-    // Random geometry can put a cluster outside the frustum, delaying its GPU
-    // upload. Seven point clouds have at most three attribute buffers each.
-    expect(current.buffers).toBeGreaterThan(0);
-    expect(current.buffers).toBeLessThanOrEqual(21);
-    expect(current.programs).toBe(live.programs);
+    expect(current).toEqual(live);
   }
 });
 
@@ -131,6 +147,8 @@ test('renderer failure preserves static world links and navigation', async ({ pa
   await page.goto('/.ats/');
   await expect(page.locator('body')).toHaveClass(/star-map-fallback/);
   await expect(page.locator('.star-map-fallback-message')).toBeVisible();
+  await expect(page.locator('#map-motion')).toBeHidden();
+  await expect.poll(() => page.locator('.map-sky img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   for (const world of ['arknights', 'wh40k', 'ff14']) {
     await expect(page.locator(`#marker-${world}`)).toBeVisible();
   }
@@ -209,4 +227,54 @@ test('an offscreen chart stops rendering until it is visible again', async ({ pa
   const stopped = await settled(page);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await expect.poll(() => paints(page)).toBeGreaterThan(stopped + 2);
+});
+
+test('the illustrated sky moves, can pause in place and resumes from the control', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/.ats/');
+  await skyReady(page);
+  const toggle = page.locator('#map-motion');
+  await expect(toggle).toHaveAccessibleName('暂停星空动画');
+  const target = page.locator('#bg-canvas');
+  const frame = async () => {
+    const { width, height } = await target.boundingBox();
+    // A strip with no buttons. The label and play icon cannot affect this comparison.
+    const clip = { x: 0, y: 124, width: Math.floor(width * .88), height: Math.floor(height * .32) };
+    return page.screenshot({ clip });
+  };
+  const a = await frame();
+  const count = await paints(page);
+  await expect.poll(() => paints(page)).toBeGreaterThan(count + 5);
+  expect((await frame()).equals(a)).toBe(false);
+  await toggle.click();
+  await expect(toggle).toHaveAccessibleName('播放星空动画');
+  await settled(page);
+  const b = await frame();
+  await page.waitForTimeout(240);
+  expect((await frame()).equals(b)).toBe(true);
+  await page.locator('#map-expand').click();
+  const still = await settled(page);
+  await expect(toggle).toHaveAccessibleName('播放星空动画');
+  await toggle.focus();
+  await page.keyboard.press('Space');
+  await expect.poll(() => paints(page)).toBeGreaterThan(still + 2);
+  await expect(toggle).toHaveAccessibleName('暂停星空动画');
+});
+
+test('reduced motion allows opt-in and responsive sky upgrades have valid textures', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/.ats/');
+  await skyReady(page);
+  const toggle = page.locator('#map-motion');
+  await expect(toggle).toHaveAccessibleName('播放星空动画');
+  const stopped = await settled(page);
+  const uploads = await page.evaluate(() => starAudit.skyUploads);
+  await page.setViewportSize({ width: 1536, height: 864 });
+  await skyReady(page, uploads);
+  await expect.poll(() => page.locator('.map-sky img').evaluate(el => el.currentSrc)).toMatch(/\/nebula\.webp$/);
+  const resized = await settled(page);
+  expect(resized).toBeGreaterThan(stopped);
+  await toggle.click();
+  await expect.poll(() => paints(page)).toBeGreaterThan(resized + 2);
 });

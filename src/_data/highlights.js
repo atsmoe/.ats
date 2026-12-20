@@ -3,22 +3,28 @@ const stories = require('./arknightsStories.json');
 const { warZones, factionFamilies } = require('./wh40k.json').archive;
 const { journeys, reflections } = require('./ff14.json').archive;
 
-function selection(entries, file, param, label) {
-  return entries.map(({ id, name, summary }) => ({
-    label, title: name, summary, href: `${file}.html?${param}=${id}#${id}`,
+function selection(entries, file, param, label, context) {
+  return entries.map(item => ({
+    label, title: item.name, summary: item.summary, context: context(item),
+    href: `${file}.html?${param}=${item.id}#${item.id}`,
   }));
 }
 
 module.exports = {
-  arknights: stories.map(({ id, title, summary }) => ({
-    label: '故事', title, summary, href: `arknights-stories.html#${id}`,
+  arknights: stories.map(({ id, title, summary, steps }) => ({
+    label: '故事', title, summary, steps: steps.length, context: `${steps.length} 节导读`,
+    href: `arknights-stories.html#${id}`,
   })),
   wh40k: [
-    ...selection(warZones, 'wh40k-war-zones', 'zone', '战区'),
-    ...selection(factionFamilies, 'wh40k-factions', 'faction', '阵营'),
+    ...selection(warZones, 'wh40k-war-zones', 'zone', '战区',
+      zone => `${zone.status} · 资料截至 ${zone.asOf}`),
+    ...selection(factionFamilies, 'wh40k-factions', 'faction', '阵营',
+      faction => `${faction.code} · ${faction.recordIds.length} 条关联事件`),
   ],
   ff14: [
-    ...selection(journeys, 'ff14-journeys', 'journey', '旅途'),
-    ...selection(reflections.filter(item => item.recordIds?.length), 'ff14-reflections', 'reflection', '镜界'),
+    ...selection(journeys, 'ff14-journeys', 'journey', '旅途',
+      journey => `${journey.version} · ${journey.place}`),
+    ...selection(reflections.filter(item => item.recordIds?.length), 'ff14-reflections', 'reflection', '镜界',
+      reflection => `${reflection.status} · ${reflection.recordIds.length} 条关联事件`),
   ],
 };
