@@ -219,8 +219,10 @@ test('Warhammer comparisons use shared record IDs and distinguish an empty inter
   const records = page.locator('.wh-common-records');
   await sides.last().selectOption('necrons');
   await expect(sides.first().locator('option[value="necrons"]')).toBeDisabled();
-  await expect(records.locator('a')).toHaveCount(1);
-  await expect(records.locator('a')).toHaveAttribute('href', /#wh-120$/);
+  await expect(records.locator('a')).toHaveCount(2);
+  for (const id of ['wh-117', 'wh-120']) {
+    await expect(records.locator(`a[href$="#${id}"]`)).toBeVisible();
+  }
   await sides.first().selectOption('chaos');
   await expect(records.locator('a')).toHaveCount(0);
   await expect(records).toContainText('未收录');

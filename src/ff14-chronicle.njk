@@ -1,7 +1,7 @@
 ---
 permalink: ./ff14-chronicle.html
 title: 最终幻想 XIV · 星海编年
-description: 最终幻想 XIV 星海编年收录主线、镜像世界、秘话和设定。主线截至 7.5 第一部，注记附有插图和出处。
+description: 最终幻想 XIV 星海编年收录主线、镜像世界、秘话和设定。主线收录至 7.56《天际的行路》第二部，注记附有插图和出处。
 bodyClass: world-ff14 ff-chronicle-page
 pageType: world
 worldId: ff14
@@ -103,9 +103,9 @@ cssFiles:
       <a class="ff-backlink" href="./ff14.html">← ÆTHERIS / 水晶星海入口</a>
       <p class="ff-eyebrow">THE UNENDING JOURNEY / CANONICAL CHRONICLE</p>
       <h1>星海编年</h1>
-      <p>主线最早的一章写亚马乌罗提，最近的一章是 7.5《向天之路》第一部。奥尔什方、梅尔维布等人的往事另见「秘话合集」。</p>
+      <p>从亚马乌罗提的旧事读起，一路走到《天际的行路》第二部。想找奥尔什方或梅尔维布的故事，可翻开「秘话合集」。</p>
       <p class="ff-chronicle-notice">{{ ff14Catalog.coverage.legacyNotice }}</p>
-      <div class="calendar-badge">伊修加德历 / 版本纪年</div>
+      <div class="calendar-badge">星历、灵灾与版本纪年</div>
     </div>
   </header>
 
@@ -126,15 +126,13 @@ cssFiles:
     <section class="ff-noscript-era">
       <h3><small>{{ era.contextName }}</small>{{ era.title }}</h3>
       {% for record in era.events %}
-      <article id="{{ record.id }}" class="ff-noscript-record" data-ff14-record="{{ record.id }}">
+      <article id="{{ record.id }}" class="ff-noscript-record" tabindex="-1" data-ff14-record="{{ record.id }}">
         <time>{{ readingCopy[record.id].readingDate or record.dateDisplay }}</time>
         <h4>{{ readingCopy[record.id].readingTitle or record.title }}</h4>
-        {% if readingCopy[record.id].readingNote %}<p>{{ readingCopy[record.id].readingNote }}</p>{% endif %}
-        {% if readingCopy[record.id].readingIntro %}
-        <p>{{ readingCopy[record.id].readingIntro }}</p>
-        {% for link in readingCopy[record.id].furtherReading %}<a href="#{{ link.eventId }}">{{ link.label }}</a>{% endfor %}
-        {% endif %}
+        {% if readingCopy[record.id].readingIntro %}<p>{{ readingCopy[record.id].readingIntro }}</p>{% endif %}
         <p data-ff14-description>{{ record.description }}</p>
+        {% if readingCopy[record.id].readingNote %}<p>{{ readingCopy[record.id].readingNote }}</p>{% endif %}
+        {% for link in readingCopy[record.id].furtherReading %}<a href="#{{ link.eventId }}">{{ link.label }}</a>{% endfor %}
         {% for source in record.sources %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }} ↗</a>{% endfor %}
       </article>
       {% endfor %}

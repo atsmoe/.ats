@@ -3,27 +3,24 @@ const stories = require('./arknightsStories.json');
 const terra = require('../editorial/arknights-titles.json');
 const sixth = require('../editorial/ff14-titles.json');
 
-const notes = {
-  'ff14-073': '教皇厅的决定分为两条，下一条接着讲受封者的名字。',
-  'ff14-074': '接上条。瓦勒鲁瓦扬曾为营救一名牧羊人战死。',
-  'ff14-076': '接上条。这里搜寻的是失踪的国王拉拉弗托三世。',
-  'ff14-091': '下一条是这段动荡时期的称呼，持续年数缺失。',
-  'ff14-092': '接上条。这个称呼说的是海盗团纷争、提督失去威信的时期。',
-  'ff14-201': '末尾关于英文版年表的附注残缺，芬戴尔村被毁的年份待考。',
-  'ff14-206': '退盟的缘由跨了两条记录。下一条从芬戴尔村的遭遇接着讲起。',
-  'ff14-207': '开头接上条，讲述伊修加德退盟后联军面临的处境。',
-};
+const previousTitles = require('../editorial/previous-titles.json');
+const links = require('../editorial/ff14-reading.cjs');
 
 const copy = Object.fromEntries(Object.entries(terra).map(([id, readingTitle]) => [id, { readingTitle }]));
 for (const { steps } of stories) {
   for (const { eventId, title } of steps) copy[eventId] = { readingTitle: title };
 }
-for (const [id, readingTitle] of Object.entries(sixth)) {
-  // Single digits in this imported table cannot establish the year. Keep the explicit 元年.
-  copy[id] = { readingTitle };
-  if (id !== 'ff14-049') copy[id].readingDate = '第六星历 · 年份待考';
-  if (notes[id]) copy[id].readingNote = notes[id];
+for (const [id, readingTitle] of Object.entries(sixth)) copy[id] = { readingTitle };
+// Keep links copied under earlier headings searchable without duplicating records.
+for (const [id, previousTitle] of Object.entries(previousTitles)) {
+  (copy[id] ||= {}).previousTitle = previousTitle;
 }
+for (const [from, eventId, label] of links) {
+  const entry = copy[from] ||= {};
+  (entry.furtherReading ||= []).push({ eventId, label });
+}
+copy['ff14-201'].readingNote = '芬戴尔村被毁的年份有两种记载。《第六星历年表》将这件事记在1557年，附注中说英文版《艾欧泽亚百科全书》记作1562年。';
+
 // docs/prts_timeline.md, 1097: the ranges 2–4 and 5–6 refer to months.
 for (const id of ['evt-543', 'evt-544', 'evt-545', 'evt-548', 'evt-549']) {
   copy[id] = {

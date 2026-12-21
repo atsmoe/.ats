@@ -314,7 +314,7 @@ test('Arknights publishes seven sourced integrated-strategy contexts with stable
     'if-sui-realm',
     'if-blackflow',
   ]);
-  assert.deepEqual(topics.map(topic => topic.endings.length), [3, 4, 4, 4, 5, 5, 3]);
+  assert.deepEqual(topics.map(topic => topic.endings.length), [3, 4, 4, 4, 5, 5, 4]);
   for (const topic of topics) {
     assert.ok(topic.sources.some(source => /^https?:\/\//.test(source.url)), `${topic.id} needs a source`);
     assert.ok(topic.lastReviewedAt, `${topic.id} needs a review date`);

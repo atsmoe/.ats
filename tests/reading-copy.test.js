@@ -1,7 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { buildSearchRecords } = require('../scripts/build-search').loadSearchData();
-const { inReadingOrder } = require('../src/editorial/ff14-reading.cjs');
 const copy = require('../src/_data/readingCopy');
 const storySteps = require('../src/_data/arknightsStories.json').flatMap(story => story.steps);
 const terra = require('../src/editorial/arknights-titles.json');
@@ -91,24 +90,62 @@ test('Terra and Eorzea reading guides still belong to exactly the intended chapt
   }
 });
 
-test('split passages stay adjacent, dates remain qualified and archive order is never mutated', () => {
+test('the Sixth Astral Era follows the dated table without turning durations into years', () => {
   const era = worlds[1].branches.find(branch => branch.id === 'mainline').eras.find(item => item.id === 'sixth-astral-era');
-  const before = era.events.map(record => record.id);
-  const order = inReadingOrder(era).map(record => record.id);
-  assert.deepEqual(era.events.map(record => record.id), before);
-  assert.deepEqual(order, ffMap.filter(c => c.eraId === era.id).flatMap(c => c.eventIds));
-  assert.deepEqual(order, Object.keys(sixth));
-  for (const [index, id] of order.entries()) {
-    const record = published.get(id);
-    if (id === 'ff14-049') assert.equal(record.dateDisplay, '第六星历元年');
-    else assert.match(record.readingDate, /年份待考/);
-    if (['ff14-073', 'ff14-091', 'ff14-206'].includes(id)) {
-      assert.ok(record.readingNote);
-      assert.match(published.get(order[index + 1]).readingNote, /接上条/);
-    }
+  const order = era.events.map(record => record.id);
+  const chapters = ffMap.filter(c => c.eraId === era.id);
+  assert.deepEqual(order, chapters.flatMap(c => c.eventIds));
+  assert.deepEqual(order.filter(id => !id.startsWith('ff14-year-')), Object.keys(sixth));
+  assert.equal(order.length, 174);
+  assert.equal(era.events.filter(event => event.dateDisplay.endsWith('前后')).length, 31);
+  const repeatedYear = [];
+  let previous = 0;
+  for (const record of era.events) {
+    const match = /^第六星历(元|[1-9]\d+)年(前后)?$/.exec(record.dateDisplay);
+    assert.ok(match, record.id);
+    const year = match[1] === '元' ? 1 : Number(match[1]);
+    assert.ok(year >= previous, record.id);
+    if (year === previous) repeatedYear.push(record.id);
+    previous = year;
+    assert.ok(record.description.trim().length > 4, record.id);
+    assert.doesNotMatch(record.description, /(?:将|约|因为?|在了|[，（(])$/u);
+    assert.ok(record.sources.some(s => decodeURI(s.url).endsWith('/第六星历年表')), record.id);
   }
+  // 1470 and 1500 each have an exact date and an approximate one. The other pairs share a row.
+  assert.deepEqual(repeatedYear, ['ff14-074', 'ff14-092', 'ff14-168', 'ff14-year-1500', 'ff14-207']);
+  for (const [id, when] of Object.entries({
+    '049': '元年', '050': '10年前后', '060': '600年', '061': '605年',
+    '073': '817年', '074': '817年', '076': '873年', '091': '940年前后', '092': '940年前后',
+    '167': '1470年', '168': '1470年前后', '179': '1500年', '201': '1557年', '205': '1562年',
+    '206': '1563年', '207': '1563年', '216': '1572年',
+    'year-0432': '432年', 'year-0750': '750年前后', 'year-1000': '1000年前后',
+    'year-1289': '1289年', 'year-1500': '1500年前后', 'year-1560': '1560年',
+  })) assert.equal(published.get('ff14-' + id).dateDisplay, '第六星历' + when, id);
+  assert.match(published.get('ff14-201').readingNote, /芬戴尔村.*1557年.*英文版.*1562年/);
+  assert.match(published.get('ff14-076').description, /三年/);
+  assert.match(published.get('ff14-092').description, /二十年/);
+  assert.match(published.get('ff14-206').description, /六年前/);
+  assert.equal(published.get('ff14-205').description.split('\n\n').length, 9);
+  assert.equal(chapters[0].versionRange, '第六星历元年～598年');
+  assert.equal(chapters.at(-1).versionRange, '第六星历1567年～1572年');
   assert.match(published.get('evt-543').readingDate, /1097 年 2–4 月/);
   assert.match(published.get('evt-549').readingDate, /1097 年 5–6 月/);
+});
+
+test('related reading always leads to a distinct, published FFXIV record', () => {
+  const destinations = new Set();
+  for (const [id, { furtherReading = [] }] of Object.entries(copy)) {
+    for (const { eventId, label } of furtherReading) {
+      assert.ok(published.has(eventId) && eventId.startsWith('ff14-'), eventId);
+      assert.notEqual(id, eventId);
+      assert.ok(label.trim().length >= 4);
+      assert.ok(!destinations.has(id + '/' + eventId), id);
+      destinations.add(id + '/' + eventId);
+      assert.ok(published.get(id).furtherReading.some(link => link.eventId === eventId && link.label === label));
+    }
+  }
+  assert.ok(destinations.has('ff14-060/ff14-year-0432'));
+  assert.ok(destinations.has('ff14-year-1289/ff14-123'));
 });
 
 test('the original title still finds one record under its reading title, including saved links', async () => {

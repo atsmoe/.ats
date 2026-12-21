@@ -59,7 +59,8 @@ export function buildSearchRecords(worlds, stories = []) {
         ? getWh40kVerificationState(record, excludedIds)
         : null;
       const fields = [
-        ['标题', title], ['原记录标题', title !== record.title ? record.title : ''], ['正文', description],
+        ['标题', title], ['原记录标题', title !== record.title ? record.title : ''],
+        ['旧标题', record.previousTitle], ['正文', description],
         ['时间', record.readingDate || record.dateDisplay], ['人物与地点', textValues([record.location, record.characters, record.tags]).join(' ')],
         ['结局条件', record.conditions], ['后续', record.aftermath],
         ['路线步骤', textValues(record.routeGuide).join(' ')],
@@ -73,7 +74,7 @@ export function buildSearchRecords(worlds, stories = []) {
         content: textValues([
           record.title, description, record.readingDate || record.dateDisplay, record.location,
           record.characters, record.tags, record.conditions, record.aftermath, record.routeGuide,
-          context.name, section.title, data.world.name,
+          context.name, section.title, data.world.name, record.previousTitle,
           ...(title !== record.title ? [title] : []),
           ...(guide ? [guide.story.title, guide.step.label, guide.step.summary, guide.step.dateNote] : []),
         ]).join('\n').normalize('NFC'),

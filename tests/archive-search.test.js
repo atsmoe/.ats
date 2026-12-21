@@ -17,7 +17,7 @@ test('story text enriches its original search records without duplicate results 
   assert.equal(JSON.stringify([worlds, stories]), before);
   assert.equal(enriched.length, records.length);
   assert.deepEqual(enriched.map(record => record.url), records.map(record => record.url));
-  assert.equal(enriched.filter(record => record.meta.storyId).length, 14);
+  assert.equal(enriched.filter(record => record.meta.storyId).length, 32);
   for (const story of stories) {
     for (const [index, step] of story.steps.entries()) {
       const result = enriched.find(record => record.meta.recordId === step.eventId);
@@ -36,6 +36,22 @@ test('story text enriches its original search records without duplicate results 
   }
   const enrichedOtherWorlds = enriched.filter(record => record.meta.worldId !== 'arknights');
   assert.deepEqual(enrichedOtherWorlds, records.filter(record => record.meta.worldId !== 'arknights'));
+});
+
+test('a copied earlier heading finds the same record and the current title', () => {
+  const previous = require('../src/editorial/previous-titles.json');
+  const { terms } = require('../src/js/modules/terra-search.cjs');
+  for (const [id, title] of Object.entries(previous)) {
+    const matches = records.filter(row => row.content.includes(title));
+    assert.deepEqual(matches.map(row => row.meta.recordId), [id], title);
+    const { meta } = matches[0];
+    assert.notEqual(meta.title, title);
+    assert.deepEqual(JSON.parse(meta.matchFields).find(([key]) => key === '旧标题'), ['旧标题', title]);
+    if (meta.worldId === 'arknights') {
+      const entry = worlds[0].branches[0].eras.flatMap(era => era.events).find(row => row.id === id);
+      assert.ok(terms(entry).includes(title.normalize('NFKC')), id);
+    }
+  }
 });
 
 test('story search rejects ambiguous, unsafe and non-Arknights references', () => {
@@ -93,6 +109,11 @@ test('proper names use consistent phrase boundaries and excerpts keep readable C
   assert.deepEqual(searchTerms('水月 伊莎玛拉'), ['"水 月"', '"伊 莎 玛 拉"']);
   assert.deepEqual(searchTerms('亚马乌罗提'), ['"亚 马 乌 罗 提"']);
   assert.deepEqual(searchTerms('""'), []);
+  assert.deepEqual(searchTerms('， · ：'), []);
+  assert.deepEqual(searchTerms('7.3：明日的约定'), ['"7 点 3 明 日 的 约 定"']);
+  assert.deepEqual(searchTerms('6152.31米'), ['"6152 点 31 米"']);
+  assert.equal(segmentSearchText('向天之路·第一部'), '向 天 之 路 第 一 部');
+  assert.equal(segmentSearchText('数小时后，获救'), '数 小 时 后 获 救');
   assert.equal(compactSearchExcerpt('<mark>水</mark> <mark>月</mark> 与 深 蓝 之 树'), '<mark>水</mark><mark>月</mark>与深蓝之树');
   assert.equal(compactSearchExcerpt('<mark>水 </mark><mark>月 </mark>， 此 后'), '<mark>水</mark><mark>月</mark>，此后');
   assert.equal(compactSearchExcerpt('War in Heaven'), 'War in Heaven');

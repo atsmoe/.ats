@@ -2741,16 +2741,20 @@
                     "id": "wh-115",
                     "dateDisplay": "M42 / CURRENT",
                     "title": "阿米吉多顿：帝皇行动",
-                    "description": "亚瑞克回归阿米吉多顿，帝国防线被迫与更广泛的银河战争重新接轨；碎骨者的战争机器再次把这颗世界推向全面冲突。",
+                    "description": "亚瑞克政委从沃尔卡努斯巢都突围。一路追着他的是兽人的飙车大军。等他赶到死亡泥沼，星界军终于能借当地的星语者合唱团，把求救信号送出阿米吉多顿。\n\n刚和泰伦虫族交过手的马涅乌斯·卡尔加收到了消息。他召集不屈远征第六舰队的部分兵力，与各战团商定同时出击，打破碎骨者·加兹古尔的包围。「帝皇行动」由此得名。",
                     "location": "阿米吉多顿",
                     "characters": [
                       "塞巴斯蒂安·亚瑞克",
+                      "马涅乌斯·卡尔加",
                       "碎骨者·加兹古尔"
                     ],
                     "tags": [
                       "当前战区",
                       "人类帝国",
-                      "兽人"
+                      "兽人",
+                      "星语者",
+                      "极限战士",
+                      "死亡泥沼"
                     ],
                     "isKeyEvent": true,
                     "sources": [
@@ -2764,16 +2768,21 @@
                     "id": "wh-116",
                     "dateDisplay": "M42 / CURRENT",
                     "title": "死亡泥沼围城落幕",
-                    "description": "围城以旷日持久的消耗与未决胜负告终；公开结果记录为双方持续拉锯，围城后仍无一方完成占领。",
+                    "description": "围城的头两周，星际战士先在外墙挡住了兽人，随后退到第二道防线，又在回廊区取胜。守军正准备反击，兽人却攻下了巢都核心。\n\n绞架太空港也落到了兽人手中。帝国军幸存的主力大多还在城外，增援一下子慢了下来。死亡泥沼的争夺随之转入消耗战。",
                     "location": "死亡泥沼",
                     "characters": [
                       "人类帝国",
-                      "战区参战势力"
+                      "星际战士",
+                      "兽人",
+                      "碎骨者·加兹古尔"
                     ],
                     "tags": [
                       "当前战区",
                       "围城",
-                      "战果记录"
+                      "战果记录",
+                      "阿米吉多顿",
+                      "巢都核心",
+                      "绞架太空港"
                     ],
                     "sources": [
                       {
@@ -2786,7 +2795,7 @@
                     "id": "wh-117",
                     "dateDisplay": "M42 / CURRENT",
                     "title": "维斯帕托战线",
-                    "description": "泰图斯进入五百世界防区，与死灵领主涅克罗索尔·阿门塔尔所代表的威胁正面交锋，奥特拉玛的战争由边境冲突升级为系统性防御。",
+                    "description": "重掌二连后，泰图斯受命保卫马库拉格和奥特拉玛腹地。收复五百世界的战事刚刚打响，他和极限战士二连就在维斯帕托战线遇上了涅克罗索尔·阿门塔尔。\n\n阿门塔尔与其他毁灭者一样，渴望消灭一切有机生命。更让死灵同族忌惮的是，杀戮的冲动并没有完全夺走它的判断力。",
                     "location": "奥特拉玛五百世界 / 维斯帕托战线",
                     "characters": [
                       "德米特里安·泰图斯",
@@ -2795,13 +2804,21 @@
                     "tags": [
                       "当前战区",
                       "极限战士",
-                      "太空死灵"
+                      "太空死灵",
+                      "人类帝国",
+                      "二连",
+                      "马库拉格",
+                      "毁灭者"
                     ],
                     "isKeyEvent": true,
                     "sources": [
                       {
                         "title": "Warhammer Community：Titus Battles Nekrosor Ammentar",
                         "url": "https://www.warhammer-community.com/en-gb/articles/fm2tm39s/world-championships-preview-captain-titus-battles-nekrosor-ammentar-for-the-five-hundred-worlds-of-ultramar/"
+                      },
+                      {
+                        "title": "Warhammer Community · Nekrosor Ammentar",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/h0ecbqlt/500-worlds-titus-what-makes-other-necrons-so-scared-of-nekrosor-ammentar/"
                       }
                     ]
                   },
@@ -2809,7 +2826,7 @@
                     "id": "wh-118",
                     "dateDisplay": "M42 / CURRENT",
                     "title": "纳赫蒙德走廊再燃",
-                    "description": "世界宣告者哈肯重返纳赫蒙德走廊，桑瓜·泰拉及其周边航路再次成为帝国暗面与混沌诸军争夺的战略咽喉。",
+                    "description": "世界宣告者哈肯把矛头对准了纳赫蒙德走廊尽头的要塞行星桑瓜·泰拉。混沌诸军要从这里继续进逼泰拉，得穿过由四个星系组成的防线。\n\n帝国把堡垒和太空港列为防守要地。朱妮丝·埃鲁伊塔率领的信仰远征军也加入了守军。",
                     "location": "纳赫蒙德走廊 / 桑瓜·泰拉",
                     "characters": [
                       "世界宣告者哈肯"
@@ -2817,7 +2834,11 @@
                     "tags": [
                       "当前战区",
                       "帝国暗面",
-                      "混沌"
+                      "混沌",
+                      "人类帝国",
+                      "桑瓜·泰拉",
+                      "大裂隙",
+                      "战斗修女"
                     ],
                     "sources": [
                       {
@@ -2830,8 +2851,8 @@
                     "id": "wh-119",
                     "dateDisplay": "M42 / CURRENT",
                     "title": "第四次泰伦战争",
-                    "description": "利维坦虫巢舰队从新的方向压向银河，形成一条持续移动、吞噬并分裂防区的生物战争前线，将人类帝国拖入跨战区的长期防御。",
-                    "location": "银河西部与圣域星域",
+                    "description": "巴尔之战后，帝国一度以为利维坦的攻势已经受挫。新的虫巢舰却从银盘下方迫近银河西缘，离过去屡遭侵袭的东部战场隔了大半个帝国。\n\n太平星域的许多守军从未与虫群交过手，一时难以协同。等信使把消息送到泰拉，帝国才开始集结第一批机动打击部队。",
+                    "location": "银河西缘 / 太平星域",
                     "characters": [
                       "泰伦虫族",
                       "人类帝国"
@@ -2839,13 +2860,20 @@
                     "tags": [
                       "当前战区",
                       "泰伦虫族",
-                      "第四次泰伦战争"
+                      "第四次泰伦战争",
+                      "利维坦",
+                      "太平星域",
+                      "巴尔"
                     ],
                     "isKeyEvent": true,
                     "sources": [
                       {
                         "title": "Warhammer Community：A Brief and Bloody History of the Tyrannic Wars",
                         "url": "https://www.warhammer-community.com/en-gb/articles/gsgP4Jht/a-brief-and-bloody-history-of-the-tyrannic-wars/"
+                      },
+                      {
+                        "title": "Warhammer Community · Titus and the Fourth Tyrannic War",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/wr3d2srg/who-is-lieutenant-titus-the-long-and-glorious-history-of-the-space-marine-2-hero/"
                       }
                     ]
                   },
@@ -2853,17 +2881,23 @@
                     "id": "wh-120",
                     "dateDisplay": "M42 / CURRENT",
                     "title": "帕里亚节点争夺",
-                    "description": "死灵的静默区域仍在改变灵能与现实的边界，机械修会及帝国远征力量持续把这里视为必须观测、进入并付出代价的核心战区。",
+                    "description": "太空死灵在涅菲利姆星区造出一片灵能静默区。最先前来调查的帝国战群遭到伏击，想要撤离时，才发现这里的亚空间已经静得无法通航。\n\n帝国之拳设法发出了求援信号。大贤者贝利撒留·考尔率机械修会舰队前来，心里却把采集黑石排在了救援之前。此时，效忠沉默之王的死灵王朝也在和风暴王的支持者交战。",
                     "location": "帕里亚节点",
                     "characters": [
                       "太空死灵",
+                      "帝国之拳",
+                      "贝利撒留·考尔",
                       "机械修会",
-                      "人类帝国"
+                      "人类帝国",
+                      "沉默之王"
                     ],
                     "tags": [
                       "当前战区",
                       "太空死灵",
-                      "静默区域"
+                      "静默区域",
+                      "黑石",
+                      "涅菲利姆星区",
+                      "亚空间"
                     ],
                     "isKeyEvent": true,
                     "sources": [
@@ -2884,7 +2918,7 @@
   ],
   "archive": {
     "coverage": {
-      "asOf": "2026-07-23",
+      "asOf": "2026-12-21",
       "edition": "Warhammer 40,000 第11版",
       "status": "active",
       "scope": "从天堂之战到大裂隙后的银河战事，另收九大势力与六处战区。",
@@ -2924,6 +2958,9 @@
           "wh-012",
           "wh-014",
           "wh-115",
+          "wh-116",
+          "wh-117",
+          "wh-118",
           "wh-119",
           "wh-120"
         ],
@@ -3008,7 +3045,8 @@
         "recordIds": [
           "wh-069",
           "wh-113",
-          "wh-115"
+          "wh-115",
+          "wh-116"
         ],
         "sources": [
           {
@@ -3108,14 +3146,14 @@
         "id": "armageddon",
         "code": "OP-IMPERATOR",
         "name": "阿米吉多顿",
-        "sector": "银河东部 / 阿米吉多顿星系",
-        "status": "全面冲突",
+        "sector": "阿米吉多顿星系",
+        "status": "组织解围",
         "threat": "ORK",
-        "summary": "亚瑞克重返阿米吉多顿。碎骨者的战争机器再次压向帝国防线，战火从局部冲突蔓延至整个星球。",
+        "summary": "亚瑞克闯过兽人的封锁，在死亡泥沼找到了还能传讯的星语者。远在星系外，卡尔加接到了求援。",
         "recordIds": [
           "wh-115"
         ],
-        "asOf": "2026-07-23",
+        "asOf": "2026-12-21",
         "coordinates": {
           "x": 67,
           "y": 57
@@ -3125,20 +3163,21 @@
             "title": "Warhammer Community：Operation Imperator",
             "url": "https://www.warhammer-community.com/en-gb/articles/hfd3qxcr/warhammer-40000-lore-what-is-operation-imperator/"
           }
-        ]
+        ],
+        "dispatch": "星界军能联络到的最后一支星语者合唱团就在这座巢都。信号传出去后，几支原本各自为战的舰队有了同一个目标。"
       },
       {
         "id": "death-mire",
         "code": "SIEGE-RESULT",
         "name": "死亡泥沼",
-        "sector": "围城战场",
-        "status": "胜负未决",
+        "sector": "阿米吉多顿 / 死亡泥沼巢都",
+        "status": "双方僵持",
         "threat": "ATTRITION",
-        "summary": "漫长的围城战结束了，死亡泥沼仍在双方争夺之下。战报没有确认任何一方占领该地。",
+        "summary": "星际战士守住外围，兽人却夺下了巢都核心和太空港。帝国援军最快的进城通道断了。",
         "recordIds": [
           "wh-116"
         ],
-        "asOf": "2026-07-23",
+        "asOf": "2026-12-21",
         "coordinates": {
           "x": 34,
           "y": 68
@@ -3148,20 +3187,21 @@
             "title": "Warhammer Community：The Siege of Death Mire Ends",
             "url": "https://www.warhammer-community.com/en-gb/articles/qbmycfzj/the-siege-of-death-mire-ends-who-won/"
           }
-        ]
+        ],
+        "dispatch": "三周的玩家战役以平局收场。帝国赢下前两处战场，兽人扳回后两处。官方公布的 53.7% 是兽人玩家在巢都核心的胜率。"
       },
       {
         "id": "vespator-front",
         "code": "ULTRAMAR-FRONT",
         "name": "维斯帕托战线",
-        "sector": "奥特拉玛五百世界",
-        "status": "防线升级",
+        "sector": "奥特拉玛 / 维斯帕托战线",
+        "status": "二连迎战",
         "threat": "NECRON",
-        "summary": "泰图斯进入五百世界防区，迎战死灵领主涅克罗索尔·阿门塔尔。战火越过边境，奥特拉玛转入全面防御。",
+        "summary": "泰图斯率极限战士二连迎战阿门塔尔。这名太空死灵身患毁灭者的疯病，却仍懂得谋划。",
         "recordIds": [
           "wh-117"
         ],
-        "asOf": "2026-07-23",
+        "asOf": "2026-12-21",
         "coordinates": {
           "x": 76,
           "y": 31
@@ -3170,21 +3210,26 @@
           {
             "title": "Warhammer Community：Titus Battles Nekrosor Ammentar",
             "url": "https://www.warhammer-community.com/en-gb/articles/fm2tm39s/world-championships-preview-captain-titus-battles-nekrosor-ammentar-for-the-five-hundred-worlds-of-ultramar/"
+          },
+          {
+            "title": "Warhammer Community · Nekrosor Ammentar",
+            "url": "https://www.warhammer-community.com/en-gb/articles/h0ecbqlt/500-worlds-titus-what-makes-other-necrons-so-scared-of-nekrosor-ammentar/"
           }
-        ]
+        ],
+        "dispatch": "泰图斯还要兼顾马库拉格和奥特拉玛腹地的安全。他身边既有二连老兵，也有统率防卫舰队的凡人军官。"
       },
       {
         "id": "nachmund-gauntlet",
         "code": "NIHILUS-GATE",
         "name": "纳赫蒙德走廊",
-        "sector": "帝国暗面航路",
-        "status": "走廊争夺",
+        "sector": "纳赫蒙德走廊 / 桑瓜·泰拉",
+        "status": "要塞遇袭",
         "threat": "CHAOS",
-        "summary": "世界宣告者哈肯重返走廊。混沌诸军与帝国再度争夺桑瓜·泰拉，穿越大裂隙的航路也受到威胁。",
+        "summary": "哈肯再次进攻桑瓜·泰拉。守军身后，四个星系连成一道防线，护住通往泰拉的航路。",
         "recordIds": [
           "wh-118"
         ],
-        "asOf": "2026-07-23",
+        "asOf": "2026-12-21",
         "coordinates": {
           "x": 46,
           "y": 51
@@ -3194,20 +3239,21 @@
             "title": "Warhammer Community：Haarken Worldclaimer Returns",
             "url": "https://www.warhammer-community.com/en-gb/articles/llvpv2wh/nachmund-gauntlet-crusade-campaigns-continue-in-warhammer-40000-as-haarken-worldclaimer-returns/"
           }
-        ]
+        ],
+        "dispatch": "纳赫蒙德是少数能穿越大裂隙的航道之一。行星上的堡垒和太空港都成了争夺目标，战斗修女也赶来增援。"
       },
       {
         "id": "fourth-tyrannic-war",
         "code": "TYRANNIC-WAR-IV",
         "name": "第四次泰伦战争",
-        "sector": "银河西部与圣域星域",
-        "status": "持续入侵",
+        "sector": "银河西缘 / 太平星域",
+        "status": "虫群入侵",
         "threat": "TYRANID",
-        "summary": "利维坦虫巢舰队从新的方向袭来。虫群边推进边吞噬沿途世界，把帝国防区切成数段，迫使守军分头应战。",
+        "summary": "以往的战报多从银河东缘传来。这一次，利维坦的虫巢舰从西部银盘下方涌出。",
         "recordIds": [
           "wh-119"
         ],
-        "asOf": "2026-07-23",
+        "asOf": "2026-12-21",
         "coordinates": {
           "x": 22,
           "y": 39
@@ -3216,21 +3262,26 @@
           {
             "title": "Warhammer Community：A Brief and Bloody History of the Tyrannic Wars",
             "url": "https://www.warhammer-community.com/en-gb/articles/gsgP4Jht/a-brief-and-bloody-history-of-the-tyrannic-wars/"
+          },
+          {
+            "title": "Warhammer Community · Titus and the Fourth Tyrannic War",
+            "url": "https://www.warhammer-community.com/en-gb/articles/wr3d2srg/who-is-lieutenant-titus-the-long-and-glorious-history-of-the-space-marine-2-hero/"
           }
-        ]
+        ],
+        "dispatch": "太平星域不少守军头一回见到泰伦虫族。求援信送到泰拉时，西部各地还在各自应战。"
       },
       {
         "id": "pariah-nexus",
         "code": "NULL-ZONE",
         "name": "帕里亚节点",
-        "sector": "静默区域",
-        "status": "异常扩张",
+        "sector": "涅菲利姆星区 / 静默区",
+        "status": "撤离受阻",
         "threat": "NECRON",
-        "summary": "太空死灵制造的静默区域干扰了灵能。机械修会和帝国远征军仍在深入节点，试图弄清这种干扰如何影响现实。",
+        "summary": "帕里亚节点内的亚空间太过平静，帝国舰队反倒走不了。帝国之拳只得设法向外求援。",
         "recordIds": [
           "wh-120"
         ],
-        "asOf": "2026-07-23",
+        "asOf": "2026-12-21",
         "coordinates": {
           "x": 59,
           "y": 37
@@ -3240,7 +3291,8 @@
             "title": "Warhammer Community：Crusade in the Pariah Nexus",
             "url": "https://www.warhammer-community.com/en-gb/articles/QIdVW6Hv/the-adeptus-mechanicus-have-their-ocular-arrays-fixed-on-the-pariah-nexus-in-the-upcoming-crusade-book/"
           }
-        ]
+        ],
+        "dispatch": "考尔率领机械修会舰队前来增援。可在这位大贤者的计划里，采集黑石比救人更要紧。"
       }
     ]
   }

@@ -38,7 +38,7 @@ test('FFXIV chapter map preserves every record id exactly once and reports all f
   assert.equal(new Set(mappedIds).size, mappedIds.length);
   assert.deepEqual(mappedIds.sort(), sourceIds.sort());
   assert.deepEqual(map.branchStats.map(row => row.branchId), ['mainline', 'shards', 'anecdotes', 'lore']);
-  assert.equal(map.branchStats.reduce((sum, row) => sum + row.eventCount, 0), 439);
+  assert.equal(map.branchStats.reduce((sum, row) => sum + row.eventCount, 0), 449);
 });
 
 test('chapter summaries are traceable verbatim to their declared records', () => {

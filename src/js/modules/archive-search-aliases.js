@@ -1,3 +1,5 @@
+import { segmentSearchText } from './archive-search-text.js';
+
 // Deliberately small, unambiguous query aliases. Canonical source text is untouched.
 export const SEARCH_ALIASES = Object.freeze({
   '小刻': '刻俄柏',
@@ -8,12 +10,14 @@ export const SEARCH_ALIASES = Object.freeze({
   '萨卡兹肉鸽': '萨卡兹的无终奇语',
   '岁肉鸽': '岁的界园志异',
   '黑流肉鸽': '沉沦者的黑流树海',
+  '向天之路': '天际的行路',
+  '明日的约定': '明日的路标',
   'ff14': '最终幻想XIV',
   'ffxiv': '最终幻想XIV',
 });
 
 export function queryGroups(query) {
-  return [...new Set(String(query).normalize('NFC').replace(/"/g, '').split(/\s+/).filter(Boolean))]
+  return [...new Set(String(query).normalize('NFC').replace(/"/g, '').split(/\s+/).filter(term => /[\p{L}\p{N}]/u.test(term)))]
     .map(term => [...new Set([term, SEARCH_ALIASES[term.toLowerCase()]].filter(Boolean))]);
 }
 
@@ -50,7 +54,16 @@ function passage(text, terms) {
 export function recordMatch(serializedFields, query) {
   const terms = queryGroups(query).flat().map(term => term.toLocaleLowerCase());
   const fields = parseFields(serializedFields);
-  const hits = fields.filter(([, text]) => terms.some(term => text.toLocaleLowerCase().includes(term)));
+  let hits = fields.filter(([, text]) => terms.some(term => text.toLocaleLowerCase().includes(term)));
+  // A pasted string may have different punctuation or spacing, e.g. "6152.31米".
+  // Keep the excerpt tied to the original field, not the segmented search index.
+  if (!hits.length && terms.length) {
+    const keys = terms.map(segmentSearchText);
+    hits = fields.filter(([, text]) => {
+      const indexed = segmentSearchText(text.toLocaleLowerCase());
+      return keys.some(key => indexed.includes(key));
+    });
+  }
   const locations = hits.map(([key]) => key);
   const direct = hits.find(([key]) => key === '正文')
     || hits.find(([key]) => ['路线步骤', '结局条件', '后续', '日期提示'].includes(key));

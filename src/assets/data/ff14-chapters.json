@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "baselineSha": "b34e10cf79cc073c420610797466d226d70f166e",
   "rules": {
-    "sourceOrder": "branch.eras[].events[] except sixth-astral-era, which uses consecutive archive IDs",
+    "sourceOrder": "branch.eras[].events[]",
     "introduction": "site-written chapter introductions keyed by the first and last record IDs",
     "boundaries": [
       "world branch",
@@ -16,8 +16,8 @@
     {
       "branchId": "mainline",
       "branchName": "原初世界·主线",
-      "chapterCount": 50,
-      "eventCount": 337
+      "chapterCount": 55,
+      "eventCount": 347
     },
     {
       "branchId": "shards",
@@ -266,9 +266,9 @@
       "branchName": "原初世界·主线",
       "eraId": "sixth-astral-era",
       "eraTitle": "第六星历·编年",
-      "title": "洪水过后的萨雷安",
-      "introduction": "第六灵灾中，难民在北洋群岛建起村落。后来村子成了城，有了「萨雷安」这个名字。人口越来越多，城里人只好投票选出议员来商量大事。",
-      "versionRange": "第六星历 · 按条目编号连读",
+      "title": "北洋群岛上的村子",
+      "introduction": "洪水退了。纽恩克雷夫和难民在北洋群岛建起的村子渐渐长成一座城。后来城里人多得没法再一起商量大事，便投票选出了萨雷安最早的一批议员。",
+      "versionRange": "第六星历元年～598年",
       "eventIds": [
         "ff14-049",
         "ff14-050",
@@ -277,11 +277,11 @@
         "ff14-053",
         "ff14-054",
         "ff14-055",
+        "ff14-year-0432",
         "ff14-056",
         "ff14-057",
         "ff14-058",
-        "ff14-059",
-        "ff14-060"
+        "ff14-059"
       ],
       "keyEventIds": [],
       "summarySourceEventIds": [
@@ -297,10 +297,11 @@
       "branchName": "原初世界·主线",
       "eraId": "sixth-astral-era",
       "eraTitle": "第六星历·编年",
-      "title": "四座岛屿与一座地下城",
-      "introduction": "萨雷安在四岛之间尝试传送。黑衣森林里，曾彼此敌视的两族决定搬到地下，共同建造格尔莫拉。",
-      "versionRange": "第六星历 · 按条目编号连读",
+      "title": "四座岛之间的传送试验",
+      "introduction": "从踏勘地脉到四座岛之间第一次传送成功，萨雷安学者花了五年。六十多年后，一位贤人照着古书试验另一种转移魔法，和身旁的几位同僚一起失踪了。",
+      "versionRange": "第六星历600年～761年",
       "eventIds": [
+        "ff14-060",
         "ff14-061",
         "ff14-062",
         "ff14-063",
@@ -309,17 +310,16 @@
         "ff14-066",
         "ff14-067",
         "ff14-068",
+        "ff14-year-0750",
         "ff14-069",
-        "ff14-070",
-        "ff14-071",
-        "ff14-072"
+        "ff14-070"
       ],
       "keyEventIds": [],
       "summarySourceEventIds": [
-        "ff14-061",
-        "ff14-062"
+        "ff14-060",
+        "ff14-061"
       ],
-      "summary": "萨雷安魔法大学对领海内各岛屿的地脉调查完成。 第二次人族大迁徙。"
+      "summary": "萨雷安魔法大学的研究团队开始对北洋群岛的各岛屿进行大规模的地脉调查。 萨雷安魔法大学对领海内各岛屿的地脉调查完成。"
     },
     {
       "id": "mainline--sixth-astral-era--03",
@@ -329,9 +329,11 @@
       "eraId": "sixth-astral-era",
       "eraTitle": "第六星历·编年",
       "title": "「加拉迪翁号」靠岸",
-      "introduction": "一艘移民船在威尔布兰德岛南岸停泊。利姆萨·罗敏萨由此建城，最初的两任提督还要面对地灵族与海上的威胁。",
-      "versionRange": "第六星历 · 按条目编号连读",
+      "introduction": "移民船在威尔布兰德岛南岸停泊，海都利姆萨·罗敏萨就此建城。第二年，路过的萨雷安民船向「加拉迪翁号」发出求助信号，船上的人拒绝了。",
+      "versionRange": "第六星历787年～902年",
       "eventIds": [
+        "ff14-071",
+        "ff14-072",
         "ff14-073",
         "ff14-074",
         "ff14-075",
@@ -341,16 +343,14 @@
         "ff14-079",
         "ff14-080",
         "ff14-081",
-        "ff14-082",
-        "ff14-083",
-        "ff14-084"
+        "ff14-082"
       ],
       "keyEventIds": [],
       "summarySourceEventIds": [
-        "ff14-073",
-        "ff14-074"
+        "ff14-071",
+        "ff14-072"
       ],
-      "summary": "伊修加德教皇厅作出决定，将 前战死的苍天之龙骑士瓦勒鲁瓦扬列为战神哈罗妮的圣徒。"
+      "summary": "瓦勒鲁瓦扬前往被巨龙群袭击的村庄救援，在挺身而出搭救一个牧羊人时战死。 加雷马族在与伊尔萨巴德大陆南部其他种族的领土争斗中战败，穿越中央山脉迁徙至北部寒冷地区。"
     },
     {
       "id": "mainline--sixth-astral-era--04",
@@ -359,10 +359,12 @@
       "branchName": "原初世界·主线",
       "eraId": "sixth-astral-era",
       "eraTitle": "第六星历·编年",
-      "title": "军舰、海盗与双胞胎王子",
-      "introduction": "莫拉比造船厂造出军舰，海盗也组成船队。萨纳兰的两位王子则为了同一顶王冠，把贝拉哈迪亚拖进内战。",
-      "versionRange": "第六星历 · 按条目编号连读",
+      "title": "海盗当上了提督",
+      "introduction": "莫拉比造船厂开始造军舰。商人结队护航，海盗也有了自己的船队。大海盗团争斗了约二十年，接任提督的阿伽特扎尔也当过海盗。",
+      "versionRange": "第六星历904年～963年",
       "eventIds": [
+        "ff14-083",
+        "ff14-084",
         "ff14-085",
         "ff14-086",
         "ff14-087",
@@ -372,16 +374,14 @@
         "ff14-091",
         "ff14-092",
         "ff14-093",
-        "ff14-094",
-        "ff14-095",
-        "ff14-096"
+        "ff14-094"
       ],
       "keyEventIds": [],
       "summarySourceEventIds": [
-        "ff14-085",
-        "ff14-086"
+        "ff14-083",
+        "ff14-084"
       ],
-      "summary": "拉诺西亚低地正式开始采伐。 拥有了军舰的利姆萨·罗敏萨军队开始规范海盗行为。"
+      "summary": "特拉古希厄提督招募有志之士，成立正规海军“梭鱼骑士团”，并亲自出马指挥被通称为“黄衫队”的舰队附属陆战队对地灵族进行讨伐。 第一次地灵族讨伐。"
     },
     {
       "id": "mainline--sixth-astral-era--05",
@@ -390,10 +390,12 @@
       "branchName": "原初世界·主线",
       "eraId": "sixth-astral-era",
       "eraTitle": "第六星历·编年",
-      "title": "谁能当下一任提督",
-      "introduction": "阿伽特扎尔促成海盗停战，又把继任者的选择交给一场竞赛。与此同时，战后的萨纳兰分出了两座城邦。",
-      "versionRange": "第六星历 · 按条目编号连读",
+      "title": "双胞胎王子与首届海魂竞赛",
+      "introduction": "贝拉哈迪亚的双胞胎王子为争王位开战，约八百名士兵消失在地脉里。海都也要选下一任提督。阿伽特扎尔决定办一场海魂竞赛。",
+      "versionRange": "第六星历964年～1020年前后",
       "eventIds": [
+        "ff14-095",
+        "ff14-096",
         "ff14-097",
         "ff14-098",
         "ff14-099",
@@ -402,17 +404,15 @@
         "ff14-102",
         "ff14-103",
         "ff14-104",
-        "ff14-105",
-        "ff14-106",
-        "ff14-107",
-        "ff14-108"
+        "ff14-year-1000",
+        "ff14-105"
       ],
       "keyEventIds": [],
       "summarySourceEventIds": [
-        "ff14-097",
-        "ff14-098"
+        "ff14-095",
+        "ff14-096"
       ],
-      "summary": "经过阿伽特扎尔提督的斡旋，主要海盗势力间达成停战协定。 阿伽特扎尔提督设立“盗贼行会”用以维护规则。"
+      "summary": "贝拉哈迪亚的双胞胎王子萨萨韦弗和萨萨加恩为争夺王位继承权而对立，城邦进入内战状态。 萨雷安决定在贝拉哈迪亚内战平息之前暂时关闭萨纳兰地区的以太之光传送网。"
     },
     {
       "id": "mainline--sixth-astral-era--06",
@@ -421,10 +421,13 @@
       "branchName": "原初世界·主线",
       "eraId": "sixth-astral-era",
       "eraTitle": "第六星历·编年",
-      "title": "听得懂元灵的孩子",
-      "introduction": "约林替格尔莫拉人争取到进入森林的许可。他的长子听得懂元灵的语言，后来成为执掌格里达尼亚的幻术皇。",
-      "versionRange": "第六星历 · 按条目编号连读",
+      "title": "长角的孩子",
+      "introduction": "约林的儿子预知暴风雨，也知道苹果树什么时候会闹虫害。他给自己取名「伊·奥荷克·珀塔」，读音就来自森林里的元灵呼唤他时的声音。",
+      "versionRange": "第六星历1049年～1107年",
       "eventIds": [
+        "ff14-106",
+        "ff14-107",
+        "ff14-108",
         "ff14-109",
         "ff14-110",
         "ff14-111",
@@ -433,17 +436,14 @@
         "ff14-114",
         "ff14-115",
         "ff14-116",
-        "ff14-117",
-        "ff14-118",
-        "ff14-119",
-        "ff14-120"
+        "ff14-117"
       ],
       "keyEventIds": [],
       "summarySourceEventIds": [
-        "ff14-109",
-        "ff14-110"
+        "ff14-106",
+        "ff14-107"
       ],
-      "summary": "当时的提督梅尔凡以南洋出身的秘术师伊库库为政策顾问，并在她的提议下开设了“梅尔凡海关”。 幻术师“约林”经过无数次尝试与失败，终与元灵对话成功。"
+      "summary": "鱼人族在苍茫洋袭击了海盗船“无以伦比号”。 苍茫洋上与鱼人族的对立激化。"
     },
     {
       "id": "mainline--sixth-astral-era--07",
@@ -452,10 +452,13 @@
       "branchName": "原初世界·主线",
       "eraId": "sixth-astral-era",
       "eraTitle": "第六星历·编年",
-      "title": "水源之争与希拉狄哈的覆灭",
-      "introduction": "同一项治水工程为一位国王赢得「涌泉之王」的称号，却让下游的乌尔达哈失去水源。大旱过后，争端变成围城战。",
-      "versionRange": "第六星历 · 按条目编号连读",
+      "title": "「涌泉之王」的下游",
+      "introduction": "希拉狄哈兴修水利，百姓称拉拉维弗为「涌泉之王」。下游的乌尔达哈却断了水。国王去世那年，萨纳兰又遭遇大旱。",
+      "versionRange": "第六星历1122年～1177年",
       "eventIds": [
+        "ff14-118",
+        "ff14-119",
+        "ff14-120",
         "ff14-121",
         "ff14-122",
         "ff14-123",
@@ -464,17 +467,14 @@
         "ff14-126",
         "ff14-127",
         "ff14-128",
-        "ff14-129",
-        "ff14-130",
-        "ff14-131",
-        "ff14-132"
+        "ff14-129"
       ],
       "keyEventIds": [],
       "summarySourceEventIds": [
-        "ff14-121",
-        "ff14-122"
+        "ff14-118",
+        "ff14-119"
       ],
-      "summary": "地方豪强“安兹海尔姆”武力统一基拉巴尼亚地区，决定在基拉巴尼亚湖区建造新的城塞，城邦国家阿拉米格成立。 与地灵族的对立在拉诺西亚高地再次发酵。"
+      "summary": "东拉诺西亚正式开始葡萄种植，“葡萄酒港”建立。 已经是格里达尼亚实际领导者的伊·奥荷克·珀塔，在元灵评议会的法师们的请求下，正式成为“幻术皇”掌管国政。"
     },
     {
       "id": "mainline--sixth-astral-era--08",
@@ -483,10 +483,13 @@
       "branchName": "原初世界·主线",
       "eraId": "sixth-astral-era",
       "eraTitle": "第六星历·编年",
-      "title": "「雾须」又回来了",
-      "introduction": "海上传言，「雾须」死在了与拉札罕武装商船的交战中。没过多久，拉札罕的商人又遇上了「雾须」。",
-      "versionRange": "第六星历 · 按条目编号连读",
+      "title": "两次遇上「雾须」",
+      "introduction": "拉札罕的武装商船据说打死了海盗王「雾须」。两年后，拉札罕的商船又被「雾须」劫了。往后每逢他的死讯传开，海上总会再冒出一个「雾须」。",
+      "versionRange": "第六星历1178年～1270年",
       "eventIds": [
+        "ff14-130",
+        "ff14-131",
+        "ff14-132",
         "ff14-133",
         "ff14-134",
         "ff14-135",
@@ -495,17 +498,14 @@
         "ff14-138",
         "ff14-139",
         "ff14-140",
-        "ff14-141",
-        "ff14-142",
-        "ff14-143",
-        "ff14-144"
+        "ff14-141"
       ],
       "keyEventIds": [],
       "summarySourceEventIds": [
-        "ff14-133",
-        "ff14-134"
+        "ff14-130",
+        "ff14-131"
       ],
-      "summary": "修女、原龙骑士“圣女蕾内特”去世，享年66岁。 在与希拉狄哈的战争中获得胜利的乌尔达哈利用利姆萨·罗敏萨制造的帆船，正式与近东地区进行远洋贸易。"
+      "summary": "乌尔达哈意图夺回水源地，发动对希拉狄哈的入侵。 阿拉米格佣兵部队与乌尔达哈签订契约，出兵参与希拉狄哈包围战。"
     },
     {
       "id": "mainline--sixth-astral-era--09",
@@ -514,10 +514,14 @@
       "branchName": "原初世界·主线",
       "eraId": "sixth-astral-era",
       "eraTitle": "第六星历·编年",
-      "title": "从星海观测站到殖民城市",
-      "introduction": "学士们在龙堡发现地下洞窟时，观测基地还要靠佣兵保护。后来，萨雷安的第一批移民也向这里出发。",
-      "versionRange": "第六星历 · 按条目编号连读",
+      "title": "龙堡地下的观测站",
+      "introduction": "萨雷安的学士在龙堡内陆低地发现了一片地下洞窟，便动工建起观测设施。后来的「颠倒塔」由此而来。到1361年，哲学家议会同意把观测基地扩建成殖民城市。",
+      "versionRange": "第六星历1272年～1361年",
       "eventIds": [
+        "ff14-142",
+        "ff14-year-1289",
+        "ff14-143",
+        "ff14-144",
         "ff14-145",
         "ff14-146",
         "ff14-147",
@@ -525,18 +529,14 @@
         "ff14-149",
         "ff14-150",
         "ff14-151",
-        "ff14-152",
-        "ff14-153",
-        "ff14-154",
-        "ff14-155",
-        "ff14-156"
+        "ff14-152"
       ],
       "keyEventIds": [],
       "summarySourceEventIds": [
-        "ff14-145",
-        "ff14-146"
+        "ff14-142",
+        "ff14-year-1289"
       ],
-      "summary": "萨雷安的星海观测队发现了大规模的地下洞窟，并开始建设作为后来的“颠倒塔”原型的观测用魔法设施。 格里达尼亚的人族之间“锁死病”流行。"
+      "summary": "铜铃铜山发生百臂巨人族奴隶矿工的大规模叛乱。 蕾内特去世整整一百年后，伊修加德教皇厅将她列为战神哈罗妮的圣人。"
     },
     {
       "id": "mainline--sixth-astral-era--10",
@@ -545,10 +545,14 @@
       "branchName": "原初世界·主线",
       "eraId": "sixth-astral-era",
       "eraTitle": "第六星历·编年",
-      "title": "气球飞越森林，战火越过河流",
-      "introduction": "鸟人族学会借季风驾驭气球。阿拉米格的军队则渡过维罗迪纳河，把格里达尼亚卷入红叶战争。",
-      "versionRange": "第六星历 · 按条目编号连读",
+      "title": "石像完工的那一年",
+      "introduction": "雕刻家佩瑟勒花了二十九年才刻完哈尔德拉斯像。石像落成十五年后，乌尔达哈一家酒馆的老板娘召集老主顾，合伙开了家矿山公司。",
+      "versionRange": "第六星历1362年～1466年",
       "eventIds": [
+        "ff14-153",
+        "ff14-154",
+        "ff14-155",
+        "ff14-156",
         "ff14-157",
         "ff14-158",
         "ff14-159",
@@ -556,18 +560,14 @@
         "ff14-161",
         "ff14-162",
         "ff14-163",
-        "ff14-164",
-        "ff14-165",
-        "ff14-166",
-        "ff14-167",
-        "ff14-168"
+        "ff14-164"
       ],
       "keyEventIds": [],
       "summarySourceEventIds": [
-        "ff14-157",
-        "ff14-158"
+        "ff14-153",
+        "ff14-154"
       ],
-      "summary": "佩瑟勒完成库尔札斯西部高地的哈尔德拉斯像。 在萨纳兰地区发现了丰富的秘银矿脉，迎来了“秘银热”这一空前的好景气。"
+      "summary": "萨雷安本国组成第一次移民团，向龙堡内陆低地出发。 以上一年的鸟人族入侵为契机，为了对抗森林之外的威胁，部队“神勇队”成立。"
     },
     {
       "id": "mainline--sixth-astral-era--11",
@@ -576,10 +576,14 @@
       "branchName": "原初世界·主线",
       "eraId": "sixth-astral-era",
       "eraTitle": "第六星历·编年",
-      "title": "驶向西方的柯坦拉姆",
-      "introduction": "六大城邦商议统一货币和度量衡之时，远航者的目光越过西海。柯坦拉姆登陆新大陆，见到辉鳞蛮国的联王。",
-      "versionRange": "第六星历 · 按条目编号连读",
+      "title": "一只气球的去向",
+      "introduction": "鸟人族的气球出了故障，落到格里达尼亚神勇队手里。次年，乌尔达哈商人买下了它。他们从中学会用青磷水让重物浮空，拿这门技术造出了陆行鸟篷车。",
+      "versionRange": "第六星历1468年～1497年",
       "eventIds": [
+        "ff14-165",
+        "ff14-166",
+        "ff14-167",
+        "ff14-168",
         "ff14-169",
         "ff14-170",
         "ff14-171",
@@ -587,18 +591,14 @@
         "ff14-173",
         "ff14-174",
         "ff14-175",
-        "ff14-176",
-        "ff14-177",
-        "ff14-178",
-        "ff14-179",
-        "ff14-180"
+        "ff14-176"
       ],
       "keyEventIds": [],
       "summarySourceEventIds": [
-        "ff14-169",
-        "ff14-170"
+        "ff14-165",
+        "ff14-166"
       ],
-      "summary": "第72届“海魂竞赛”开始。 格里达尼亚的神勇队对因为机器故障而不期而至的鸟人族“气球”进行回收。"
+      "summary": "阿拉米格强健王曼弗瑞德突然宣布对黑衣森林东部林区拥有主权。 触犯禁忌的咒术师库库鲁卡·塔塔鲁卡被码拉萨加收容所收监。"
     },
     {
       "id": "mainline--sixth-astral-era--12",
@@ -607,29 +607,29 @@
       "branchName": "原初世界·主线",
       "eraId": "sixth-astral-era",
       "eraTitle": "第六星历·编年",
-      "title": "索鲁斯的军团",
-      "introduction": "从军团长到帝国皇帝，索鲁斯把魔导技术带上战场。同一时期，高风飞行社的气球已经开始搭载游客。",
-      "versionRange": "第六星历 · 按条目编号连读",
+      "title": "从西方带回的银器",
+      "introduction": "柯坦拉姆向联王献上贡品，收到大批银器作为回礼。他归航后，许多船也驶向了西方。那片海上风浪险恶，船员还得防着鱼人族的袭击。",
+      "versionRange": "第六星历1498年～1525年",
       "eventIds": [
+        "ff14-177",
+        "ff14-178",
+        "ff14-179",
+        "ff14-year-1500",
+        "ff14-180",
         "ff14-181",
         "ff14-182",
         "ff14-183",
         "ff14-184",
         "ff14-185",
         "ff14-186",
-        "ff14-187",
-        "ff14-188",
-        "ff14-189",
-        "ff14-190",
-        "ff14-191",
-        "ff14-192"
+        "ff14-187"
       ],
       "keyEventIds": [],
       "summarySourceEventIds": [
-        "ff14-181",
-        "ff14-182"
+        "ff14-177",
+        "ff14-178"
       ],
-      "summary": "索鲁斯·加尔乌斯（当时24岁）因战功升迁军团长，并坚决实行引入魔导技术的军队制度改革。 加雷马共和国军队首次开始对外征战，兼并周边。"
+      "summary": "柯坦拉姆突破西方海域，发现新大陆，实现登陆并与辉鳞蛮国首次进行接触。 柯坦拉姆率团访问了辉鳞蛮国的首都，向其首领“联王”献上贡品，并成功获得大量的银制品作为回礼。"
     },
     {
       "id": "mainline--sixth-astral-era--13",
@@ -638,29 +638,29 @@
       "branchName": "原初世界·主线",
       "eraId": "sixth-astral-era",
       "eraTitle": "第六星历·编年",
-      "title": "国境线上的劳班",
-      "introduction": "劳班在边境立功，又负伤返乡。等到阿拉米格人推开王宫大门，第十四军团也向这座城发起了进攻。",
-      "versionRange": "第六星历 · 按条目编号连读",
+      "title": "二十二岁的边防军官",
+      "introduction": "梅尔维布启程西航那年，劳班在阿拉米格边境立了战功。这名二十二岁的军官有了个外号，叫「战场指导者」。",
+      "versionRange": "第六星历1528年～1555年",
       "eventIds": [
+        "ff14-188",
+        "ff14-189",
+        "ff14-190",
+        "ff14-191",
+        "ff14-192",
         "ff14-193",
         "ff14-194",
         "ff14-195",
         "ff14-196",
         "ff14-197",
         "ff14-198",
-        "ff14-199",
-        "ff14-200",
-        "ff14-201",
-        "ff14-202",
-        "ff14-203",
-        "ff14-204"
+        "ff14-199"
       ],
       "keyEventIds": [],
       "summarySourceEventIds": [
-        "ff14-193",
-        "ff14-194"
+        "ff14-188",
+        "ff14-189"
       ],
-      "summary": "幻术皇以“托托·拉克千狱”违反人道为由将其关闭。 佣兵团“暗夜灯火”挑战消灭据说潜伏于“樵鸣洞”的魔兽“奇美拉”但遭失败，陷入几乎全灭的状态。"
+      "summary": "加雷马帝国军着手远征东洲。 贤人玛托雅开发“以太收束器”作为对抗加雷马帝国威胁的手段，但由于被认为是大量破坏性武器而受到抨击，自己将研究成果的论文列为禁书。"
     },
     {
       "id": "mainline--sixth-astral-era--14",
@@ -669,16 +669,41 @@
       "branchName": "原初世界·主线",
       "eraId": "sixth-astral-era",
       "eraTitle": "第六星历·编年",
-      "title": "银泪湖上空的败退",
-      "introduction": "加雷马舰队在银泪湖上空败退。蛮神相继出现，三大城邦重组大国防联军。",
-      "versionRange": "第六星历 · 按条目编号连读",
+      "title": "撤离龙堡的五年",
+      "introduction": "阿拉米格失陷那年，萨雷安的哲学家议会秘密决定放弃龙堡的殖民城市。五年后，居民渡海北返。路易索瓦却在本国召集贤人，派人回到艾欧泽亚。",
+      "versionRange": "第六星历1556年～1566年",
       "eventIds": [
+        "ff14-200",
+        "ff14-201",
+        "ff14-202",
+        "ff14-203",
+        "ff14-year-1560",
+        "ff14-204",
         "ff14-205",
         "ff14-206",
         "ff14-207",
         "ff14-208",
         "ff14-209",
-        "ff14-210",
+        "ff14-210"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-200",
+        "ff14-201"
+      ],
+      "summary": "劳班（当时23岁）遭受帝国军狙击兵的枪击而身负重伤，为了养伤离开国境，回到位于基拉巴尼亚山区故乡他所出生的小村子。 发生了针对暴君泰奥德里克的民众起义。"
+    },
+    {
+      "id": "mainline--sixth-astral-era--15",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "sixth-astral-era",
+      "eraTitle": "第六星历·编年",
+      "title": "寄给路易索瓦的信",
+      "introduction": "敏菲利亚十八岁时，经桑克瑞德介绍，第一次和路易索瓦通信。她这才知道，自己的能力叫「超越之力」。两年后，她开始寻找和自己一样的人。",
+      "versionRange": "第六星历1567年～1572年",
+      "eventIds": [
         "ff14-211",
         "ff14-212",
         "ff14-213",
@@ -688,10 +713,10 @@
       ],
       "keyEventIds": [],
       "summarySourceEventIds": [
-        "ff14-205",
-        "ff14-206"
+        "ff14-211",
+        "ff14-212"
       ],
-      "summary": "银泪湖上空战爆发。 伊修加德脱离艾欧泽亚城邦军事同盟。"
+      "summary": "地灵族着手开发奥·哥摩罗山南部的“武伽玛罗武装矿山”。 敏菲利亚（当时18岁）通过熟人桑克瑞德的介绍，通过书信与贤人路易索瓦初次接触，得知自己的能力被叫做“超越之力”。"
     },
     {
       "id": "mainline--seventh-calamity--01",
@@ -1267,7 +1292,7 @@
       "branchId": "mainline",
       "branchName": "原初世界·主线",
       "eraId": "newfound-adventure",
-      "eraTitle": "第七星历·崭新的冒险（6.1~7.5）",
+      "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
       "title": "又做回了冒险者",
       "introduction": "海德林与佐迪亚克的故事落幕，拂晓的伙伴各奔东西。光之战士面前摊着一张还没画满的地图。",
       "versionRange": "6.1",
@@ -1280,7 +1305,7 @@
       "summarySourceEventIds": [
         "ff14-332"
       ],
-      "summary": "海德林与佐迪亚克的漫长篇章在6.0告一段落。"
+      "summary": "拂晓的伙伴各自启程，光之战士又做回了冒险者。"
     },
     {
       "id": "mainline--newfound-adventure--02",
@@ -1288,9 +1313,9 @@
       "branchId": "mainline",
       "branchName": "原初世界·主线",
       "eraId": "newfound-adventure",
-      "eraTitle": "第七星历·崭新的冒险（6.1~7.5）",
+      "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
       "title": "越过大洋，寻找黄金乡",
-      "introduction": "图莱尤拉的王位继承仪式把冒险者带进图拉尔腹地。关于黄金乡的传说，又把一行人引向亚历山德里亚。",
+      "introduction": "图莱尤拉的继位仪式把冒险者带进图拉尔腹地。关于黄金乡的传说，又把一行人引向亚历山德里亚。",
       "versionRange": "7.0",
       "eventIds": [
         "ff14-333",
@@ -1305,7 +1330,7 @@
         "ff14-333",
         "ff14-334"
       ],
-      "summary": "来自西方大陆图拉尔的请求让旧友重新聚首。 图莱尤拉即将决定下一位统治者。"
+      "summary": "图莱尤拉要选新国王。 图莱尤拉的第一王子佐拉加统率着图拉尔勇连队，许多人看好他继位。"
     },
     {
       "id": "mainline--newfound-adventure--03",
@@ -1313,9 +1338,47 @@
       "branchId": "mainline",
       "branchName": "原初世界·主线",
       "eraId": "newfound-adventure",
-      "eraTitle": "第七星历·崭新的冒险（6.1~7.5）",
-      "title": "亚历山德里亚的约定",
-      "introduction": "亚历山德里亚的危机延续到了 7.3《明日的约定》。这座城如何保存逝者的记忆，关系到生者往后的生活。",
+      "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
+      "title": "战斗结束以后",
+      "introduction": "冒险者回到图拉尔，试着拼起「活着的记忆」里没来得及讲完的往事。",
+      "versionRange": "7.1",
+      "eventIds": [
+        "ff14-patch-071"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-patch-071"
+      ],
+      "summary": "冒险者在「活着的记忆」中守住了生命的循环。"
+    },
+    {
+      "id": "mainline--newfound-adventure--04",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "newfound-adventure",
+      "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
+      "title": "理王再度露面",
+      "introduction": "人们刚经历一场永别，消失的斯菲因竟又站在他们面前。",
+      "versionRange": "7.2",
+      "eventIds": [
+        "ff14-patch-072"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-patch-072"
+      ],
+      "summary": "本该消失的理王斯菲因又出现在民众面前。"
+    },
+    {
+      "id": "mainline--newfound-adventure--05",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "newfound-adventure",
+      "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
+      "title": "谁动过国葬的记忆？",
+      "introduction": "从黑色调魂器到失控的机器兵，城里的突发事件让冒险者疲于奔命。",
       "versionRange": "7.3",
       "eventIds": [
         "ff14-336"
@@ -1324,17 +1387,36 @@
       "summarySourceEventIds": [
         "ff14-336"
       ],
-      "summary": "围绕亚历山德里亚、记忆与生死的危机在 7.3 继续发展；后续走向仍待揭示。"
+      "summary": "参加过同一场国葬的人，记忆却遭到了篡改。"
     },
     {
-      "id": "mainline--newfound-adventure--04",
+      "id": "mainline--newfound-adventure--06",
       "rootBranchId": "mainline",
       "branchId": "mainline",
       "branchName": "原初世界·主线",
       "eraId": "newfound-adventure",
-      "eraTitle": "第七星历·崭新的冒险（6.1~7.5）",
-      "title": "从第九世界带回的谜题",
-      "introduction": "从雷霆肆虐之地回来，冒险者继续调查「钥匙」。这段旅程暂时停在《向天之路》第一部。",
+      "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
+      "title": "可露儿搁下的问题",
+      "introduction": "卡琉克斯败退后，可露儿回头去看自己在图拉尔走过的路。",
+      "versionRange": "7.4",
+      "eventIds": [
+        "ff14-patch-074"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-patch-074"
+      ],
+      "summary": "冒险者击退了保全院的首领卡琉克斯，亚历山德里亚逐渐恢复了平静。"
+    },
+    {
+      "id": "mainline--newfound-adventure--07",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "newfound-adventure",
+      "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
+      "title": "特雷诺归来",
+      "introduction": "从第九世界回来的冒险者还在调查那把「钥匙」。",
       "versionRange": "7.5",
       "eventIds": [
         "ff14-337"
@@ -1345,7 +1427,28 @@
       "summarySourceEventIds": [
         "ff14-337"
       ],
-      "summary": "自第九世界雷霆肆虐之地归来后，围绕“钥匙”的调查继续展开。"
+      "summary": "在第九世界，冒险者一行到过一座叫特雷诺的城。"
+    },
+    {
+      "id": "mainline--newfound-adventure--08",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "newfound-adventure",
+      "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
+      "title": "哈尔马鲁特的预告",
+      "introduction": "无影说，下一次世界合并可能根本不需要他们插手。",
+      "versionRange": "7.56",
+      "eventIds": [
+        "ff14-338"
+      ],
+      "keyEventIds": [
+        "ff14-338"
+      ],
+      "summarySourceEventIds": [
+        "ff14-338"
+      ],
+      "summary": "无影哈尔马鲁特预告了「大至日」。"
     },
     {
       "id": "shard-1--norvrandt-century--01",
@@ -1414,7 +1517,7 @@
       "summarySourceEventIds": [
         "ff14-s13-001"
       ],
-      "summary": "第十三世界的暗属性失衡令世界化为虚无界，许多生命失去稳定的物质形态并转化为妖异。"
+      "summary": "暗之泛滥吞没了第十三世界。"
     },
     {
       "id": "anecdotes--calamity-memoirs--01",

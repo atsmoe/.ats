@@ -1,9 +1,34 @@
-// The imported sixth-era years are only one digit. Consecutive archive IDs
-// keep split passages together without inferring dates or mutating the source.
-function inReadingOrder(era) {
-  const records = era.events || [];
-  if (era.id !== 'sixth-astral-era') return records;
-  return [...records].sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
-}
-
-module.exports = { inReadingOrder };
+// Optional reading paths. These are editorial links, distinct from the original cross-world references.
+module.exports = [
+  ['ff14-050', 'ff14-year-0432', '从北洋村落到萨雷安魔法大学'],
+  ['ff14-year-0432', 'ff14-059', '魔法大学如何重建以太之光'],
+  ['ff14-060', 'ff14-year-0432', '回看魔法大学的来历'],
+  ['ff14-061', 'ff14-095', '内战中被毁的以太之光'],
+  ['ff14-053', 'ff14-062', '第二次人族大迁徙'],
+  ['ff14-062', 'ff14-year-0750', '九十年后的第三次迁徙'],
+  ['ff14-year-0750', 'ff14-053', '回看首批移民从何处来'],
+  ['ff14-071', 'ff14-073', '三十年后的追封'],
+  ['ff14-074', 'ff14-070', '当年迎战尼德霍格的龙骑士'],
+  ['ff14-092', 'ff14-097', '海盗团怎样停了战'],
+  ['ff14-100', 'ff14-year-1000', '两座新城邦的战争'],
+  ['ff14-year-1000', 'ff14-128', '上游的治水工程'],
+  ['ff14-128', 'ff14-130', '夺回水源的战争'],
+  ['ff14-132', 'ff14-148', '希拉狄哈水道的灾变'],
+  ['ff14-123', 'ff14-year-1289', '蕾内特去世一百年后'],
+  ['ff14-year-1289', 'ff14-123', '她为何放下龙枪'],
+  ['ff14-143', 'ff14-152', '观测基地扩建成城'],
+  ['ff14-153', 'ff14-205', '萨雷安人撤离龙堡'],
+  ['ff14-159', 'ff14-170', '落入神勇队手里的气球'],
+  ['ff14-171', 'ff14-159', '从载货浮袋到气球'],
+  ['ff14-176', 'ff14-year-1500', '柯坦拉姆归航之后'],
+  ['ff14-year-1500', 'ff14-200', '梅尔维布找到安全航线'],
+  ['ff14-190', 'ff14-207', '从气球观光到三城通航'],
+  ['ff14-200', 'ff14-a-001', '梅尔维布的「胜利号」'],
+  ['ff14-201', 'ff14-206', '芬戴尔村与伊修加德退盟'],
+  ['ff14-year-1560', 'ff14-056', '千年前的托尔丹王'],
+  ['ff14-204', 'ff14-206', '四城同盟少了一个成员'],
+  ['ff14-206', 'ff14-201', '回看芬戴尔村被毁的记载'],
+  ['ff14-207', 'ff14-104', '第一届海魂竞赛'],
+  ['ff14-214', 'ff14-190', '高风飞行社最早的航班'],
+  ['ff14-216', 'ff14-217', '第七灵灾从何时算起'],
+];

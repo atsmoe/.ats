@@ -3,9 +3,9 @@ function normalize(value) {
   return value.normalize('NFKC').trim().toLowerCase();
 }
 
-function terms(record, readingTitle) {
+function terms(record, readingTitle = record.readingTitle) {
   return normalize([
-    record.id, readingTitle, record.title, record.readingDate || record.dateDisplay, record.location,
+    record.id, readingTitle, record.previousTitle, record.title, record.readingDate || record.dateDisplay, record.location,
     ...(record.characters || []),
   ].join(' '));
 }

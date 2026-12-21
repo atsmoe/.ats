@@ -173,6 +173,11 @@ test('aliases preserve exact phrases, combine terms, and report actual match fie
   assert.deepEqual(queryGroups('小刻 手铳'), [['小刻', '刻俄柏'], ['手铳']]);
   assert.deepEqual(queryGroups('FFXIV'), [['FFXIV', '最终幻想XIV']]);
   assert.deepEqual(queryGroups('水月'), [['水月']]);
+  assert.deepEqual(queryGroups('天际的行路 · 第一部'), [['天际的行路'], ['第一部']]);
+  assert.deepEqual(matchLocations(JSON.stringify([['故事导读', '孤星：6152.31 米以上']]), '6152.31米'), ['故事导读']);
+  assert.deepEqual(queryGroups('向天之路 明日的约定'), [
+    ['向天之路', '天际的行路'], ['明日的约定', '明日的路标'],
+  ]);
   assert.equal(aliasExplanation('萨米肉鸽'), '萨米肉鸽 → 探索者的银凇止境');
   assert.deepEqual(matchLocations(JSON.stringify([['正文', '水晶与卫月'], ['路线步骤', '持有手铳'], ['标题', '刻俄柏的灰蕈迷境']]), '小刻 手铳'), ['路线步骤', '标题']);
   assert.deepEqual(matchLocations('{', '水月'), []);
@@ -189,10 +194,13 @@ test('story dossiers resolve original records and preserve the uncertain constru
   assert.doesNotMatch(text, /(?:不是|并非|不再是)[^。！？]{0,80}而是|与其[^。！？]{0,80}不如|不仅[^。！？]{0,80}还|规范记录|信息架构/);
 });
 
-test('three story guides preserve fourteen original records, dates and sources', () => {
+test('six story guides preserve thirty-two original records, dates and sources', () => {
   const stories = require('../src/_data/storyDossiers')();
   const originals = new Map(require('../src/_data/arknightsChronicle')().eras.flatMap(era => era.events).map(record => [record.id, record]));
-  assert.deepEqual(stories.map(story => [story.id, story.steps.length]), [['mansfield', 4], ['nearl', 6], ['siesta', 4]]);
+  assert.deepEqual(stories.map(story => [story.id, story.steps.length]), [
+    ['mansfield', 4], ['nearl', 6], ['siesta', 4],
+    ['frostnova', 6], ['lone-trail', 6], ['stultifera', 6],
+  ]);
   for (const story of stories) {
     for (const step of story.steps) {
       assert.deepEqual(step.record, originals.get(step.eventId));

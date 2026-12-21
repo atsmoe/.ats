@@ -34,19 +34,20 @@ test('the discovery links follow the selected world, even after clearing a query
   }
 });
 
-test('a single search excerpt, its reading title and the original year note agree', async ({ page, isMobile }) => {
+test('search, the chapter heading and its sources agree on the date of the island survey', async ({ page, isMobile }) => {
   await page.goto('/.ats/search.html?q=北洋群岛&world=ff14');
   const result = page.locator('.search-result').filter({ has: page.locator('[href$="#ff14-060"]') });
   await expect(result.locator('.search-excerpt')).toHaveText('萨雷安魔法大学的研究团队开始对北洋群岛的各岛屿进行大规模的地脉调查。');
   await expect(result.locator('.search-excerpt mark')).toHaveText('北洋群岛');
+  await expect(result.locator('.search-result-meta')).toContainText('第六星历600年');
   const link = result.locator('.search-result-link');
   await expect(link).toHaveText(copy['ff14-060'].readingTitle);
   await link.click();
   await expect(page.locator('#ff14-060 h3')).toHaveText(copy['ff14-060'].readingTitle);
-  await expect(page.locator('#ff14-060 .ff-reader-event-date')).toContainText('年份待考');
+  await expect(page.locator('#ff14-060 .ff-reader-event-date')).toHaveText('第六星历600年');
   if (isMobile) await page.locator('#ff14-060 .ff-notes-toggle').click();
   const notes = page.locator(isMobile ? '.ff-notes-body' : '.ff-reader-context');
-  await expect(notes).toContainText('第六星历0年');
+  await expect(notes).toContainText('第六星历600年');
   await expect(notes.locator('.ff-reader-source').first()).toHaveAttribute('href', /ff14\.huijiwiki\.com/);
 });
 
@@ -59,7 +60,10 @@ test('FFXIV manuscript separates headings, credits and expandable source menus',
   await expect(details.locator('p').first()).toBeHidden();
   await details.locator('summary').click();
   await expect(details.locator('p').first()).toBeVisible();
-  await expect(page.locator('#ff14-073 + #ff14-074 .ff-reader-copy-note')).toContainText('接上条');
+  const saint = page.locator('#ff14-073 + #ff14-074');
+  await expect(saint.locator('.ff-reader-event-date')).toHaveText('第六星历817年');
+  await expect(saint.locator('[data-reader-target="ff14-070"]')).toHaveText('当年迎战尼德霍格的龙骑士');
+  await expect(page.locator('#ff14-201 .ff-reader-copy-note')).toContainText(/1557年.*1562年/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -101,4 +105,84 @@ test('the Black Rose outline points to its three independent accounts and back',
   await page.goBack();
   await expect(outline).toBeInViewport();
   await expect(page).toHaveURL(/#ff14-l-022$/);
+});
+
+test('an older Sixth Era link can visit a recovered year and return to the exact passage', async ({ page }) => {
+  await page.goto('/.ats/ff14-chronicle.html#ff14-060');
+  const origin = page.locator('#ff14-060');
+  await expect(origin).toBeFocused();
+  await origin.getByRole('button', { name: '回看魔法大学的来历' }).click();
+  const university = page.locator('#ff14-year-0432');
+  await expect(university).toBeFocused();
+  await expect(university.locator('h3')).toHaveText('萨雷安魔法大学的创立');
+  await expect(university.locator('.ff-reader-event-date')).toHaveText('第六星历432年');
+  await page.locator('.ff-reader-return button').click();
+  await expect(origin).toBeFocused();
+  await expect(page).toHaveURL(/#ff14-060$/);
+});
+
+test('the date disagreement and the new entries remain readable without scripts', async ({ browser }, testInfo) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: testInfo.project.use.viewport });
+  try {
+    const page = await context.newPage();
+    await page.route('https://fonts.loli.net/**', route => route.fulfill({ contentType: 'text/css', body: '' }));
+    await page.goto(testInfo.project.use.baseURL + '/.ats/ff14-chronicle.html#ff14-201');
+    await expect(page.locator('#ff14-201')).toBeInViewport();
+    await expect(page.locator('#ff14-201')).toContainText(/1557年.*英文版.*1562年/);
+    await expect(page.locator('#ff14-206')).toContainText('六年前');
+    await page.locator('#ff14-123 a[href="#ff14-year-1289"]').focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#ff14-year-1289$/);
+    await expect(page.locator('#ff14-year-1289')).toBeInViewport();
+    await expect(page.locator('#ff14-year-1289')).toBeFocused();
+    const year = await page.locator('#ff14-year-1289 time').boundingBox();
+    const nav = await page.locator('nav').first().boundingBox();
+    expect(year.y).toBeGreaterThanOrEqual(nav.y + nav.height);
+    await expect(page.locator('#ff14-year-1289 time')).toHaveText('第六星历1289年');
+  } finally {
+    await context.close();
+  }
+});
+
+test('pasted titles keep their punctuation and lead to the original record', async ({ page }) => {
+  await page.goto('/.ats/search.html');
+  const query = page.getByRole('searchbox');
+  await expect(query).toBeEnabled();
+  const previous = require('../src/editorial/previous-titles.json');
+  for (const [id, title] of Object.entries(previous)) {
+    await query.fill(title);
+    await query.press('Enter');
+    const hit = page.locator(`.search-result:has(.search-result-link[href$="#${id}"])`);
+    await expect(hit.locator('.search-match-location')).toContainText('旧标题');
+    await expect(hit.locator('.search-excerpt')).toContainText(title);
+  }
+  await query.fill(previous['ff14-336']);
+  await query.press('Enter');
+  await page.locator('.search-result-link[href$="#ff14-336"]').click();
+  await expect(page.locator('#ff14-336')).toBeFocused();
+  await page.goBack();
+  await expect(query).toHaveValue(previous['ff14-336']);
+  await query.fill('6152.31米');
+  await query.press('Enter');
+  const flight = page.locator('.search-result-link[href$="#evt-259"]');
+  await expect(flight).toContainText('6152.31');
+  await expect(page.locator('.search-results')).not.toContainText('6152 点 31');
+  await flight.click();
+  await expect(page).toHaveURL(/#evt-259$/);
+});
+
+test('the earlier title finds both parts of the Dawntrail finale and opens part two', async ({ page }) => {
+  await page.goto('/.ats/search.html?world=ff14');
+  const query = page.getByRole('searchbox');
+  await expect(query).toBeEnabled();
+  await query.fill('向天之路');
+  await query.press('Enter');
+  const results = page.locator('.search-result-link');
+  await expect(results).toHaveCount(2);
+  await expect(page.locator('#search-status')).toContainText('向天之路 → 天际的行路');
+  await expect(results.filter({ hasText: '天际的行路·第一部' })).toHaveCount(1);
+  await page.locator('.search-result-link[href$="#ff14-338"]').click();
+  await expect(page.locator('#ff14-338')).toBeFocused();
+  await expect(page.locator('#ff14-338 h3')).toHaveText('天际的行路·第二部');
+  await expect(page.locator('#ff14-338 .ff-reader-prose')).toContainText('大至日');
 });

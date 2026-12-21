@@ -66,7 +66,7 @@ export const INTEGRATED_STRATEGY_THEMES = Object.freeze({
     accent: '#9fe353',
     accentAlt: '#53bfa8',
     topologyLabel: '递归树海',
-    topologyNote: '三项当前结局分别处理黑流减缓、证据公开与理想域调和；树海剧情仍在更新。',
+    topologyNote: '第五层有两个结局。想继续深入，怦然信标会把你带去源流交汇处，祭日之契则通往盲目者所见。',
     entities: { blackflow: '黑流树海', 'columbian-expedition': '托科马探索者', parts: '零件', 'ideal-domain': '理想域' },
   },
 });

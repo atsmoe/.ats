@@ -1,6 +1,6 @@
 {# Only the preview associated with the selected star is exposed in the dialog. #}
 <nav data-world-preview="arknights" class="trail-preview" aria-label="泰拉故事" hidden>
-  <h3>三份故事卷宗</h3>
+  <h3>故事卷宗 <small>{{ arknightsStories | length }} 份</small></h3>
   <div class="trail-stops">
     {% for story in arknightsStories %}
       <a href="./arknights-stories.html#{{ story.id }}">

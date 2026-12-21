@@ -54,7 +54,7 @@ cssFiles:
         <span>0{{ loop.index }}</span><small aria-hidden="true">{{ zone.name }}</small>
       </a>
       {% endfor %}
-      <div class="wh-map-legend"><span>战区位置仅作示意</span><span>战况截至 {{ wh40kCatalog.coverage.asOf }}</span></div>
+      <div class="wh-map-legend"><span>战区位置仅作示意</span><span>战报核对 {{ wh40kCatalog.coverage.asOf }}</span></div>
     </div>
 
     <div class="wh-zone-list">
@@ -69,6 +69,7 @@ cssFiles:
         <div class="wh-zone-source" id="{{ zone.id }}-details" hidden>
           <small>{{ zone.code }}　/　THREAT · {{ zone.threat }}</small>
           <p>{{ zone.summary }}</p>
+          <p class="wh-zone-dispatch">{{ zone.dispatch }}</p>
           {% if zone.factions.length %}
           <nav class="wh-affiliates" aria-label="{{ zone.name }}关联势力">关联势力
             {% for faction in zone.factions %}<a href="./wh40k-factions.html?faction={{ faction.id }}#{{ faction.id }}">{{ faction.name }} ↗</a>{% endfor %}

@@ -26,8 +26,8 @@ test('story directory and each spoiler gate support the keyboard without JavaScr
   try {
     await page.route('https://fonts.loli.net/**', route => route.fulfill({ contentType: 'text/css', body: '' }));
     await page.goto(`${testInfo.project.use.baseURL}/.ats/arknights-stories.html`);
-    await expect(page.locator('.story-directory > a')).toHaveCount(3);
-    for (const [id, count] of [['mansfield', 4], ['nearl', 6], ['siesta', 4]]) {
+    await expect(page.locator('.story-directory > a')).toHaveCount(6);
+    for (const [id, count] of [['mansfield', 4], ['nearl', 6], ['siesta', 4], ['frostnova', 6], ['lone-trail', 6], ['stultifera', 6]]) {
       const story = page.locator(`#${id}`);
       await page.locator(`.story-directory > a[href="#${id}"]`).focus();
       await page.keyboard.press('Enter');
@@ -50,7 +50,7 @@ test('story directory and each spoiler gate support the keyboard without JavaScr
   } finally { await context.close(); }
 });
 
-for (const id of ['mansfield', 'nearl', 'siesta']) {
+for (const id of ['mansfield', 'nearl', 'siesta', 'frostnova', 'lone-trail', 'stultifera']) {
   test(`${id} story navigation follows the story order and has no wraparound`, async ({ page }) => {
     const story = require('../src/_data/arknightsStories.json').find(story => story.id === id);
     await page.goto(`/.ats/arknights-stories.html#${id}`);
@@ -101,7 +101,7 @@ test('world entrances expose three working reading choices and dated scope', asy
     await page.goto(`/.ats/${world}.html`);
     await expect(page.locator('.reading-paths > a')).toHaveCount(3);
     await page.locator('.reading-coverage summary').click();
-    await expect(page.locator('.reading-coverage')).toContainText('2026-07');
+    await expect(page.locator('.reading-coverage')).toContainText('2026-12-21');
     const palette = await page.locator('.reading-entrance').evaluate(node => {
       const style = getComputedStyle(node);
       const world = document.body.dataset.world;

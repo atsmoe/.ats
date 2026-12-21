@@ -22,7 +22,7 @@ module.exports = function () {
   }
 
   const eras = mainline.eras || [];
-  const rows = eras.flatMap(era => (era.events || []).map(record => terms(record, readingCopy[record.id]?.readingTitle)));
+  const rows = eras.flatMap(era => (era.events || []).map(record => terms({ ...record, ...readingCopy[record.id] })));
   return {
     eras, records: rows.length,
     points: points.map(([name, x, y]) => ({

@@ -545,6 +545,8 @@
   background: rgba(var(--ff-rgb-panel), .97);
 }
 
+/* Native hash navigation can span tens of thousands of pixels in the full text. */
+html:has(.ff-noscript-chronicle) { scroll-behavior: auto; }
 .world-ff14 .ff-noscript-chronicle {
   width: min(calc(100% - (var(--ff-page-x) * 2)), var(--ff-max));
   margin: 0 auto;
@@ -591,10 +593,15 @@
 
 .world-ff14 .ff-noscript-record {
   grid-column: 2;
+  scroll-margin-top: calc(var(--nav-h) + 16px);
   padding: 26px 0;
   border-top: 1px solid var(--ff-rule);
 }
 
+.world-ff14 .ff-noscript-record:target {
+  outline: 1px solid var(--ff-crystal);
+  outline-offset: 6px;
+}
 .world-ff14 .ff-noscript-record:first-of-type { border-top: 0; padding-top: 0; }
 .world-ff14 .ff-noscript-record time { color: var(--ff-dim); font-size: var(--site-min-font-size); letter-spacing: .12em; }
 .world-ff14 .ff-noscript-record h4 { margin-top: 9px; color: var(--ff-text); font: 400 21px/1.3 var(--font-serif); }

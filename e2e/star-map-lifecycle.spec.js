@@ -248,10 +248,18 @@ test('the illustrated sky moves, can pause in place and resumes from the control
   expect((await frame()).equals(a)).toBe(false);
   await toggle.click();
   await expect(toggle).toHaveAccessibleName('播放星空动画');
-  await settled(page);
-  const b = await frame();
+  const paused = await settled(page);
+  // The last WebGL frame may reach the compositor after the draw counter stops.
+  // Establish a stable baseline, then test both the pixels and the draw counter.
+  let baseline = await frame();
+  await expect.poll(async () => {
+    const previous = baseline;
+    baseline = await frame();
+    return baseline.equals(previous);
+  }, { timeout: 2000 }).toBe(true);
   await page.waitForTimeout(240);
-  expect((await frame()).equals(b)).toBe(true);
+  expect((await frame()).equals(baseline)).toBe(true);
+  expect(await paints(page)).toBe(paused);
   await page.locator('#map-expand').click();
   const still = await settled(page);
   await expect(toggle).toHaveAccessibleName('播放星空动画');

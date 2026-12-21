@@ -15,7 +15,7 @@ test('WH40K archive declares reviewed coverage and nine stable faction families'
   const mainline = data.subEntities[0].timeline.branches.find(branch => branch.id === 'mainline');
   const recordIds = new Set(mainline.eras.flatMap(era => era.events.map(event => event.id)));
 
-  assert.equal(archive.coverage.asOf, '2026-07-23');
+  assert.equal(archive.coverage.asOf, '2026-12-21');
   assert.match(archive.coverage.edition, /11/);
   assert.equal(archive.factionFamilies.length, 9);
   assert.deepEqual(archive.factionFamilies.map(faction => faction.id), [
@@ -49,7 +49,8 @@ test('WH40K publishes six current, sourced war zones backed by canonical records
 
   assert.equal(archive.warZones.length, 6);
   for (const zone of archive.warZones) {
-    assert.equal(zone.asOf, '2026-07-23');
+    assert.equal(zone.asOf, '2026-12-21');
+    assert.ok(zone.dispatch?.length > 24 && zone.dispatch !== zone.summary, zone.id);
     assert.ok(zone.recordIds.length > 0, `${zone.id} needs at least one canonical record`);
     assert.ok(zone.recordIds.every(recordId => recordIds.has(recordId)), `${zone.id} has a dangling record`);
     assert.ok(zone.sources.some(source => /^https:\/\//.test(source.url)), `${zone.id} needs a source`);

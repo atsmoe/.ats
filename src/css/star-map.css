@@ -380,10 +380,9 @@
 [data-world-preview] h3 { color: var(--tint); display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 550 15px/1.5 var(--font-sans); letter-spacing: .08em; }
 [data-world-preview] small { color: var(--mist); font: 12px/1.4 var(--font-sans); letter-spacing: normal; }
 [data-world-preview] a:is(:hover,:focus-visible) { color: var(--tint); }
-.trail-stops { display: flex; margin: 12px -5px 0; }
+.trail-stops { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); row-gap: 14px; margin: 12px -5px 0; }
 .trail-stops a {
   position: relative;
-  flex: 1;
   display: grid;
   justify-items: center;
   gap: 2px;
@@ -391,7 +390,7 @@
   letter-spacing: .03em;
 }
 .trail-stops a::after { content: ''; position: absolute; top: 9px; left: 57%; right: -43%; border-bottom: 1px dashed var(--tint); opacity: .55; }
-.trail-stops a:last-child::after { display: none; }
+.trail-stops a:nth-child(3n)::after, .trail-stops a:last-child::after { display: none; }
 .trail-stops a::before {
   content: '';
   width: 10px;

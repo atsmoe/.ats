@@ -20,12 +20,12 @@ function collectRecords(branch, records = []) {
 test('FFXIV archive declares an exact current coverage boundary', () => {
   const { archive } = loadData();
 
-  assert.equal(archive.coverage.asOf, '2026-07-29');
-  assert.equal(archive.coverage.currentPatch, '7.55');
-  assert.equal(archive.coverage.storyThrough, '7.5 Part 1');
-  assert.match(archive.coverage.notice, /7\.55.*7\.56/);
+  assert.equal(archive.coverage.asOf, '2026-12-21');
+  assert.equal(archive.coverage.currentPatch, '7.58');
+  assert.equal(archive.coverage.storyThrough, '7.56 Part 2');
+  assert.match(archive.coverage.notice, /7\.56.*天际的行路.*第二部.*7\.58/);
   assert.ok(
-    archive.coverage.sources.some(source => /Patch 7\.55 Notes/.test(source.title)),
+    archive.coverage.sources.some(source => /Patch 7\.58 Notes/.test(source.title)),
     'the current patch boundary needs an official release source',
   );
   assert.ok(archive.coverage.sources.some(source => /^https:\/\//.test(source.url)));
@@ -43,11 +43,21 @@ test('FFXIV current chronicle separates the old-star finale from the new adventu
     'ff14-333',
     'ff14-334',
     'ff14-335',
+    'ff14-patch-071',
+    'ff14-patch-072',
     'ff14-336',
+    'ff14-patch-074',
     'ff14-337',
+    'ff14-338',
   ]);
   assert.match(latestEra.events[0].title, /崭新的冒险/);
-  assert.match(latestEra.events.at(-1).title, /向天之路/);
+  assert.deepEqual(latestEra.events.slice(4).map(entry => entry.title), [
+    '与未知邂逅', '永久探求者', '明日的路标', '雾中奇境', '天际的行路·第一部', '天际的行路·第二部',
+  ]);
+  const latest = latestEra.events.at(-1);
+  assert.match(latest.description, /大至日/);
+  assert.ok(latest.sources.some(source => source.title === 'Patch 7.56 Notes'));
+  assert.deepEqual(data.archive.journeys.at(-1).recordIds, latestIds.slice(1));
 });
 
 test('FFXIV 6.0 era contains Endwalker events rather than reclassified earlier dialogue', () => {
@@ -94,7 +104,7 @@ test('every published FFXIV record has a traceable source', () => {
   const data = loadData();
   const records = data.subEntities[0].timeline.branches.flatMap(branch => collectRecords(branch));
 
-  assert.ok(records.length >= 439);
+  assert.ok(records.length >= 449);
   for (const record of records) {
     assert.ok(
       record.sources?.some(source => /^https:\/\//.test(source.url)),

@@ -19,10 +19,7 @@ function indexRecords(branches, records = new Map()) {
   for (const branch of branches || []) {
     for (const era of branch.eras || []) {
       for (const record of era.events || []) {
-        records.set(record.id, record.readingTitle ? {
-          ...record, title: record.readingTitle, sourceDate: record.dateDisplay,
-          dateDisplay: record.readingDate || record.dateDisplay,
-        } : record);
+        records.set(record.id, record.readingTitle ? { ...record, title: record.readingTitle } : record);
       }
     }
     for (const child of branch.subBranches || []) indexRecords([child], records);
@@ -116,9 +113,8 @@ function renderContext(panel, record, chapter) {
   panel.innerHTML = '';
   appendTextElement(panel, 'p', 'ff-reader-context-kicker', chapter.branchName);
   appendTextElement(panel, 'h2', null, record.title);
-  if (record.readingDate) {
-    appendTextElement(panel, 'h3', null, '年表校注');
-    appendTextElement(panel, 'p', null, `原表记为「${record.sourceDate}」，年份可能缺位。请对照下方出处阅读。`);
+  if (chapter.eraId === 'sixth-astral-era') {
+    appendTextElement(panel, 'p', null, record.dateDisplay);
   }
   if (record.location) {
     appendTextElement(panel, 'h3', null, '地点');
@@ -171,7 +167,6 @@ function renderEvent(record, chapter) {
   const { blocks, notes: sourceNotes } = formatFf14Prose(record);
   const prose = document.createElement('div');
   prose.className = 'ff-reader-prose';
-  if (record.readingNote) appendTextElement(prose, 'p', 'ff-reader-copy-note', record.readingNote);
   let headingDepth;
   for (const block of blocks) {
     if (block.type === 'heading') {
@@ -181,6 +176,7 @@ function renderEvent(record, chapter) {
       for (const text of splitLongText(block.text)) appendTextElement(prose, 'p', null, text);
     }
   }
+  if (record.readingNote) appendTextElement(prose, 'p', 'ff-reader-copy-note', record.readingNote);
   if (sourceNotes.length) {
     const extra = document.createElement('details');
     extra.className = 'ff-reader-source-notes';
@@ -194,7 +190,7 @@ function renderEvent(record, chapter) {
   if (related.length) {
     const refs = document.createElement('nav');
     refs.className = 'ff-reader-crossrefs';
-    refs.setAttribute('aria-label', `${record.title}的关联世界线`);
+    refs.setAttribute('aria-label', `${record.title}的相关记录`);
     for (const ref of related) {
       const button = document.createElement('button');
       button.type = 'button';
@@ -532,9 +528,6 @@ export async function initFf14Reader({ timelineData }) {
       appendTextElement(header, 'h2', null, chapter.title);
       const introduction = chapter.introduction || chapter.summary;
       if (introduction) appendTextElement(header, 'p', 'ff-reader-chapter-summary', introduction);
-      if (chapter.eraId === 'sixth-astral-era') {
-        appendTextElement(header, 'p', 'ff-reader-date-note', '部分年份仅余一位数字。原年标与出处见「注记与来源」。');
-      }
       section.appendChild(header);
       for (const event of chapter.events) section.appendChild(renderEvent(event, chapter));
       const footer = document.createElement('footer');

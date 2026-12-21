@@ -22,7 +22,7 @@ const EXPECTED_PRIORITY_ORDER = {
   'if-sami': [4, 3, 2, 1],
   'if-sarkaz-endless': [5, 4, 3, 2, 1],
   'if-sui-realm': [5, 4, 3, 2, 1],
-  'if-blackflow': [3, 2, 1],
+  'if-blackflow': [4, 3, 2, 1],
 };
 
 function loadIntegratedStrategyContexts() {
@@ -33,18 +33,18 @@ function loadIntegratedStrategyContexts() {
   return integrated?.subBranches || [];
 }
 
-test('integrated-strategy archive publishes seven detailed topics and 28 endings', () => {
+test('integrated-strategy archive publishes seven detailed topics and 29 endings', () => {
   const contexts = loadIntegratedStrategyContexts();
 
   assert.equal(contexts.length, 7);
-  assert.equal(contexts.reduce((count, context) => count + context.endings.length, 0), 28);
+  assert.equal(contexts.reduce((count, context) => count + context.endings.length, 0), 29);
 
   for (const context of contexts) {
     assert.ok(context.description.length >= 60, `${context.id} needs a detailed overview`);
     assert.ok(context.sharedPremise.length >= 40, `${context.id} needs a shared premise`);
     assert.ok(context.continuityNote.length >= 45, `${context.id} needs a continuity note`);
     assert.ok(context.storyBeats.length >= 4, `${context.id} needs a story sequence`);
-    assert.equal(context.lastReviewedAt, '2026-08-23');
+    assert.equal(context.lastReviewedAt, '2026-12-21');
     assert.ok(context.endingPriority?.note, `${context.id} needs a priority explanation`);
     assert.equal(
       context.endingPriority.items.length,
@@ -109,7 +109,7 @@ test('route interfaces show ending priorities instead of forbidden-state cards',
 
   const contexts = loadIntegratedStrategyContexts();
   const blackflow = contexts.find(context => context.id === 'if-blackflow');
-  assert.equal(blackflow.endingPriority.items[1].triggerMode, 'event');
+  assert.equal(blackflow.endingPriority.items.find(item => item.recordId === 'if-blackflow-ending-2').triggerMode, 'event');
 });
 
 test('static topic data exposes complete priority lists to the no-script fallback', () => {
@@ -185,5 +185,14 @@ test('integrated-strategy copy excludes corrected factual overclaims and placeho
     '强制重启',
     '维度重构',
     '纠缠，调和',
+    '旧日重燃',
   ]);
+  for (const ending of blackflow.endings.slice(0, 2)) {
+    assert.match(ending.conditions, /怦然信标.*祭日之契/);
+    assert.match(ending.routeGuide.forbiddenState.join(''), /祭日之契/);
+  }
+  const fourth = blackflow.endings[3].routeGuide;
+  assert.match(fourth.steps.map(step => step.result).join(''), /谒日之祈.*4 分钟.*祭日之契.*盲目者所见/);
+  assert.equal(fourth.finalBattle.operation, 'ISW-DF【熄日】');
+  assert.equal(fourth.optionalSteps[0].event, '制图桌');
 });

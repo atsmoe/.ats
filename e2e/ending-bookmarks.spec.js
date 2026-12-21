@@ -44,7 +44,7 @@ for (const [topicIndex, topic] of topics.entries()) {
     }
     const expectedIds = [...earlier, ...topic.endings.map(ending => ending.id)];
     expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key)).toEqual(expectedIds);
-    if (topicIndex === topics.length - 1) expect(expectedIds).toHaveLength(28);
+    if (topicIndex === topics.length - 1) expect(expectedIds).toHaveLength(29);
     await page.goto('/.ats/arknights.html');
     await page.locator('[data-reading-home] > summary').click();
     await expect(page.locator('.reading-home-bookmarks a')).toHaveCount(expectedIds.length);
@@ -149,4 +149,17 @@ test('the thirty-bookmark limit leaves previously saved chronicle records intact
   await expect(card.getByRole('status')).toContainText('最多保存 30 条书签');
   await expect(card.locator('.is-ending-bookmark')).toHaveAttribute('aria-pressed', 'false');
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key)).toEqual(ids);
+});
+
+test('Blackflow keeps the new route behind its spoiler gate and separates the optional blueprint', async ({ page }) => {
+  const id = 'if-blackflow-ending-4';
+  await page.goto(`/.ats/arknights-is-blackflow.html?record=${id}#${id}`);
+  await expect(page.locator('#ark-spoiler-gate')).toBeVisible();
+  await acceptSpoilers(page);
+  const ending = page.locator('#' + id);
+  await expect(ending).toContainText('旧日重燃');
+  await expect(ending.locator('.is-route-guide')).toHaveAttribute('open', '');
+  await expect(ending.locator('.is-route-guide')).toContainText(/谒日之祈.*灰坑.*祭日之契/s);
+  await expect(ending.locator('.is-route-guide')).toContainText('生命蓝图');
+  await expect(ending.locator('.is-route-guide')).toContainText('4 个必要步骤 / 1 个可选步骤');
 });

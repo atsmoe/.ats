@@ -2,7 +2,6 @@ const fs = require('fs');
 const path = require('path');
 // Keep site-written introductions outside the source bound to the media manifest.
 const guide = require('../editorial/ff14-guide.json');
-const { inReadingOrder } = require('../editorial/ff14-reading.cjs');
 const { loadFf14AdmittedData } = require('../../scripts/lib/load-ff14-admitted-data.js');
 
 function collectBranchRecords(branch, records) {
@@ -28,7 +27,7 @@ function collectChronicleSections(branch, sections = []) {
       contextName: branch.name,
       id: era.id || `${branch.id}-${sections.length + 1}`,
       title: era.title,
-      events: inReadingOrder(era),
+      events: era.events || [],
     });
   }
   for (const child of branch.subBranches || []) collectChronicleSections(child, sections);
@@ -55,7 +54,7 @@ module.exports = async function () {
     .reduce((total, record) => total + (record.images?.length || 0), 0);
 
   return {
-    coverage: { ...source.archive.coverage, ...guide.coverage },
+    coverage: source.archive.coverage,
     stats: {
       records: records.size,
       mainline: chronicleEras.reduce((total, era) => total + era.events.length, 0),

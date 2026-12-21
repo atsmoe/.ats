@@ -226,7 +226,7 @@ test('the static topic index and section links respect consent and preserve focu
   });
   await page.goto('/.ats/arknights-integrated-strategies.html');
   await expect(page.locator('.is-index-card')).toHaveCount(7);
-  await expect(page.locator('.is-index-hero')).toContainText('28 个结局');
+  await expect(page.locator('.is-index-hero')).toContainText('29 个结局');
   expect(fetched).toEqual([]);
   await page.goto('/.ats/arknights-is-phantom.html#topic-paths');
   const accept = page.locator('[data-spoiler-accept]');
@@ -420,7 +420,7 @@ test('story stops, war zones and selectable journeys open the corresponding doss
   await page.goto('/.ats/');
   const dialog = page.locator('#galaxy-detail');
   await page.locator('#marker-arknights').click();
-  await expect(dialog.locator('.trail-stops a')).toHaveCount(3);
+  await expect(dialog.locator('.trail-stops a')).toHaveCount(6);
   await expect(dialog.locator('.zone-roster')).toBeHidden();
   await dialog.getByRole('link', { name: /临光姐妹/ }).click();
   await expect(page).toHaveURL(/arknights-stories\.html#nearl$/);

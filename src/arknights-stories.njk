@@ -5,7 +5,7 @@ bodyClass: world-arknights ark-stories-page
 pageType: arknights-stories
 worldId: arknights
 catalogArt: dispatch
-description: 同一个人的故事常常分散在几次活动里。这里按事情发生的先后重排，每一节都附上出处。
+description: 同一个人的故事散在不同的行动记录里。卷宗按时间编排，每节都附原文和出处。
 cssFiles:
   - base.css
   - nav.css
@@ -45,7 +45,7 @@ cssFiles:
     <h2 id="{{ story.id }}-title">{{ story.title }}</h2>
     <p>{{ story.summary }}</p>
     <details class="story-spoiler">
-      <summary>展开故事导读 · 含剧情转折</summary>
+      <summary><span>展开故事导读 · 含剧情转折</span><span>收起故事导读</span></summary>
       <p>{{ story.note }}</p>
       <nav class="story-waypoints" aria-label="{{ story.title }}分节定位" hidden>
         {% for step in story.steps %}
