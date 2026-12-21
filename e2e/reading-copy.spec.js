@@ -118,8 +118,22 @@ test('an older Sixth Era link can visit a recovered year and return to the exact
   await expect(university).toBeFocused();
   await expect(university.locator('h3')).toHaveText('萨雷安魔法大学的创立');
   await expect(university.locator('.ff-reader-event-date')).toHaveText('第六星历432年');
+  // Focusing a passage can precede the browser restoring an outdated scroll offset.
+  const saved = () => page.evaluate(() =>
+    JSON.parse(localStorage.getItem('ats.ff14.reader.progress.v1') || '{}').mainline?.eventId);
+  await expect.poll(saved).toBe('ff14-year-0432');
   await page.locator('.ff-reader-return button').click();
+  await expect.poll(saved).toBe('ff14-060');
   await expect(origin).toBeFocused();
+  await expect(origin).toBeInViewport();
+  await expect(origin).toHaveClass(/\bis-reading\b/);
+  await expect(page).toHaveURL(/#ff14-060$/);
+  await page.goForward();
+  await expect.poll(saved).toBe('ff14-year-0432');
+  await expect(university).toBeInViewport();
+  await page.goBack();
+  await expect.poll(saved).toBe('ff14-060');
+  await expect(origin).toBeInViewport();
   await expect(page).toHaveURL(/#ff14-060$/);
 });
 

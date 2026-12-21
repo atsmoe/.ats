@@ -661,16 +661,22 @@ export async function initFf14Reader({ timelineData }) {
   returnBar.querySelector('button').addEventListener('click', () => history.back(), { signal });
   window.addEventListener('popstate', event => {
     const target = event.state?.ff14ReaderSnapshot?.eventId || location.hash.slice(1);
+    returnBar.hidden = !event.state?.ff14ReaderReturn;
     if (target) goToEvent(target, { focus: true, updateHash: false, updateHistory: false });
     else switchBranch('mainline', null, { focus: true, updateHistory: false });
-    returnBar.hidden = !event.state?.ff14ReaderReturn;
   }, { signal });
 
   if (typeof IntersectionObserver !== 'function') {
     window.addEventListener('scroll', onFallbackScroll, { passive: true, signal });
   }
 
+  // Lazy chapters change height as they are read. A saved pixel offset can
+  // undo popstate's record alignment after the correct article has focus.
+  const restoreScroll = history.scrollRestoration === 'auto';
+  if (restoreScroll) history.scrollRestoration = 'manual';
+
   function destroy() {
+    if (restoreScroll) history.scrollRestoration = 'auto';
     readingTools.destroy();
     clearTimeout(saveTimer);
     saveTimer = null;
