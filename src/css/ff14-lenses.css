@@ -219,6 +219,10 @@
   color: currentColor; font: 600 .91rem/1.5 var(--font-serif); text-shadow: 0 1px 6px var(--ff-ink);
   white-space: nowrap; background: var(--sky-haze);
 }
+.world-ff14 .ff-atlas-legend i.is-rejoined { border-color: var(--sky-moon); background: var(--sky-moon); }
+.world-ff14 .ff-prism-map .ff-reflection-node--rejoined:not(.is-active) { color: var(--sky-moon); }
+.world-ff14 .ff-prism-map .ff-reflection-node--rejoined span::before { border-color: var(--sky-moon); border-style: dashed; box-shadow: none; }
+.world-ff14 .ff-reflection-panel .ff-inference { border-inline-start: 2px solid var(--sky-moon); padding-inline-start: 1em; color: var(--sky-moon); font-size: .93rem; }
 .world-ff14 .ff-prism-map .ff-reflection-node--quiet { color: var(--sky-silver); }
 .world-ff14 .ff-prism-map .ff-reflection-node--quiet span::before { border-color: var(--sky-glint); box-shadow: none; }
 .world-ff14 .ff-prism-map .ff-reflection-node--source {

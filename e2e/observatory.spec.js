@@ -283,7 +283,10 @@ test('faction filters and the numbered map use published records without fetchin
   await page.locator('[data-faction-filter="warp"]').click();
   await expect(page.locator('.wh-faction-card:visible')).toHaveCount(1);
   await page.locator('.wh-faction-trigger:visible').press('Enter');
-  await expect(page.locator('.wh-record-links:visible a')).toHaveCount(4);
+  const chaos = require('../src/_data/wh40kCatalog')().factions.find(faction => faction.id === 'chaos');
+  const links = page.locator('#chaos-detail .wh-record-links a:visible');
+  await expect(links).toHaveCount(chaos.recordIds.length);
+  expect(await links.evaluateAll(items => items.map(item => item.hash.slice(1)))).toEqual(chaos.recordIds);
   await page.reload();
   await expect(page.locator('.wh-faction-card.is-open strong').first()).toHaveText('混沌诸军');
   await page.locator('[data-faction-filter="humanity"]').click();
@@ -299,7 +302,7 @@ test('faction filters and the numbered map use published records without fetchin
   await point.press('Enter');
   await expect(point).toHaveAttribute('aria-pressed', 'true');
   const card = page.locator('.wh-zone-card.is-active');
-  await expect(card.locator('strong')).toHaveText('帕里亚节点');
+  await expect(card.locator('.wh-zone-trigger strong')).toHaveText('帕里亚节点');
   await expect(card.locator('.wh-zone-trigger')).toBeFocused();
   await card.locator('.wh-return-map').click();
   await expect(point).toBeFocused();
@@ -308,7 +311,7 @@ test('faction filters and the numbered map use published records without fetchin
   await card.locator('.wh-zone-trigger').click();
   await expect(page.locator('.wh-zone-card.is-active')).toHaveCount(0);
   await page.goto('/.ats/wh40k-war-zones.html#armageddon');
-  await expect(card.locator('strong')).toHaveText('阿米吉多顿');
+  await expect(card.locator('.wh-zone-trigger strong')).toHaveText('阿米吉多顿');
   expect(data).toEqual([]);
 });
 

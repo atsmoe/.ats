@@ -16,8 +16,8 @@
     {
       "branchId": "mainline",
       "branchName": "原初世界·主线",
-      "chapterCount": 55,
-      "eventCount": 347
+      "chapterCount": 72,
+      "eventCount": 414
     },
     {
       "branchId": "shards",
@@ -34,8 +34,8 @@
     {
       "branchId": "lore",
       "branchName": "设定百科",
-      "chapterCount": 3,
-      "eventCount": 27
+      "chapterCount": 10,
+      "eventCount": 99
     }
   ],
   "chapters": [
@@ -79,22 +79,12 @@
       "branchName": "原初世界·主线",
       "eraId": "world-unsundered",
       "eraTitle": "万古前·古代世界",
-      "title": "梅蒂恩带回的答复",
-      "introduction": "赫尔墨斯派梅蒂恩去问群星间的生命，活着究竟是为了什么。这场远行的后果，直到今天仍能在原初世界看见。",
+      "title": "厄尔庇斯的下方",
+      "introduction": "会危及其他生灵的造物该送到哪里去？厄尔庇斯的浮岛下方有一座万魔殿，专门收容那些危险又值得研究的生物。",
       "versionRange": "万古前",
       "eventIds": [
         "ff14-013",
-        "ff14-014",
-        "ff14-015",
-        "ff14-016",
-        "ff14-017",
-        "ff14-018",
-        "ff14-019",
-        "ff14-020",
-        "ff14-021",
-        "ff14-022",
-        "ff14-023",
-        "ff14-024"
+        "ff14-014"
       ],
       "keyEventIds": [],
       "summarySourceEventIds": [
@@ -102,29 +92,6 @@
         "ff14-014"
       ],
       "summary": "万魔殿是由拉哈布雷亚院管理的设施，在厄尔庇斯的正下方。 无影 关于无影（日文︰アシエン，英文︰Ascian）的记载，散见于各种传说、神话以及历史书中。"
-    },
-    {
-      "id": "mainline--world-unsundered--03",
-      "rootBranchId": "mainline",
-      "branchId": "mainline",
-      "branchName": "原初世界·主线",
-      "eraId": "world-unsundered",
-      "eraTitle": "万古前·古代世界",
-      "title": "诸神黄昏号启航",
-      "introduction": "萨雷安为撤离准备了漫长岁月。如今拂晓血盟提出另一种去向，要乘这艘船去寻找末日的源头。",
-      "versionRange": "万古前",
-      "eventIds": [
-        "ff14-025",
-        "ff14-026",
-        "ff14-027",
-        "ff14-028"
-      ],
-      "keyEventIds": [],
-      "summarySourceEventIds": [
-        "ff14-025",
-        "ff14-026"
-      ],
-      "summary": "萨雷安哲学家议会通过与“星球的意志”交流，得知了世界的真相，遵循彻底的保密主旨隐瞒了信息，对外贯彻完全不干涉主义，对内筹备逃往星外的计划。 英雄从厄尔庇斯归来后，拂晓血盟围绕既定方针与对立的哲学家议会进行了接触。"
     },
     {
       "id": "mainline--first-calamity--01",
@@ -1110,7 +1077,7 @@
       "branchId": "mainline",
       "branchName": "原初世界·主线",
       "eraId": "stormblood",
-      "eraTitle": "第七星历·红莲之狂潮(4.0~4.3)",
+      "eraTitle": "第七星历·红莲之狂潮（4.0～4.56）",
       "title": "从长城去往东方",
       "introduction": "阿拉米格的战事受挫后，一行人渡海前往黄金港。隔着大洋，多玛人也在等待重新起兵的机会。",
       "versionRange": "4.0",
@@ -1141,7 +1108,7 @@
       "branchId": "mainline",
       "branchName": "原初世界·主线",
       "eraId": "stormblood",
-      "eraTitle": "第七星历·红莲之狂潮(4.0~4.3)",
+      "eraTitle": "第七星历·红莲之狂潮（4.0～4.56）",
       "title": "阿拉米格城外",
       "introduction": "从天营门已经能望见阿拉米格的城墙。赶到这里集结的各国援军，加上连战至今的主力，人数超过了当年的加尔提诺同盟军。",
       "versionRange": "4.0",
@@ -1171,7 +1138,7 @@
       "branchId": "mainline",
       "branchName": "原初世界·主线",
       "eraId": "stormblood",
-      "eraTitle": "第七星历·红莲之狂潮(4.0~4.3)",
+      "eraTitle": "第七星历·红莲之狂潮（4.0～4.56）",
       "title": "胜利之后如何谋生",
       "introduction": "阿拉米格与多玛着手重建。娜娜莫女王关心的是流落沙都的难民，以及他们回乡后靠什么生活。",
       "versionRange": "4.1",
@@ -1193,7 +1160,7 @@
       "branchId": "mainline",
       "branchName": "原初世界·主线",
       "eraId": "stormblood",
-      "eraTitle": "第七星历·红莲之狂潮(4.0~4.3)",
+      "eraTitle": "第七星历·红莲之狂潮（4.0～4.56）",
       "title": "汉考克的急报",
       "introduction": "一封急报把光之战士、阿尔菲诺和刚养好伤的阿莉塞叫到了黄金港。多玛和帝国即将交换俘虏，失忆的夜露该如何处置，成了难题。",
       "versionRange": "4.2",
@@ -1216,7 +1183,7 @@
       "branchId": "mainline",
       "branchName": "原初世界·主线",
       "eraId": "stormblood",
-      "eraTitle": "第七星历·红莲之狂潮(4.0~4.3)",
+      "eraTitle": "第七星历·红莲之狂潮（4.0～4.56）",
       "title": "归燕馆的祖孙",
       "introduction": "豪雪身边的女孩已经习惯别人叫她「露儿」。一只柿子、一面白铜镜，让这段平静的日子有了尽头。",
       "versionRange": "4.3",
@@ -1234,23 +1201,101 @@
       "summary": "居住在归燕馆的豪雪和夜露，从旁人看来就是一对和睦的祖父和孙女。 从此后的经过回头来看，夜露的记忆大概在帝国湖畔堡见到养父母的时候就恢复了吧。"
     },
     {
+      "id": "mainline--stormblood--06",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "stormblood",
+      "eraTitle": "第七星历·红莲之狂潮（4.0～4.56）",
+      "title": "飞空艇坠落的地方",
+      "introduction": "阿莉塞和冒险者在终末焦土找到了飞空艇的残骸。哥哥失去了踪影，同伴们又接连在一阵奇怪的呼唤声中倒下。",
+      "versionRange": "4.4",
+      "eventIds": [
+        "ff14-339",
+        "ff14-402",
+        "ff14-340",
+        "ff14-341"
+      ],
+      "keyEventIds": [
+        "ff14-340"
+      ],
+      "summarySourceEventIds": [
+        "ff14-339",
+        "ff14-402"
+      ],
+      "summary": "送走帝国使团后，阿尔菲诺就断了音讯。 挡住加雷马的舰队，需要在终末焦土上空架起一道防御力场。"
+    },
+    {
+      "id": "mainline--stormblood--07",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "stormblood",
+      "eraTitle": "第七星历·红莲之狂潮（4.0～4.56）",
+      "title": "基姆利特的谈判桌",
+      "introduction": "多玛上空的防线刚刚合拢，飞燕终于能抽身西行。到了前线，等着他的还有一场与帝国皇帝的会谈。",
+      "versionRange": "4.5",
+      "eventIds": [
+        "ff14-403",
+        "ff14-342",
+        "ff14-343"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-403",
+        "ff14-342"
+      ],
+      "summary": "布置在终末焦土的发生器终于启动。 帝国皇帝瓦厉斯来到前线，向同盟各国的代表说明自己的打算。"
+    },
+    {
+      "id": "mainline--stormblood--08",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "stormblood",
+      "eraTitle": "第七星历·红莲之狂潮（4.0～4.56）",
+      "title": "战场上传来的约定",
+      "introduction": "同盟军挡不住披着芝诺斯外貌的敌人。偏偏在交锋最激烈的时候，那个熟悉的声音又响了起来。",
+      "versionRange": "4.56",
+      "eventIds": [
+        "ff14-344"
+      ],
+      "keyEventIds": [
+        "ff14-344"
+      ],
+      "summarySourceEventIds": [
+        "ff14-344"
+      ],
+      "summary": "借用芝诺斯身体的艾里迪布斯把同盟军逼入绝境。"
+    },
+    {
       "id": "mainline--shadowbringers--01",
       "rootBranchId": "mainline",
       "branchId": "mainline",
       "branchName": "原初世界·主线",
       "eraId": "shadowbringers",
-      "eraTitle": "第七星历·暗影之逆焰(5.0)",
-      "title": "永昼中的草木",
-      "introduction": "空无大地的陆地与海洋都褪成了白色。诺弗兰特的其他地方却还能长出植物，穿过「无尽光」的阳光仍在起作用。",
+      "eraTitle": "第七星历·暗影之逆焰（5.0～5.55）",
+      "title": "最后一片还住着人的土地",
+      "introduction": "光吞没了第一世界的大半土地。来到幸存的诺弗兰特，冒险者听路人说现在已是深夜，头顶却看不见一颗星星。",
       "versionRange": "5.0",
       "eventIds": [
         "ff14-323",
         "ff14-324",
         "ff14-325",
-        "ff14-326"
+        "ff14-326",
+        "ff14-345",
+        "ff14-346",
+        "ff14-347",
+        "ff14-348",
+        "ff14-349",
+        "ff14-350",
+        "ff14-351",
+        "ff14-352"
       ],
       "keyEventIds": [
-        "ff14-323"
+        "ff14-323",
+        "ff14-345",
+        "ff14-349"
       ],
       "summarySourceEventIds": [
         "ff14-323",
@@ -1259,32 +1304,284 @@
       "summary": "决战到来之际，无影米特隆和无影阿洛格里夫使用了“超越之力”，融合了灵魂来进行战斗。 伊甸释放的光之力给环境带来了剧烈的变化。"
     },
     {
+      "id": "mainline--shadowbringers--02",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "shadowbringers",
+      "eraTitle": "第七星历·暗影之逆焰（5.0～5.55）",
+      "title": "黑风海底的最后一夜",
+      "introduction": "追回了夜空，冒险者身上积蓄的光却快要溢出来了。爱梅特赛尔克邀他去海底，亲眼看看另一个世界的末日。",
+      "versionRange": "5.0",
+      "eventIds": [
+        "ff14-353",
+        "ff14-354",
+        "ff14-355",
+        "ff14-356",
+        "ff14-357",
+        "ff14-404"
+      ],
+      "keyEventIds": [
+        "ff14-353",
+        "ff14-355",
+        "ff14-357",
+        "ff14-404"
+      ],
+      "summarySourceEventIds": [
+        "ff14-353",
+        "ff14-354"
+      ],
+      "summary": "桑克瑞德独自留下拖住兰吉特，让女孩走到光之泛滥停下的地方。 沃斯里把格鲁格火山的山顶升上了天。"
+    },
+    {
+      "id": "mainline--shadowbringers--03",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "shadowbringers",
+      "eraTitle": "第七星历·暗影之逆焰（5.0～5.55）",
+      "title": "怎样带同伴回家",
+      "introduction": "水晶公把拂晓伙伴们的魂灵召到这里，肉身还在原初世界沉睡。回去的路上，他们能把这几年的记忆一同带走吗？",
+      "versionRange": "5.1",
+      "eventIds": [
+        "ff14-358",
+        "ff14-359"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-358",
+        "ff14-359"
+      ],
+      "summary": "拂晓众人的身体还躺在原初世界。 阿莉塞没忘记留在客店的哈尔里克。"
+    },
+    {
+      "id": "mainline--shadowbringers--04",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "shadowbringers",
+      "eraTitle": "第七星历·暗影之逆焰（5.0～5.55）",
+      "title": "归来的光之战士",
+      "introduction": "众目睽睽之下，阿尔博特再次现身，鼓励人们接过英雄的使命。认得他的几位老朋友却起了疑心。",
+      "versionRange": "5.2",
+      "eventIds": [
+        "ff14-360",
+        "ff14-361"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-360",
+        "ff14-361"
+      ],
+      "summary": "拂晓刚向人们讲完第一世界的光之战士当年做过什么，阿尔博特竟然出现在人群里。 古代设施里留下的影像，记录了一群人怎样决定召唤海德林。"
+    },
+    {
+      "id": "mainline--shadowbringers--05",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "shadowbringers",
+      "eraTitle": "第七星历·暗影之逆焰（5.0～5.55）",
+      "title": "两座塔之间",
+      "introduction": "有人要留在塔里，有人要回到另一座塔。离开第一世界以前，冒险者还得去一趟云村，替阿尔博特送还一件东西。",
+      "versionRange": "5.3",
+      "eventIds": [
+        "ff14-362",
+        "ff14-405",
+        "ff14-363"
+      ],
+      "keyEventIds": [
+        "ff14-362",
+        "ff14-363"
+      ],
+      "summarySourceEventIds": [
+        "ff14-362",
+        "ff14-405"
+      ],
+      "summary": "艾里迪布斯借人们对英雄的祈愿化作光之战士，把来自别处的战士召到水晶塔前。 离开诺弗兰特前，冒险者又去了一趟云村，把阿尔博特失去光芒的水晶交给赛特。"
+    },
+    {
+      "id": "mainline--shadowbringers--06",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "shadowbringers",
+      "eraTitle": "第七星历·暗影之逆焰（5.0～5.55）",
+      "title": "从客店传到战场的疗法",
+      "introduction": "阿莉塞在诺弗兰特学会的办法，或许也能救下原初世界遭到精炼的人。梅尔维布要带着这份希望去见昔日的敌人。",
+      "versionRange": "5.4",
+      "eventIds": [
+        "ff14-364",
+        "ff14-365",
+        "ff14-366"
+      ],
+      "keyEventIds": [
+        "ff14-364"
+      ],
+      "summarySourceEventIds": [
+        "ff14-364",
+        "ff14-365"
+      ],
+      "summary": "被光侵蚀的病人和遭蛮神精炼的人，体内的以太都会失去活性。 利姆萨·罗敏萨与地灵族曾经划界为邻，先越界的却是海都。"
+    },
+    {
+      "id": "mainline--shadowbringers--07",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "shadowbringers",
+      "eraTitle": "第七星历·暗影之逆焰（5.0～5.55）",
+      "title": "魔大陆的囚徒",
+      "introduction": "帕戈尔赞上空出现了一头与巴哈姆特相似的巨龙。最熟悉他的那位同族，还把自己关在魔大陆上。",
+      "versionRange": "5.5",
+      "eventIds": [
+        "ff14-367",
+        "ff14-368"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-367",
+        "ff14-368"
+      ],
+      "summary": "巴哈姆特早已死去，帕戈尔赞上空却又出现了他的身影。 芙朵拉和阿雷恩瓦尔德潜入高塔，发现失踪的人被囚禁在里面。"
+    },
+    {
+      "id": "mainline--shadowbringers--08",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "shadowbringers",
+      "eraTitle": "第七星历·暗影之逆焰（5.0～5.55）",
+      "title": "旧敌赶来增援",
+      "introduction": "萨雷安来的使者拒绝出兵。等到加尔提诺平原再起战火，赶来守卫地脉的却有不少同盟军的老对手。",
+      "versionRange": "5.55",
+      "eventIds": [
+        "ff14-370",
+        "ff14-369"
+      ],
+      "keyEventIds": [
+        "ff14-369"
+      ],
+      "summarySourceEventIds": [
+        "ff14-370",
+        "ff14-369"
+      ],
+      "summary": "代表萨雷安来到艾欧泽亚的，是双子的父亲富尔什诺。 终末使徒把一批蛮神送到加尔提诺平原，攻击维系地脉的以太汇合点。"
+    },
+    {
       "id": "mainline--endwalker--01",
       "rootBranchId": "mainline",
       "branchId": "mainline",
       "branchName": "原初世界·主线",
       "eraId": "endwalker",
-      "eraTitle": "第七星历·晓月之终途(6.0)",
-      "title": "为星球寻找另一条生路",
-      "introduction": "从月面的封印到厄尔庇斯的过去，冒险者终于追上了梅蒂恩的行踪。最后一段路，要从星海启航。",
+      "eraTitle": "第七星历·晓月之终途（6.0）",
+      "title": "月球装不下的故乡",
+      "introduction": "萨雷安准备了好几代人的撤离计划，月球上的住处也早就造好了。可要是原初世界毁灭，镜像世界的居民怎么办？",
       "versionRange": "6.0",
       "eventIds": [
-        "ff14-327",
+        "ff14-371",
+        "ff14-372",
+        "ff14-373",
+        "ff14-374",
+        "ff14-375",
         "ff14-328",
+        "ff14-327",
+        "ff14-376",
+        "ff14-377",
         "ff14-329",
-        "ff14-330",
+        "ff14-378",
+        "ff14-330"
+      ],
+      "keyEventIds": [
+        "ff14-371",
+        "ff14-375",
+        "ff14-327",
+        "ff14-376",
+        "ff14-329",
+        "ff14-378"
+      ],
+      "summarySourceEventIds": [
+        "ff14-371",
+        "ff14-372"
+      ],
+      "summary": "再三追问高塔和末日的事，拂晓得到的答复始终是萨雷安无意干涉他国。 为了试验抵挡精炼的护符，炼金术士尼答娜亲自陪冒险者靠近佐特塔，却被塔壁吸了进去。"
+    },
+    {
+      "id": "mainline--endwalker--02",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "endwalker",
+      "eraTitle": "第七星历·晓月之终途（6.0）",
+      "title": "船驶过最后一颗星",
+      "introduction": "诸神黄昏号离开了旧萨雷安。到了梅蒂恩停留的地方，第一件难事竟是怎样呼吸。",
+      "versionRange": "6.0",
+      "eventIds": [
+        "ff14-379",
+        "ff14-380",
         "ff14-331"
       ],
       "keyEventIds": [
-        "ff14-327",
-        "ff14-329",
+        "ff14-380",
         "ff14-331"
       ],
       "summarySourceEventIds": [
-        "ff14-327",
-        "ff14-328"
+        "ff14-379",
+        "ff14-380"
       ],
-      "summary": "末日现象再次侵入原初世界。 追击法丹尼尔的旅途抵达月面。"
+      "summary": "原本运送人们往返月球的魔导船经过改造，有了跨越星海的能力。 抵达天外天垓时，船舱里连可供呼吸的空气都没有。"
+    },
+    {
+      "id": "mainline--endwalker-history--01",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "endwalker-history",
+      "eraTitle": "晓月之终途·末日调查记录",
+      "title": "拂晓交给各国的报告",
+      "introduction": "末日平息后，拂晓向各国说明了灾难的来历。这份调查追溯到世界分裂以前，也记下了萨雷安在第六星历的发现。",
+      "versionRange": "第七星历 · 末日调查～第六星历以来 · 萨雷安",
+      "eventIds": [
+        "ff14-015",
+        "ff14-016",
+        "ff14-017",
+        "ff14-018",
+        "ff14-019",
+        "ff14-020",
+        "ff14-021",
+        "ff14-022",
+        "ff14-023",
+        "ff14-024",
+        "ff14-025",
+        "ff14-026"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-015",
+        "ff14-016"
+      ],
+      "summary": "首先必须说明的是，此后记述的“真相”，大部分是基于由拂晓血盟发现的、他们对各国提出的报告书中记载的情报。 很久以前，在世界分裂前的古代世界，有一处被称为“厄尔庇斯”的巨大设施。"
+    },
+    {
+      "id": "mainline--endwalker-history--02",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "endwalker-history",
+      "eraTitle": "晓月之终途·末日调查记录",
+      "title": "调查记录的最后两节",
+      "introduction": "给原本往返地月的方舟装上新动力，远行又多了一道难题。要去的那片宇宙里，连脚下的路都得靠人的意志维持。",
+      "versionRange": "第七星历 · 末日再临",
+      "eventIds": [
+        "ff14-027",
+        "ff14-028"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-027",
+        "ff14-028"
+      ],
+      "summary": "要前往被萨雷安哲学家议会命名为“天外天垓”的宇宙尽头，仅凭以往返地月为目的建造的方舟的力量是不够的。 就这样，拂晓血盟抵达了化为“讴歌终结之物”的梅蒂恩的巢穴，绝望的领域“天外天垓”。"
     },
     {
       "id": "mainline--newfound-adventure--01",
@@ -1293,19 +1590,21 @@
       "branchName": "原初世界·主线",
       "eraId": "newfound-adventure",
       "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
-      "title": "又做回了冒险者",
-      "introduction": "海德林与佐迪亚克的故事落幕，拂晓的伙伴各奔东西。光之战士面前摊着一张还没画满的地图。",
+      "title": "宝物殿深处的门",
+      "introduction": "一张藏宝图把冒险者带到海底。宝物殿里的发现，让拉札罕的守护者又有了寻找姐姐的希望。",
       "versionRange": "6.1",
       "eventIds": [
-        "ff14-332"
+        "ff14-332",
+        "ff14-381"
       ],
       "keyEventIds": [
         "ff14-332"
       ],
       "summarySourceEventIds": [
-        "ff14-332"
+        "ff14-332",
+        "ff14-381"
       ],
-      "summary": "拂晓的伙伴各自启程，光之战士又做回了冒险者。"
+      "summary": "埃斯蒂尼安在拉札罕花大价钱买了一张藏宝图。 阿珠达雅曾经越过虚无界之门，从另一侧挡住涌来的妖异。"
     },
     {
       "id": "mainline--newfound-adventure--02",
@@ -1314,23 +1613,21 @@
       "branchName": "原初世界·主线",
       "eraId": "newfound-adventure",
       "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
-      "title": "越过大洋，寻找黄金乡",
-      "introduction": "图莱尤拉的继位仪式把冒险者带进图拉尔腹地。关于黄金乡的传说，又把一行人引向亚历山德里亚。",
-      "versionRange": "7.0",
+      "title": "一场用以太结账的交易",
+      "introduction": "在第十三世界，打倒妖异也未必能让它消失。特罗亚的一名囚徒愿意解释其中的缘由，前提是付给她足够的以太。",
+      "versionRange": "6.2",
       "eventIds": [
-        "ff14-333",
-        "ff14-334",
-        "ff14-335"
+        "ff14-382",
+        "ff14-383"
       ],
       "keyEventIds": [
-        "ff14-333",
-        "ff14-335"
+        "ff14-382"
       ],
       "summarySourceEventIds": [
-        "ff14-333",
-        "ff14-334"
+        "ff14-382",
+        "ff14-383"
       ],
-      "summary": "图莱尤拉要选新国王。 图莱尤拉的第一王子佐拉加统率着图拉尔勇连队，许多人看好他继位。"
+      "summary": "跨过裂口，一行人在特罗亚遇到了曾受芝诺斯驱使的妖异。 刚刚倒下的斯卡米留尼又站了起来。"
     },
     {
       "id": "mainline--newfound-adventure--03",
@@ -1339,17 +1636,19 @@
       "branchName": "原初世界·主线",
       "eraId": "newfound-adventure",
       "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
-      "title": "战斗结束以后",
-      "introduction": "冒险者回到图拉尔，试着拼起「活着的记忆」里没来得及讲完的往事。",
-      "versionRange": "7.1",
+      "title": "龙眼指向了雪原",
+      "introduction": "弗栗多在加雷马感应到了姐姐的气息。众人赶往北方，留在拉札罕海底的那条通路却有了危险。",
+      "versionRange": "6.3",
       "eventIds": [
-        "ff14-patch-071"
+        "ff14-384",
+        "ff14-385"
       ],
       "keyEventIds": [],
       "summarySourceEventIds": [
-        "ff14-patch-071"
+        "ff14-384",
+        "ff14-385"
       ],
-      "summary": "冒险者在「活着的记忆」中守住了生命的循环。"
+      "summary": "弗栗多感应到姐姐的气息，众人赶往加雷马。 凯纳槽把一行人引到北方，火天王卢比坎特趁机袭击萨维奈岛。"
     },
     {
       "id": "mainline--newfound-adventure--04",
@@ -1358,17 +1657,21 @@
       "branchName": "原初世界·主线",
       "eraId": "newfound-adventure",
       "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
-      "title": "理王再度露面",
-      "introduction": "人们刚经历一场永别，消失的斯菲因竟又站在他们面前。",
-      "versionRange": "7.2",
+      "title": "两轮月亮之间",
+      "introduction": "去不了海底，雅·修特拉想从月面再开一条路。第十三世界的月球上，高贝扎也在等着门打开。",
+      "versionRange": "6.4",
       "eventIds": [
-        "ff14-patch-072"
+        "ff14-386",
+        "ff14-387"
       ],
-      "keyEventIds": [],
+      "keyEventIds": [
+        "ff14-387"
+      ],
       "summarySourceEventIds": [
-        "ff14-patch-072"
+        "ff14-386",
+        "ff14-387"
       ],
-      "summary": "本该消失的理王斯菲因又出现在民众面前。"
+      "summary": "雅·修特拉提出把入口开在月面。 高贝扎让阿珠达雅与佐迪亚克留下的以太结合，催生了大妖异泽罗姆斯。"
     },
     {
       "id": "mainline--newfound-adventure--05",
@@ -1377,17 +1680,22 @@
       "branchName": "原初世界·主线",
       "eraId": "newfound-adventure",
       "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
-      "title": "谁动过国葬的记忆？",
-      "introduction": "从黑色调魂器到失控的机器兵，城里的突发事件让冒险者疲于奔命。",
-      "versionRange": "7.3",
+      "title": "零见到了夜空",
+      "introduction": "在第一世界，琳给零讲起那段没有黑夜的日子。亲眼见过光与暗重归平衡的天空，零开始为自己的故乡另作打算。",
+      "versionRange": "6.5",
       "eventIds": [
-        "ff14-336"
+        "ff14-388",
+        "ff14-389",
+        "ff14-390"
       ],
-      "keyEventIds": [],
+      "keyEventIds": [
+        "ff14-389"
+      ],
       "summarySourceEventIds": [
-        "ff14-336"
+        "ff14-388",
+        "ff14-389"
       ],
-      "summary": "参加过同一场国葬的人，记忆却遭到了篡改。"
+      "summary": "零把魂灵寄存在吸魂晶里，跟着冒险者来到第一世界。 零与高贝扎合力封印泽罗姆斯，救出了阿珠达雅的灵魂。"
     },
     {
       "id": "mainline--newfound-adventure--06",
@@ -1396,17 +1704,19 @@
       "branchName": "原初世界·主线",
       "eraId": "newfound-adventure",
       "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
-      "title": "可露儿搁下的问题",
-      "introduction": "卡琉克斯败退后，可露儿回头去看自己在图拉尔走过的路。",
-      "versionRange": "7.4",
+      "title": "渡海而来的委托",
+      "introduction": "埃伦维尔介绍了一位从图拉尔来的客人。乌克·拉玛特想请人帮忙夺得王位，先邀冒险者陪她出门打猎。",
+      "versionRange": "6.55",
       "eventIds": [
-        "ff14-patch-074"
+        "ff14-391"
       ],
-      "keyEventIds": [],
+      "keyEventIds": [
+        "ff14-391"
+      ],
       "summarySourceEventIds": [
-        "ff14-patch-074"
+        "ff14-391"
       ],
-      "summary": "冒险者击退了保全院的首领卡琉克斯，亚历山德里亚逐渐恢复了平静。"
+      "summary": "埃伦维尔带来一位远道而来的客人。"
     },
     {
       "id": "mainline--newfound-adventure--07",
@@ -1415,19 +1725,33 @@
       "branchName": "原初世界·主线",
       "eraId": "newfound-adventure",
       "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
-      "title": "特雷诺归来",
-      "introduction": "从第九世界回来的冒险者还在调查那把「钥匙」。",
-      "versionRange": "7.5",
+      "title": "黄金乡里的旧相识",
+      "introduction": "图莱尤拉为新王举行了加冕礼，通往黄金乡的路却还没走完。埃伦维尔和可露儿都在那里遇见了家人。",
+      "versionRange": "7.0",
       "eventIds": [
-        "ff14-337"
+        "ff14-333",
+        "ff14-334",
+        "ff14-392",
+        "ff14-393",
+        "ff14-394",
+        "ff14-395",
+        "ff14-335",
+        "ff14-396",
+        "ff14-397",
+        "ff14-398"
       ],
       "keyEventIds": [
-        "ff14-337"
+        "ff14-333",
+        "ff14-394",
+        "ff14-335",
+        "ff14-397",
+        "ff14-398"
       ],
       "summarySourceEventIds": [
-        "ff14-337"
+        "ff14-333",
+        "ff14-334"
       ],
-      "summary": "在第九世界，冒险者一行到过一座叫特雷诺的城。"
+      "summary": "乌克·拉玛特请来的帮手乘船西行。 四个候选人都要循着古鲁加加当年走过的路，找到黄金乡的入口。"
     },
     {
       "id": "mainline--newfound-adventure--08",
@@ -1436,19 +1760,122 @@
       "branchName": "原初世界·主线",
       "eraId": "newfound-adventure",
       "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
-      "title": "哈尔马鲁特的预告",
-      "introduction": "无影说，下一次世界合并可能根本不需要他们插手。",
+      "title": "古鲁加找到了一个名字",
+      "introduction": "关于母亲的线索一路通向废弃的实验站。在堆积的记录里，古鲁加终于知道了她叫什么。",
+      "versionRange": "7.1",
+      "eventIds": [
+        "ff14-patch-071"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-patch-071"
+      ],
+      "summary": "永恒女王倒下后，图莱尤拉忙着重建。"
+    },
+    {
+      "id": "mainline--newfound-adventure--09",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "newfound-adventure",
+      "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
+      "title": "记不得国葬的人",
+      "introduction": "斯菲因再次出现时，城里的人分成了两派。有些人刚送别女王，有些人却连那场葬礼都不记得。",
+      "versionRange": "7.2",
+      "eventIds": [
+        "ff14-patch-072"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-patch-072"
+      ],
+      "summary": "刚办过国葬，死去的斯菲因竟又站在众人面前。"
+    },
+    {
+      "id": "mainline--newfound-adventure--10",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "newfound-adventure",
+      "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
+      "title": "女王错过的三百年",
+      "introduction": "黑色调魂器收集的恐惧有了形体。风波过去后，斯菲因得先听朋友们讲完自己缺席的那些年。",
+      "versionRange": "7.3",
+      "eventIds": [
+        "ff14-336"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-336"
+      ],
+      "summary": "保全院借黑色调魂器收集人们对死亡的恐惧，蛮神永远之暗由此降生。"
+    },
+    {
+      "id": "mainline--newfound-adventure--11",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "newfound-adventure",
+      "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
+      "title": "可露儿的故乡",
+      "introduction": "特雷诺的屏障外雷云翻滚。为了探访这座雾之大陆上的城市，可露儿和同伴得先走过一段险路。",
+      "versionRange": "7.4",
+      "eventIds": [
+        "ff14-patch-074"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-patch-074"
+      ],
+      "summary": "可露儿想亲眼看看出生的地方。"
+    },
+    {
+      "id": "mainline--newfound-adventure--12",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "newfound-adventure",
+      "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
+      "title": "再见虚无界",
+      "introduction": "加雷马的裂口刚封上，叹息海又传来消息。有人正从门的另一边强行开路。",
+      "versionRange": "7.5",
+      "eventIds": [
+        "ff14-337",
+        "ff14-399"
+      ],
+      "keyEventIds": [
+        "ff14-337"
+      ],
+      "summarySourceEventIds": [
+        "ff14-337",
+        "ff14-399"
+      ],
+      "summary": "各地突然出现虚无裂痕。 哈尔马鲁特和卡琉克斯提出一种解释。"
+    },
+    {
+      "id": "mainline--newfound-adventure--13",
+      "rootBranchId": "mainline",
+      "branchId": "mainline",
+      "branchName": "原初世界·主线",
+      "eraId": "newfound-adventure",
+      "eraTitle": "第七星历·崭新的冒险（6.1～7.56）",
+      "title": "风把船带向哪里",
+      "introduction": "循着卡琉克斯的提示，冒险者和两位同伴落在了雪地里。想回石之家，他们得先向当地人问一问路。",
       "versionRange": "7.56",
       "eventIds": [
+        "ff14-400",
+        "ff14-401",
         "ff14-338"
       ],
       "keyEventIds": [
+        "ff14-401",
         "ff14-338"
       ],
       "summarySourceEventIds": [
-        "ff14-338"
+        "ff14-400",
+        "ff14-401"
       ],
-      "summary": "无影哈尔马鲁特预告了「大至日」。"
+      "summary": "循着卡琉克斯留下的线索，冒险者试着用埃托斯再次接通世界。 在无名浮岛上，三人结识了维斯纳。"
     },
     {
       "id": "shard-1--norvrandt-century--01",
@@ -1837,7 +2264,7 @@
       "branchId": "lore",
       "branchName": "设定百科",
       "eraId": "lore-historical-background",
-      "eraTitle": "历史背影",
+      "eraTitle": "历史背景",
       "title": "远征、王位与一份报告",
       "introduction": "加雷马帝国的东洲远征和乌尔达哈的王位之争分别有专文记述。卷末另附《欧米茄报告》。",
       "versionRange": "历史·背影",
@@ -1853,6 +2280,211 @@
         "ff14-l-025"
       ],
       "summary": "加雷马帝国东洲远征记 统一了北洲伊尔萨巴德大陆的加雷马帝国开始着手对东洲奥萨德次大陆的侵略，是在50年前。 角笛之争 第六星历1562年，作为发生了以银泪湖上空战为首的诸多历史重要事件的一年而被深刻铭记。"
+    },
+    {
+      "id": "lore--lore-first--01",
+      "rootBranchId": "lore",
+      "branchId": "lore",
+      "branchName": "设定百科",
+      "eraId": "lore-first",
+      "eraTitle": "诺弗兰特",
+      "title": "始源湖以南",
+      "introduction": "从水晶都出门，向南能一直走到被光吞噬的大地。沿途还有湖下的旧城、林中的遗址，以及一头记得老朋友的阿马罗。",
+      "versionRange": "设定 · 诺弗兰特",
+      "eventIds": [
+        "ff14-l-028",
+        "ff14-l-029",
+        "ff14-l-030",
+        "ff14-l-031",
+        "ff14-l-032",
+        "ff14-l-033",
+        "ff14-l-034",
+        "ff14-l-035",
+        "ff14-l-036",
+        "ff14-l-037",
+        "ff14-l-038",
+        "ff14-l-039"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-l-028",
+        "ff14-l-029"
+      ],
+      "summary": "始源湖边的紫色树林曾是菁灵族的圣地。 雷克兰德先有了塔，才有了城。"
+    },
+    {
+      "id": "lore--lore-star--01",
+      "rootBranchId": "lore",
+      "branchId": "lore",
+      "branchName": "设定百科",
+      "eraId": "lore-star",
+      "eraTitle": "从北洋到星海",
+      "title": "讲堂、车站和月海",
+      "introduction": "一边是能随意进去听课的公开讲堂，一边是连学生都无从得知的撤离计划。跟着萨雷安的学者，能一路追到月球。",
+      "versionRange": "设定 · 从北洋到星海",
+      "eventIds": [
+        "ff14-l-040",
+        "ff14-l-041",
+        "ff14-l-042",
+        "ff14-l-043",
+        "ff14-l-044",
+        "ff14-l-045",
+        "ff14-l-046",
+        "ff14-l-047",
+        "ff14-l-048",
+        "ff14-l-049",
+        "ff14-l-050",
+        "ff14-l-051"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-l-040",
+        "ff14-l-041"
+      ],
+      "summary": "住在北洋群岛的人本来只管自己的城邦叫萨雷安。 第六星历432年，所见大讲堂落成，魔法大学正式开课。"
+    },
+    {
+      "id": "lore--lore-tural--01",
+      "rootBranchId": "lore",
+      "branchId": "lore",
+      "branchName": "设定百科",
+      "eraId": "lore-tural",
+      "eraTitle": "图拉尔与第九世界",
+      "title": "从苍茫洋到永护塔",
+      "introduction": "艾欧泽亚人沿航线认识了图拉尔。后来，一座异国的高塔出现在荒野上，最上面那层楼竟还留在另一个世界。",
+      "versionRange": "设定 · 图拉尔与第九世界",
+      "eventIds": [
+        "ff14-l-052",
+        "ff14-l-053",
+        "ff14-l-054",
+        "ff14-l-055",
+        "ff14-l-056",
+        "ff14-l-057",
+        "ff14-l-058",
+        "ff14-l-059",
+        "ff14-l-060",
+        "ff14-l-061",
+        "ff14-l-062",
+        "ff14-l-063"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-l-052",
+        "ff14-l-053"
+      ],
+      "summary": "从利姆萨·罗敏萨出发，一路向西横渡苍茫洋，就到了图拉尔。 城里的窄路沿山坡拐来拐去，走到古鲁加加凯旋门前，尺度忽然大了起来。"
+    },
+    {
+      "id": "lore--lore-allies--01",
+      "rootBranchId": "lore",
+      "branchId": "lore",
+      "branchName": "设定百科",
+      "eraId": "lore-allies",
+      "eraTitle": "群龙与各族盟友",
+      "title": "龙眼与旧约",
+      "introduction": "一只龙眼能让失去双眼的兄弟活下来，也能替失散的姐姐重塑身体。云海里的莫古力还在修缮当年人和龙一起盖的房屋。",
+      "versionRange": "设定 · 群龙与各族盟友",
+      "eventIds": [
+        "ff14-l-064",
+        "ff14-l-065",
+        "ff14-l-066",
+        "ff14-l-067",
+        "ff14-l-068",
+        "ff14-l-069",
+        "ff14-l-070",
+        "ff14-l-071",
+        "ff14-l-072"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-l-064",
+        "ff14-l-065"
+      ],
+      "summary": "托尔丹一世和骑士们杀死天龙拉塔托斯克，分食了她的双眼。 希瓦与圣龙相爱，让人类和龙族有过一段相安无事的日子。"
+    },
+    {
+      "id": "lore--lore-daily--01",
+      "rootBranchId": "lore",
+      "branchId": "lore",
+      "branchName": "设定百科",
+      "eraId": "lore-daily",
+      "eraTitle": "文字与日常",
+      "title": "一星里有多远",
+      "introduction": "从一根大拇指的宽度，到船只横渡大海的距离。翻翻三城的报刊，也能读到卫月坠落前街头流传的消息。",
+      "versionRange": "设定 · 文字与日常",
+      "eventIds": [
+        "ff14-l-073",
+        "ff14-l-074",
+        "ff14-l-075",
+        "ff14-l-076",
+        "ff14-l-077",
+        "ff14-l-078",
+        "ff14-l-079"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-l-073",
+        "ff14-l-074"
+      ],
+      "summary": "想知道一头龙说的是「吃过了」还是「将要吃」，得留意它什么时候吸气。 「一星寸」最早比照的是人族士兵大拇指的宽度。"
+    },
+    {
+      "id": "lore--lore-scions--01",
+      "rootBranchId": "lore",
+      "branchId": "lore",
+      "branchName": "设定百科",
+      "eraId": "lore-scions",
+      "eraTitle": "拂晓的同伴",
+      "title": "沙之家里的人们",
+      "introduction": "拂晓血盟从乌尔达哈起家，一度把据点设在黄昏湾。搬去摩杜纳的那一天，有个人决定留在原地等一位老朋友。",
+      "versionRange": "设定 · 拂晓的同伴",
+      "eventIds": [
+        "ff14-l-080",
+        "ff14-l-081",
+        "ff14-l-082",
+        "ff14-l-083",
+        "ff14-l-084",
+        "ff14-l-085",
+        "ff14-l-086",
+        "ff14-l-087",
+        "ff14-l-088",
+        "ff14-l-089"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-l-080",
+        "ff14-l-081"
+      ],
+      "summary": "加尔提诺战役过了半年，失去路易索瓦的救世诗盟和敏菲利亚的十二迹调查会合在了一起。 敏菲利亚十七岁起就会看见别人的过去。"
+    },
+    {
+      "id": "lore--lore-companions--01",
+      "rootBranchId": "lore",
+      "branchId": "lore",
+      "branchName": "设定百科",
+      "eraId": "lore-companions",
+      "eraTitle": "重逢与告别",
+      "title": "在旅途中遇见他们",
+      "introduction": "在皇都为盟友举盾的骑士，放下姐姐名字的姑娘，追着龙眼的气息走进雪地的星龙。沿着他们的足迹，可以回到当初相遇的地方。",
+      "versionRange": "设定 · 重逢与告别",
+      "eventIds": [
+        "ff14-l-090",
+        "ff14-l-091",
+        "ff14-l-092",
+        "ff14-l-093",
+        "ff14-l-094",
+        "ff14-l-095",
+        "ff14-l-096",
+        "ff14-l-097",
+        "ff14-l-098",
+        "ff14-l-099"
+      ],
+      "keyEventIds": [],
+      "summarySourceEventIds": [
+        "ff14-l-090",
+        "ff14-l-091"
+      ],
+      "summary": "对走投无路的阿尔菲诺和光之战士来说，雪地里的巨龙首营地还有一位愿意开门的朋友。 伊塞勒相信自己召来的就是当年与圣龙相爱的希瓦。"
     }
   ]
 }

@@ -69,24 +69,25 @@ test('WH40K chapter filtering waits for composition and clearly recovers from no
   await page.goto('/.ats/wh40k-chronicle.html#wh-017');
   const input = page.getByRole('searchbox', { name: '筛选章节' });
   const chapters = page.locator('.wh-reader-rail-chapter:visible');
-  await expect(chapters).toHaveCount(31);
+  const count = require('../src/assets/data/wh40k-chapters.json').eras.flatMap(era => era.chapters).length;
+  await expect(chapters).toHaveCount(count);
   // Synthetic composition events test handler boundaries, not OS-level IME.
   await input.dispatchEvent('compositionstart');
   await input.fill('没有这一章');
-  await expect(chapters).toHaveCount(31);
+  await expect(chapters).toHaveCount(count);
   await input.dispatchEvent('compositionend');
   await expect(chapters).toHaveCount(0);
   await expect(page.getByRole('status')).toContainText('未找到匹配章节');
   await input.press('Escape');
   await expect(input).toHaveValue('');
-  await expect(chapters).toHaveCount(31);
+  await expect(chapters).toHaveCount(count);
   await expect(page.getByRole('dialog')).toBeVisible();
   await input.fill('星神的契约');
   await expect(chapters).toHaveCount(1);
   await expect(chapters).toHaveText('星神的契约');
   await page.getByRole('button', { name: '清空筛选' }).click();
   await expect(input).toBeFocused();
-  await expect(chapters).toHaveCount(31);
+  await expect(chapters).toHaveCount(count);
 });
 
 test('WH40K explicit record wins over an old chapter query and buttons turn chapters', async ({ page }) => {

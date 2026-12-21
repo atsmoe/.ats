@@ -35,14 +35,14 @@ test('chapter map covers every canonical WH40K record exactly once', () => {
   const { validateWh40kChapterMapping } = loadReaderModule();
   const validation = validateWh40kChapterMapping(projectedData(), mapping);
   assert.deepEqual(validation, {
-    sourceCount: 123,
-    mappedCount: 123,
+    sourceCount: 205,
+    mappedCount: 205,
     missing: [],
     unknown: [],
     duplicates: [],
   });
   assert.equal(mapping.eras.length, 11);
-  assert.equal(mapping.eras.flatMap(era => era.chapters).length, 31);
+  assert.equal(mapping.eras.flatMap(era => era.chapters).length, 48);
 });
 
 test('chapter archive preserves source order and separates anchors from contemporaries', () => {
@@ -58,7 +58,7 @@ test('chapter archive preserves source order and separates anchors from contempo
   assert.deepEqual(biotransference.contemporaries.map(event => event.id), [
     'wh-050', 'wh-052', 'wh-053', 'wh-055', 'wh-057',
   ]);
-  assert.equal(archive.chapters.flatMap(chapter => chapter.events).length, 123);
+  assert.equal(archive.chapters.flatMap(chapter => chapter.events).length, 205);
   assert.equal(archive.chapters.flatMap(chapter => chapter.unavailableEventIds).length, 0);
   assert.equal(archive.excludedIds.size, 7);
 });
@@ -67,7 +67,7 @@ test('cross-chapter order follows the era dossier sequence', () => {
   const { buildWh40kChapterArchive } = loadReaderModule();
   const archive = buildWh40kChapterArchive(projectedData(), mapping);
   const heresyIndex = archive.chapters.findIndex(chapter => chapter.id === 'heresy-to-siege');
-  assert.equal(archive.chapters[heresyIndex - 1].id, 'great-crusade-expands');
+  assert.equal(archive.chapters[heresyIndex - 1].id, 'imperium-secundus');
   assert.equal(archive.chapters[heresyIndex + 1].id, 'second-founding-to-m41');
   assert.equal(archive.eventToChapter.get('wh-013'), 'heresy-to-siege');
   assert.equal(archive.eventToChapter.get('wh-115'), 'armageddon');

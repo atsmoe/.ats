@@ -58,9 +58,10 @@ export function buildSearchRecords(worlds, stories = []) {
       const verification = worldId === 'wh40k'
         ? getWh40kVerificationState(record, excludedIds)
         : null;
+      const references = [...(record.sourceWorks || []), ...(record.prtsSources || []).map(source => source.text)];
       const fields = [
         ['标题', title], ['原记录标题', title !== record.title ? record.title : ''],
-        ['旧标题', record.previousTitle], ['正文', description],
+        ['旧标题', record.previousTitle], ['正文', description], ['剧情出处', [...new Set(references)].join(' · ')],
         ['时间', record.readingDate || record.dateDisplay], ['人物与地点', textValues([record.location, record.characters, record.tags]).join(' ')],
         ['结局条件', record.conditions], ['后续', record.aftermath],
         ['路线步骤', textValues(record.routeGuide).join(' ')],
@@ -73,7 +74,7 @@ export function buildSearchRecords(worlds, stories = []) {
         language: 'zh',
         content: textValues([
           record.title, description, record.readingDate || record.dateDisplay, record.location,
-          record.characters, record.tags, record.conditions, record.aftermath, record.routeGuide,
+          record.characters, record.tags, references, record.conditions, record.aftermath, record.routeGuide,
           context.name, section.title, data.world.name, record.previousTitle,
           ...(title !== record.title ? [title] : []),
           ...(guide ? [guide.story.title, guide.step.label, guide.step.summary, guide.step.dateNote] : []),
@@ -97,7 +98,7 @@ export function buildSearchRecords(worlds, stories = []) {
             dateNote: guide.step.dateNote || '',
           } : {}),
         },
-        filters: { world: [worldId] },
+        filters: { world: [worldId], heading: [title, record.previousTitle].filter(Boolean) },
       };
     }));
   });

@@ -219,11 +219,17 @@ test('Warhammer comparisons use shared record IDs and distinguish an empty inter
   const records = page.locator('.wh-common-records');
   await sides.last().selectOption('necrons');
   await expect(sides.first().locator('option[value="necrons"]')).toBeDisabled();
-  await expect(records.locator('a')).toHaveCount(2);
-  for (const id of ['wh-117', 'wh-120']) {
+  await expect(records.locator('a')).toHaveCount(8);
+  for (const id of ['wh-171', 'wh-174', 'wh-175', 'wh-180', 'wh-182', 'wh-205', 'wh-117', 'wh-120']) {
     await expect(records.locator(`a[href$="#${id}"]`)).toBeVisible();
   }
+  const picker = page.locator('.wh-concordance .wh-chapter-select');
+  await picker.selectOption('从第 101 圣所到达姆诺斯');
+  await expect(records.locator('a')).toHaveCount(3);
+  await expect(records.locator('a[href$="#wh-174"]')).toBeVisible();
   await sides.first().selectOption('chaos');
+  await expect(records.locator('a[href$="#wh-164"]')).toBeVisible();
+  await sides.last().selectOption('leagues-of-votann');
   await expect(records.locator('a')).toHaveCount(0);
   await expect(records).toContainText('未收录');
   await page.locator('[data-faction-filter="warp"]').click();
@@ -253,7 +259,8 @@ test('a dispatch links back to its source sector and can reveal folded contempor
   await expect(page.locator('#reader-wh-119')).toBeFocused();
   const links = page.locator('.wh-field-links a');
   await expect(links.filter({ hasText: '战区' })).toHaveAttribute('href', /zone=fourth-tyrannic-war#fourth-tyrannic-war$/);
-  await expect(links.filter({ hasText: '势力' })).toHaveCount(3);
+  expect(await links.filter({ hasText: '势力' }).evaluateAll(items => items.map(item => item.hash).sort()))
+    .toEqual(['#imperium', '#tyranids']);
   await page.goto('/.ats/wh40k-chronicle.html#wh-017');
   await expect(page.locator('#reader-wh-017')).toBeFocused();
   await expect(page.locator('#reader-wh-018')).toBeHidden();
@@ -298,7 +305,9 @@ test('all fourteen bearings fit, and the next documented world skips empty recor
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
   const advance = page.locator('.ff-known button');
-  for (const id of ['source', 'reflection-1', 'reflection-9', 'reflection-13']) {
+  await expect(page.locator('.ff-reflection-panel .ff-inference')).toHaveCount(7);
+  await expect(page.locator('.ff-reflection-panel .ff-quiet-record')).toHaveCount(2);
+  for (const id of ['source', ...[1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13].map(n => 'reflection-' + n)]) {
     await advance.click();
     await expect(page.locator('.ff-reflection-panel:visible')).toHaveAttribute('id', id);
   }

@@ -1,3 +1,8 @@
+/* Keep native anchors still while opening a campaign's history. */
+@media (scripting: none) {
+  html { scroll-behavior: auto; }
+}
+
 /* The roster and war room share a masthead, with their own working surfaces. */
 .world-wh40k .wh-catalog {
   --wh-mast: 13 9 10;
@@ -93,6 +98,8 @@
   gap: 8px;
   font: 1rem/1.85 var(--font-sans);
   text-transform: none;
+}
+.world-wh40k .wh-catalog.is-interactive :is(.wh-faction-detail, .wh-zone-source) {
   animation: wh-unseal var(--transition-slow);
 }
 @keyframes wh-unseal { from { transform: translateY(-6px); clip-path: inset(0 0 65%); } to { transform: none; clip-path: inset(0); } }
@@ -210,7 +217,11 @@
 .world-wh40k .wh-concordance { margin-top: 32px; }
 .world-wh40k .wh-concordance p { margin-top: 10px; color: var(--wh-muted); font-size: .92rem; line-height: 1.7; }
 .world-wh40k .wh-pair { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 6px; align-items: center; margin-block: 15px; }
-.world-wh40k .wh-pair select { min-width: 0; width: 100%; padding: 10px 6px; color: var(--wh-text); font: .91rem/1.5 var(--font-sans); background: var(--wh-ink); border: 1px solid var(--wh-line); min-height: 44px; cursor: pointer; }
+.world-wh40k :is(.wh-pair select, .wh-chapter-select) { min-width: 0; width: 100%; padding: 10px 6px; color: var(--wh-text); font: .91rem/1.5 var(--font-sans); background: var(--wh-ink); border: 1px solid var(--wh-line); min-height: 44px; cursor: pointer; }
+.world-wh40k .wh-record-links a[hidden] { display: none; }
+.world-wh40k .wh-chapter-select { margin-block: 6px; text-overflow: ellipsis; }
+.world-wh40k .wh-zone-history summary { color: var(--wh-brass-bright); padding-block: 12px; cursor: pointer; }
+.world-wh40k .wh-common-records { max-block-size: min(34svh, 24rem); overflow-y: auto; scrollbar-width: thin; }
 .world-wh40k .wh-common-records a { display: block; width: fit-content; padding-block: 9px; line-height: 1.65; animation: wh-unseal var(--transition-normal); }
 .world-wh40k .wh-faction-grid { border-top: 1px solid var(--wh-line); }
 .world-wh40k .wh-faction-trigger { padding: 18px 18px 18px 12px; grid-template-columns: 56px minmax(184px,.86fr) minmax(0,1.34fr) auto; }

@@ -432,7 +432,7 @@ body.ark-reader-open #nav {
 .world-arknights .ark-chronicle-directory [hidden] { display: none; }
 .world-arknights .ark-lookup {
   display: grid;
-  grid-template-columns: auto minmax(280px,1fr) auto auto auto;
+  grid-template-columns: auto minmax(190px,1fr) minmax(160px, 22%) minmax(125px, 16%) auto auto;
   gap: 12px 20px; align-items: center;
   padding: 18px 20px; margin-bottom: 16px; background: var(--ark-pane);
   border-block: 1px solid var(--ark-reader-rule);
@@ -446,6 +446,11 @@ body.ark-reader-open #nav {
   color: var(--porcelain); font: 1rem/1.6 var(--font-sans); border: 1px solid var(--ark-rule);
 }
 .world-arknights .ark-lookup input[type="search"] { padding-left: 42px; }
+.world-arknights .ark-lookup select { text-overflow: ellipsis; }
+.world-arknights .ark-work-link {
+  display: block; padding: 10px 0; min-height: 44px; color: var(--ark-route);
+  overflow-wrap: anywhere; text-underline-offset: .24em;
+}
 .world-arknights .ark-lookup input::placeholder { color: var(--ark-muted); }
 .world-arknights .ark-major-only { display: flex; align-items: center; gap: 10px; font-size: .95rem; min-height: 44px; cursor: pointer; }
 .world-arknights .ark-major-only input { width: 18px; height: 18px; accent-color: var(--ark-route); cursor: pointer; }
@@ -543,13 +548,13 @@ body.ark-reader-open #nav {
   .world-arknights.ark-chronicle-page .tl-cover p { max-width: none; margin: 8px 0; }
   .world-arknights .tl-cover-telemetry { margin-top: 0; }
   .world-arknights .ark-histogram button { height: 114px; }
-  .world-arknights .ark-lookup { grid-template-columns: minmax(0,1fr) auto auto auto; gap: 12px; }
+  .world-arknights .ark-lookup { grid-template-columns: minmax(0,1fr) minmax(145px, 24%) minmax(128px, 18%) auto auto; gap: 12px; }
   .world-arknights .ark-lookup h2 { grid-column: 1 / -1; }
   .world-arknights .ark-chapter-card { grid-template-columns: 50px 1.45fr 1fr; padding: 16px; gap: 5px 18px; }
 }
 @media (max-width: 850px) {
   .world-arknights .ark-lookup { grid-template-columns: 1fr auto auto; gap: 8px; }
-  .world-arknights .ark-record-search { grid-column: 1 / -1; }
+  .world-arknights .ark-record-search, .world-arknights .ark-work-select { grid-column: 1 / -1; }
   .world-arknights .ark-chapter-card { grid-template-columns: 44px 1fr; gap: 6px 12px; }
   .world-arknights .ark-chapter-card::before { grid-row: 1 / 3; font-size: 1.24rem; }
   .world-arknights .ark-chapter-representative,.world-arknights .ark-chapter-card-intro { grid-column: 1 / -1; grid-row: auto; margin-top: 6px; }
@@ -580,4 +585,8 @@ body.ark-reader-open #nav {
   .world-arknights .ark-event-track span { flex: 1; }
   .world-arknights .ark-event-track input { width: 46%; }
   .world-arknights .ark-event-track button { height: 36px; }
+}
+@media (max-width: 360px) {
+  .world-arknights .ark-lookup { grid-template-columns: minmax(0,1fr) auto; }
+  .world-arknights .ark-era-select { grid-column: 1 / -1; }
 }

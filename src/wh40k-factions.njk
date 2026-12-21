@@ -5,7 +5,7 @@ bodyClass: world-wh40k wh-factions-page
 pageType: wh40k-factions
 worldId: wh40k
 catalogArt: standards
-description: 九大势力的来历与参战记录。选定两个阵营，可查阅双方都参与过的战事。
+description: 九大势力的来历与战史。选定两个阵营，可查双方在哪里交过手，又在哪里并肩作战。
 cssFiles:
   - base.css
   - nav.css
@@ -30,19 +30,20 @@ cssFiles:
         {% endfor %}
       </div>
       <section class="wh-concordance" aria-labelledby="wh-pair-title">
-        <h2 class="wh-desk-label" id="wh-pair-title">共同战史 <small>COMPARE</small></h2>
-        <p>选定两个阵营，查找同时收录在双方档案中的战役。</p>
+        <h2 class="wh-desk-label" id="wh-pair-title">战史对照 <small>COMPARE</small></h2>
+        <p>选两个阵营，看看他们在哪里交过手，又在哪里并肩作战。</p>
         <div class="wh-pair">
           {% for side in ['甲', '乙'] %}
-          {% set sideNo = loop.index %}
+          {% set selectedId = 'imperium' if loop.first else 'necrons' %}
           <select aria-label="对照势力{{ side }}" data-compare-side>
             {% for faction in wh40kCatalog.factions %}
-            <option value="{{ faction.id }}"{% if loop.index == sideNo %} selected{% endif %}>{{ faction.name }}</option>
+            <option value="{{ faction.id }}"{% if faction.id == selectedId %} selected{% endif %}>{{ faction.name }}</option>
             {% endfor %}
           </select>
           {% if loop.first %}<span aria-hidden="true">×</span>{% endif %}
           {% endfor %}
         </div>
+        <select class="wh-chapter-select" aria-label="按章节筛选共同记录" hidden></select>
         <div class="wh-common-records" aria-live="polite" aria-atomic="true"></div>
       </section>
     </aside>
@@ -63,9 +64,10 @@ cssFiles:
           {% for zone in faction.zones %}<a href="./wh40k-war-zones.html?zone={{ zone.id }}#{{ zone.id }}">{{ zone.name }} ↗</a>{% endfor %}
         </nav>
         {% endif %}
+        <select class="wh-chapter-select" aria-label="按章节筛选{{ faction.name }}记录" hidden></select>
         <div class="wh-record-links" aria-label="{{ faction.name }}编年关联">
           {% for record in faction.records %}
-          <a data-record="{{ record.id }}" href="./wh40k-chronicle.html#{{ record.id }}"><span>{{ record.dateDisplay }}</span><strong>{{ record.title }}</strong><i>→</i></a>
+          <a data-record="{{ record.id }}" data-chapter="{{ record.chapter }}" href="./wh40k-chronicle.html#{{ record.id }}"><span>{{ record.dateDisplay }}</span><strong>{{ record.title }}</strong><i>→</i></a>
           {% endfor %}
         </div>
         {% for source in faction.sources %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">来源 / {{ source.title }} ↗</a>{% endfor %}
@@ -75,7 +77,7 @@ cssFiles:
   </div>
 
   </div>
-  <footer class="wh-catalog-note"><strong>收录说明</strong><p>这里只列出两边都有记载的战事。结果为空时，两军仍有可能在其他战场交过手。</p></footer>
+  <footer class="wh-catalog-note"><strong>收录说明</strong><p>两份档案中出现同一条记录才会列在这里。共同见载的双方可能交战、结盟，或先后抵达同一地点。空白表示本站尚未收录相关事件。</p></footer>
 </article>
 <noscript><style>.wh-roster{display:block!important}.wh-filter-bar,.wh-faction-trigger i{display:none!important}.world-wh40k .wh-faction-detail[hidden]{display:block!important}</style></noscript>
 {% endblock %}

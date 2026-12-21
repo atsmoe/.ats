@@ -136,7 +136,7 @@ test('published faction and war-zone indexes match canonical record IDs and orde
     cards.forEach(([, id, count, contents], index) => {
       const refs = [...contents.matchAll(/href="\.\/wh40k-chronicle\.html#([^"]+)"/g)];
       assert.equal(Number(count), items[index].records.length, id);
-      assert.deepEqual(refs.map(ref => ref[1]), items[index].records.map(record => record.id), id);
+      assert.deepEqual(refs.map(ref => ref[1]), [...items[index].records, ...items[index].history].map(record => record.id), id);
     });
   }
 });

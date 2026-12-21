@@ -82,7 +82,7 @@ test('Terra chapter guide and corrected month ranges reach the reader and saved 
     '罗德岛在荒地上遇到天灾。在博士指挥下,罗德岛平安驶过天灾区',
     '博士特别批准新干员艾雅法拉加入行动部门',
   ]);
-  await expect(page.locator('.ark-reader-chapter-head h2').first()).toHaveText('一台机器的名字');
+  await expect(page.locator('.ark-reader-chapter-head h2').first()).toHaveText('石棺之外');
   await expect(page.locator('#evt-126 .ark-reader-record-description')).toHaveCount(0);
   await page.locator('#ark-reader .reader-tools > summary').click();
   await page.getByRole('button', { name: '收藏当前记录', exact: true }).click();
@@ -95,15 +95,17 @@ test('Terra chapter guide and corrected month ranges reach the reader and saved 
   await expect(bookmark).toContainText(copy['evt-543'].readingDate);
 });
 
-test('the Black Rose outline points to its three independent accounts and back', async ({ page }) => {
+test('Black Rose presents the two timelines and preserves the link back from the memoir', async ({ page }) => {
   await page.goto('/.ats/ff14-chronicle.html#ff14-l-022');
-  const outline = page.locator('#ff14-l-022');
-  await expect(outline.locator('.ff-reader-prose > p')).toContainText('站方导读');
-  await expect(outline.locator('[data-reader-target]')).toHaveCount(3);
-  await outline.locator('[data-reader-target="ff14-a-029"]').click();
+  const blackRose = page.locator('#ff14-l-022');
+  await expect(blackRose.locator('.ff-reader-prose > p')).toHaveCount(3);
+  await expect(blackRose.locator('.ff-reader-prose')).toContainText(/第八灵灾.*芝诺斯/s);
+  await expect(blackRose.locator('[data-reader-target]')).toHaveCount(5);
+  await blackRose.locator('[data-reader-target="ff14-a-029"]').click();
   await expect(page.locator('#ff14-a-029 h3')).toHaveText('第八灵灾叙事录');
   await page.goBack();
-  await expect(outline).toBeInViewport();
+  await expect(blackRose).toBeFocused();
+  await expect(blackRose).toBeInViewport();
   await expect(page).toHaveURL(/#ff14-l-022$/);
 });
 
@@ -155,6 +157,9 @@ test('pasted titles keep their punctuation and lead to the original record', asy
     const hit = page.locator(`.search-result:has(.search-result-link[href$="#${id}"])`);
     await expect(hit.locator('.search-match-location')).toContainText('旧标题');
     await expect(hit.locator('.search-excerpt')).toContainText(title);
+    if (id === 'ff14-326' || id === 'wh-111' || id === 'wh-010') {
+      await expect(page.locator('.search-result-link').first()).toHaveAttribute('href', new RegExp('#' + id + '$'));
+    }
   }
   await query.fill(previous['ff14-336']);
   await query.press('Enter');
@@ -178,7 +183,10 @@ test('the earlier title finds both parts of the Dawntrail finale and opens part 
   await query.fill('向天之路');
   await query.press('Enter');
   const results = page.locator('.search-result-link');
-  await expect(results).toHaveCount(2);
+  await expect(results).toHaveCount(5);
+  expect(await results.evaluateAll(links => links.map(link => link.hash).sort())).toEqual([
+    '#ff14-337', '#ff14-338', '#ff14-399', '#ff14-400', '#ff14-401',
+  ]);
   await expect(page.locator('#search-status')).toContainText('向天之路 → 天际的行路');
   await expect(results.filter({ hasText: '天际的行路·第一部' })).toHaveCount(1);
   await page.locator('.search-result-link[href$="#ff14-338"]').click();

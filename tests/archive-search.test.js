@@ -10,6 +10,7 @@ const read = relative => JSON.parse(fs.readFileSync(path.join(ROOT, relative), '
 const worlds = SEARCH_WORLD_IDS.map(id => read(`dist/data/${id}.json`));
 const records = buildSearchRecords(worlds);
 const stories = require('../src/_data/arknightsStories.json');
+const previous = require('../src/editorial/previous-titles.json');
 
 test('story text enriches its original search records without duplicate results or archive edits', () => {
   const before = JSON.stringify([worlds, stories]);
@@ -39,10 +40,11 @@ test('story text enriches its original search records without duplicate results 
 });
 
 test('a copied earlier heading finds the same record and the current title', () => {
-  const previous = require('../src/editorial/previous-titles.json');
   const { terms } = require('../src/js/modules/terra-search.cjs');
   for (const [id, title] of Object.entries(previous)) {
-    const matches = records.filter(row => row.content.includes(title));
+    // Terms such as 大远征 and 其他 can also appear in unrelated articles.
+    const matches = records.filter(row => row.content.includes(title) &&
+      JSON.parse(row.meta.matchFields).some(([key, value]) => key === '旧标题' && value === title));
     assert.deepEqual(matches.map(row => row.meta.recordId), [id], title);
     const { meta } = matches[0];
     assert.notEqual(meta.title, title);
@@ -52,6 +54,8 @@ test('a copied earlier heading finds the same record and the current title', () 
       assert.ok(terms(entry).includes(title.normalize('NFKC')), id);
     }
   }
+  const ending = records.filter(row => row.content.includes('终途的终点'));
+  assert.deepEqual(ending.map(row => row.meta.recordId).sort(), ['ff14-028', 'ff14-331']);
 });
 
 test('story search rejects ambiguous, unsafe and non-Arknights references', () => {
@@ -73,7 +77,11 @@ test('search covers every canonical record exactly once without mutating archive
   assert.deepEqual(projected.map(record => record.meta.recordId).sort(), Object.keys(read('dist/data/event-index.json')).sort());
   assert.equal(new Set(projected.map(record => record.url)).size, projected.length);
   for (const record of projected) {
-    assert.deepEqual(record.filters, { world: [record.meta.worldId] });
+    const old = previous[record.meta.recordId];
+    assert.deepEqual(record.filters, {
+      world: [record.meta.worldId],
+      heading: old ? [record.meta.title, old] : [record.meta.title],
+    });
     assert.equal(record.language, 'zh');
     assert.ok(record.content.includes(record.meta.title));
     assert.ok(record.meta.context);

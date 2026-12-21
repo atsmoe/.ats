@@ -116,6 +116,7 @@ export function initArchiveSearch(root) {
   const status = root.querySelector('#search-status');
   const retry = root.querySelector('.search-retry');
   const discover = root.querySelector('.search-discover');
+  const indexLink = root.querySelector('.search-index');
   const examples = [...discover.querySelectorAll('[data-search-scope]')];
 
   function showExamples(world) {
@@ -245,6 +246,8 @@ export function initArchiveSearch(root) {
     typingSession = mode === 'typing';
     clear.hidden = !input.value;
     const hint = showExamples(state.world);
+    indexLink.hidden = state.world !== 'ff14';
+    indexLink.href = './ff14-index.html' + (state.query ? '?q=' + encodeURIComponent(state.query) : '');
     discover.hidden = Boolean(state.query);
     if (!state.query) {
       status.textContent = hint;
@@ -262,7 +265,18 @@ export function initArchiveSearch(root) {
       })));
       if (token !== sequence) return;
       const matches = responses.slice(1).map(response => new Set(response.results.map(result => result.id)));
-      results = (responses[0]?.results || []).filter(result => matches.every(ids => ids.has(result.id)));
+      const hits = (responses[0]?.results || []).filter(result => matches.every(ids => ids.has(result.id)));
+      if (hits.length > 1) {
+        // A filter returns IDs without downloading every article's text.
+        // Rank only the hits already in this world and keyword intersection.
+        const exact = await withTimeout(api.search(null, { filters: { heading: state.query } })).catch(() => null);
+        if (token !== sequence) return;
+        if (exact?.results.length) {
+          const ids = new Set(exact.results.map(result => result.id));
+          hits.sort((a, b) => Number(ids.has(b.id)) - Number(ids.has(a.id)));
+        }
+      }
+      results = hits;
       if (!results.length) {
         const suggestion = state.world === 'all'
           ? '试试更短的名字，或去掉一个关键词。'

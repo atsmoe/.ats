@@ -300,6 +300,12 @@ export async function initArknightsChronicle() {
     if (sources.length) {
       const sourceSection = element('section', 'ark-reader-context-section');
       sourceSection.append(element('h3', '', '来源'));
+      for (const title of record.sourceWorks || []) {
+        const link = element('a', 'ark-work-link', title + ' →');
+        link.href = './arknights-chronicle.html?work=' + encodeURIComponent(title);
+        link.setAttribute('aria-label', '查看「' + title + '」的全部记录');
+        sourceSection.append(link);
+      }
       const list = element('ul', 'ark-reader-source-list');
       sources.forEach(source => list.append(renderSource(source)));
       sourceSection.append(list);

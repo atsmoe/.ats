@@ -27,7 +27,7 @@ cssFiles:
     <div class="tl-cover-inner">
       <a class="tl-cover-back" href="./arknights.html">← 泰拉大陆</a>
       <h1>主世界线</h1>
-      <p>按泰拉历排列。输入人名或地名可以缩小范围，展开「同期记录」可查看同一时期的其他事件。</p>
+      <p>选一章主线或一篇活动，按泰拉历重读。展开「同期记录」，还能看到同一时期别处发生的事。</p>
       <a class="ark-story-launch" href="./arknights-stories.html">查看故事卷宗 {{ icon('arrow', 18) }}</a>
     </div>
     <div class="tl-cover-telemetry" hidden>
@@ -49,8 +49,18 @@ cssFiles:
       <h2 id="ark-directory-title">章节目录</h2>
       <label class="ark-record-search">
         {{ icon('search', 18) }}
-        <input type="search" id="ark-lookup" placeholder="搜事件、人物、地点、日期或编号" aria-label="搜索泰拉主线记录" maxlength="120" autocomplete="off">
+        <input type="search" id="ark-lookup" placeholder="搜剧情、人物、地点或关卡" aria-label="搜索泰拉主线记录" maxlength="120" autocomplete="off">
       </label>
+      <select class="ark-work-select" aria-label="按剧情或出处筛选">
+        <option value="">全部剧情与出处</option>
+        {% for label, entries in arknightsChronicle.works %}
+        <optgroup label="{{ label }}">
+          {% for name, ids in entries %}
+          <option value="{{ name | escape }}">{{ name | escape }} · {{ ids.length }} 条</option>
+          {% endfor %}
+        </optgroup>
+        {% endfor %}
+      </select>
       <select class="ark-era-select" aria-label="选择时代">
         <option value="">全部时代</option>
         {% for era in arknightsChronicle.eras %}<option value="{{ loop.index }}">{{ era.title }}</option>{% endfor %}
@@ -84,6 +94,7 @@ cssFiles:
         <time>{{ readingCopy[record.id].readingDate or record.dateDisplay }}</time>
         <h4>{{ readingCopy[record.id].readingTitle or record.title }}</h4>
         {% if readingCopy[record.id].readingNote %}<p>{{ readingCopy[record.id].readingNote }}</p>{% endif %}
+        <p>{{ readingCopy[record.id].sourceWorks | join(" / ") }}{% if record.tags and "联动剧情" in record.tags %} · {{ record.tags | join(" · ") }}{% endif %}</p>
         <p data-arknights-description>{{ record.description }}</p>
         {% if record.sources and record.sources.length %}
         <footer>

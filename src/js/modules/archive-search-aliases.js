@@ -12,6 +12,10 @@ export const SEARCH_ALIASES = Object.freeze({
   '黑流肉鸽': '沉沦者的黑流树海',
   '向天之路': '天际的行路',
   '明日的约定': '明日的路标',
+  '小红猫': '古·拉哈·提亚',
+  '古拉哈提亚': '古·拉哈·提亚',
+  '雅修特拉': '雅·修特拉',
+  '安慕艾兰': '安穆·艾兰',
   'ff14': '最终幻想XIV',
   'ffxiv': '最终幻想XIV',
 });
@@ -73,7 +77,8 @@ export function recordMatch(serializedFields, query) {
   } else {
     const body = fields.find(([key]) => key === '正文')?.[1];
     if (body && hits.length) {
-      const [key, text] = hits[0];
+      // The old heading can also be the first words of the new one.
+      const [key, text] = hits.find(([label, value]) => label === '旧标题' && value === query) || hits[0];
       const prefix = key === '标题' && !fields.some(([name]) => name === '结局条件') ? '' : text + ' · ';
       excerpt = prefix + passage(body, terms);
     }

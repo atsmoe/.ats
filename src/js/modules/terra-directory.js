@@ -13,7 +13,8 @@ export function initTerraDirectory(directory, eras, chapters, titleFor, signal) 
   const chart = document.querySelector('.tl-cover-telemetry');
   const lookup = directory.querySelector('.ark-lookup');
   const field = document.getElementById('ark-lookup');
-  const period = lookup.querySelector('select');
+  const period = lookup.querySelector('.ark-era-select');
+  const work = lookup.querySelector('.ark-work-select');
   const major = lookup.querySelector('input[type=checkbox]');
   const count = lookup.querySelector('.ark-count');
   const clear = lookup.querySelector('.ark-clear');
@@ -30,6 +31,8 @@ export function initTerraDirectory(directory, eras, chapters, titleFor, signal) 
   const index = [...chapterList.children];
   const query = new URLSearchParams(location.search);
   field.value = (query.get('q') || '').slice(0, field.maxLength);
+  work.value = query.get('work') || '';
+  if (!work.value) work.value = '';
   period.value = query.get('era') || '';
   if (!period.value) period.value = '';
   major.checked = query.get('major') === '1';
@@ -43,7 +46,7 @@ export function initTerraDirectory(directory, eras, chapters, titleFor, signal) 
       link.href = '#' + record.id;
       link.dataset.arkReaderTarget = record.id;
       link.append(entry('time', record.dateDisplay || '时间待确认'), entry('strong', titleFor(record)),
-        entry('span', record.location || record.characters?.slice(0, 2).join('、') || ''), entry('small', record.id));
+        entry('span', record.location || record.characters?.slice(0, 2).join('、') || record.sourceWorks?.[0] || ''), entry('small', record.id));
       fragment.append(link);
     }
     const first = fragment.firstElementChild;
@@ -57,7 +60,7 @@ export function initTerraDirectory(directory, eras, chapters, titleFor, signal) 
   function update() {
     const words = normalize(field.value).split(/\s+/).filter(Boolean);
     const era = period.value ? eras[Number(period.value) - 1]?.title : '';
-    const searching = words.length > 0 || major.checked;
+    const searching = words.length > 0 || major.checked || Boolean(work.value);
     for (const bar of bars) bar.setAttribute('aria-pressed', String(bar.dataset.arkEra === period.value));
     const selected = bars[Number(period.value) - 1];
     if (selected) {
@@ -69,6 +72,7 @@ export function initTerraDirectory(directory, eras, chapters, titleFor, signal) 
       }
     }
     results = rows.filter(row => (!era || row.era === era)
+      && (!work.value || row.record.sourceWorks?.includes(work.value))
       && (!major.checked || isMajorArknightsEvent(row.record))
       && words.every(word => row.terms.includes(word)));
     let chapterCount = 0;
@@ -88,7 +92,7 @@ export function initTerraDirectory(directory, eras, chapters, titleFor, signal) 
     if (searching) appendPage();
     clear.disabled = !searching && !era;
     const url = new URL(location.href);
-    for (const [key, value] of [['q', field.value.trim()], ['era', period.value], ['major', major.checked ? '1' : '']]) {
+    for (const [key, value] of [['q', field.value.trim()], ['work', work.value], ['era', period.value], ['major', major.checked ? '1' : '']]) {
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
@@ -103,6 +107,7 @@ export function initTerraDirectory(directory, eras, chapters, titleFor, signal) 
       update();
     }, { signal });
   }
+  work.addEventListener('change', update, { signal });
   period.addEventListener('change', update, { signal });
   major.addEventListener('change', update, { signal });
   field.addEventListener('compositionend', update, { signal });
@@ -111,7 +116,7 @@ export function initTerraDirectory(directory, eras, chapters, titleFor, signal) 
     if (event.key === 'Enter' && !event.isComposing) matches.firstElementChild?.focus();
   }, { signal });
   clear.addEventListener('click', () => {
-    period.value = field.value = '';
+    work.value = period.value = field.value = '';
     major.checked = false;
     update();
     field.focus({ preventScroll: true });
@@ -119,7 +124,7 @@ export function initTerraDirectory(directory, eras, chapters, titleFor, signal) 
   more.addEventListener('click', () => appendPage()?.focus(), { signal });
   lookup.hidden = chart.hidden = false;
   update();
-  if (field.value && !location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+  if ((field.value || work.value) && !location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
     directory.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 }

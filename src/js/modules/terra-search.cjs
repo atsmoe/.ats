@@ -6,7 +6,8 @@ function normalize(value) {
 function terms(record, readingTitle = record.readingTitle) {
   return normalize([
     record.id, readingTitle, record.previousTitle, record.title, record.readingDate || record.dateDisplay, record.location,
-    ...(record.characters || []),
+    record.description, ...(record.characters || []), ...(record.tags || []), ...(record.sourceWorks || []),
+    ...(record.prtsSources || []).map(source => source.text),
   ].join(' '));
 }
 

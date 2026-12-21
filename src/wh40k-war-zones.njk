@@ -77,6 +77,16 @@ cssFiles:
           {% endif %}
           {% for source in zone.sources %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">官方战区记录 / {{ source.title }} ↗</a>{% endfor %}
           {% for record in zone.records %}<a href="./wh40k-chronicle.html#{{ record.id }}">查阅纪年 / {{ record.title }} →</a>{% endfor %}
+          {% if zone.history.length %}
+          <details class="wh-zone-history">
+            <summary>战事前情 · {{ zone.history | length }} 条</summary>
+            <div class="wh-record-links">
+              {% for record in zone.history %}
+              <a href="./wh40k-chronicle.html#{{ record.id }}"><span>{{ record.dateDisplay }}</span><strong>{{ record.title }}</strong><i>→</i></a>
+              {% endfor %}
+            </div>
+          </details>
+          {% endif %}
           <a class="wh-return-map" href="#war-map">↑ 返回星图</a>
         </div>
       </article>

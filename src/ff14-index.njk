@@ -1,0 +1,88 @@
+---
+permalink: ./ff14-index.html
+title: 最终幻想 XIV · 星海索引
+description: 按名字、地点、族群或旧称查找星海编年里的故事、秘话和设定。另列最终幻想 XIV 中文维基的相关题名。
+bodyClass: world-ff14 ff-index-page
+pageType: ff14-index
+worldId: ff14
+catalogArt: prism
+cssFiles:
+  - base.css
+  - nav.css
+  - worlds.css
+  - ff14-world.css
+  - responsive.css
+  - ff14-index.css
+---
+{% extends "base.njk" %}
+
+{% block content %}
+<article class="ff-index" aria-labelledby="ff-index-title">
+  <div class="frame">
+    <nav class="ff-index-nav" aria-label="星海导航">
+      <a href="./ff14.html">← 水晶星海</a>
+      <a href="./ff14-chronicle.html">阅读编年 →</a>
+    </nav>
+    <header class="ff-index-head">
+      <div>
+        <span>FINAL FANTASY XIV　/　INDEX</span>
+        <h1 id="ff-index-title">星海索引</h1>
+        <p>用人名、地名或旧称，找一段记得的故事。</p>
+      </div>
+      <dl>
+        <div><dt>题名</dt><dd>{{ ff14Index.count }}</dd></div>
+        <div><dt>站内可读</dt><dd>{{ ff14Index.linked }}</dd></div>
+      </dl>
+    </header>
+    <form id="ff-lookup" role="search" aria-label="查星海索引" hidden>
+      <div class="ff-index-query">
+        <label for="ff-lookup-q">查找</label>
+        <input id="ff-lookup-q" type="search" autocomplete="off" spellcheck="false" name="q" maxlength="96"
+          placeholder="人名、别称或地名" aria-describedby="ff-index-note" enterkeyhint="search">
+        <button type="reset">清除</button>
+      </div>
+      <div class="ff-index-filters">
+        <fieldset>
+          <legend class="sr-only">类别</legend>
+          <label><input type="radio" name="category" value="" checked><span>全部</span></label>
+          {% for category in ff14Index.categories %}
+          <label><input type="radio" name="category" value="{{ category.name }}"><span>{{ category.name }}</span></label>
+          {% endfor %}
+        </fieldset>
+        <label class="ff-index-local"><input type="checkbox" name="local" value="1">只看站内可读</label>
+      </div>
+    </form>
+    <noscript><nav class="ff-index-skip" aria-label="直达类别">{% for category in ff14Index.categories %}<a href="#ff-category-{{ loop.index }}">{{ category.name }}</a>{% endfor %}</nav></noscript>
+    <p class="ff-index-note" id="ff-index-note">点「专篇」「相关编年」或「文中提及」读站内文章。「维基」通往外站。题名含剧透。</p>
+    <div class="ff-index-summary">
+      <p id="ff-index-status" role="status" aria-atomic="true">共 {{ ff14Index.count }} 个题名</p>
+      <a id="ff-index-fulltext" href="./search.html?world=ff14">检索编年全文 →</a>
+    </div>
+    {% for category in ff14Index.categories %}
+    <section class="ff-index-shelf" aria-labelledby="ff-category-{{ loop.index }}">
+      <h2 id="ff-category-{{ loop.index }}">{{ category.name }} <small>{{ category.count }}</small></h2>
+      <div class="ff-index-groups">
+        {% for group in category.sections %}
+        <details{% if loop.first and category.name == '人物与组织' %} open{% endif %}>
+          <summary>{{ group.title }} <small>{{ group.entries.length }}</small></summary>
+          <ul>
+            {% for entry in group.entries %}
+            <li{% if entry.aliases %} data-aliases="{{ entry.aliases | escape }}"{% endif %}>
+              {% if entry.recordId %}<a class="ff-index-read" href="./ff14-chronicle.html#{{ entry.recordId }}"><strong>{{ entry.name | escape }}</strong><span>{{ entry.kind }} →</span></a>
+              {% else %}<strong>{{ entry.name | escape }}</strong>{% endif %}
+              <a href="{{ entry.wiki | escape }}" target="_blank" rel="noopener noreferrer" aria-label="在中文维基查看{{ entry.name | escape }}">维基 ↗</a>
+            </li>
+            {% endfor %}
+          </ul>
+        </details>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+    <footer class="ff-index-end">
+      <p>题名据<a href="https://ff14.huijiwiki.com/wiki/首页" target="_blank" rel="noopener noreferrer">最终幻想 XIV 中文维基 ↗</a>整理。维基页面有时需要浏览器验证。</p>
+      <a href="#ff-index-title">回到索引 ↑</a>
+    </footer>
+  </div>
+</article>
+{% endblock %}

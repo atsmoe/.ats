@@ -29,14 +29,14 @@ for (const id of ['evt-543', 'evt-544', 'evt-545', 'evt-548', 'evt-549']) {
     readingNote: '原记录把月份区间写成了年份。此处按泰拉历 1097 年年表校订。',
   };
 }
-// The imported 黑玫瑰 entry is an outline. Link to the three existing accounts
-// separately from any original cross-references.
-copy['ff14-l-022'] = {
-  readingIntro: '站方导读　加雷马帝国的秘密武器「黑玫瑰」能让生命体内的以太停止循环。原条目只剩目录。有关武器的调查、战场后果和来自异界的警告，分见下方三篇记录。',
-  furtherReading: [
-    { eventId: 'ff14-a-028', label: '调查经过 · 黑历史的欺瞒' },
-    { eventId: 'ff14-a-029', label: '战场记录 · 第八灵灾叙事录' },
-    { eventId: 'ff14-s1-011', label: '事前警告 · 来自异界的召唤' },
-  ],
-};
+// A single event can be told in several chapters, archives or stage scripts.
+const works = require('../editorial/arknights-works.json');
+for (const group of Object.values(works)) {
+  for (const [name, ids] of Object.entries(group)) {
+    for (const id of ids) {
+      const entry = copy[id] ||= {};
+      (entry.sourceWorks ||= []).push(name);
+    }
+  }
+}
 module.exports = copy;

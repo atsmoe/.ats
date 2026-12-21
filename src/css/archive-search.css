@@ -223,6 +223,15 @@
   overflow-wrap: anywhere;
 }
 
+.search-index:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-inline-start: auto;
+  color: var(--gold);
+  text-underline-offset: .24em;
+}
+
 .search-retry {
   border: 1px solid var(--search-line);
   border-radius: var(--radius-sm);

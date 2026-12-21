@@ -346,8 +346,10 @@ export async function initFf14Reader({ timelineData }) {
     history[`${mode}State`](nextState, '', `${url.pathname}${url.search}${url.hash}`);
   }
 
-  function snapshot() {
-    return activeEventId ? { rootBranchId: activeRootId, eventId: activeEventId } : null;
+  function snapshot(link) {
+    // Scrolling a long article's final link into view can activate its neighbour.
+    const eventId = link.closest('.ff-reader-event')?.dataset.eventId || activeEventId;
+    return eventId ? { rootBranchId: activeRootId, eventId } : null;
   }
 
   function saveProgress(rootId = activeRootId, eventId = activeEventId) {
@@ -647,9 +649,9 @@ export async function initFf14Reader({ timelineData }) {
     }
     const crossRef = event.target.closest('[data-reader-target]');
     if (!crossRef) return;
-    const origin = snapshot();
+    const origin = snapshot(crossRef);
     const crossState = createCrossWorldHistoryState(origin, history.state || {});
-    if (origin) history.replaceState(crossState.originEntry, '', location.href);
+    if (origin) updateUrl(origin.eventId, 'replace', crossState.originEntry);
     const target = crossRef.dataset.readerTarget;
     updateUrl(target, 'push', crossState.targetEntry);
     returnBar.hidden = !origin;

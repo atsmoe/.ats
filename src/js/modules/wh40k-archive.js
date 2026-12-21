@@ -16,7 +16,7 @@ function validateCatalog(items, label, recordsById) {
     if (ids.has(item.id)) throw new Error(`Duplicate ${label.toLowerCase()} ID "${item.id}"`);
     ids.add(item.id);
 
-    for (const recordId of item.recordIds || []) {
+    for (const recordId of [...(item.recordIds || []), ...(item.historyRecordIds || [])]) {
       if (!recordsById[recordId]) {
         throw new Error(`${label} "${item.id}" references unknown record "${recordId}"`);
       }
@@ -29,6 +29,7 @@ function projectCatalogItem(item, recordsById) {
     ...item,
     recordIds: [...(item.recordIds || [])],
     records: (item.recordIds || []).map(recordId => recordsById[recordId]),
+    history: (item.historyRecordIds || []).map(recordId => recordsById[recordId]),
   };
 }
 

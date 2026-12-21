@@ -34,6 +34,10 @@ async function startPage() {
     const { initArknightsEntry } = await import('./arknights-entry.js');
     return initArknightsEntry();
   }
+  if (pageType === 'ff14-index') {
+    const { initFf14Index } = await import('./ff14-index.js');
+    return initFf14Index();
+  }
   if (worldId === 'ff14') {
     const { initFf14Entry } = await import('./ff14-entry.js');
     return initFf14Entry();

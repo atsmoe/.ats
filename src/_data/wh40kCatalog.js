@@ -1,6 +1,10 @@
 const fs = require('fs');
 const path = require('path');
 
+const chapterTitles = new Map(require('../assets/data/wh40k-chapters.json').eras.flatMap(era =>
+  era.chapters.flatMap(chapter => chapter.eventIds.map(id => [id, chapter.title]))
+));
+
 function collectBranchRecords(branch, records) {
   for (const era of branch.eras || []) {
     for (const record of era.events || []) records.set(record.id, record);
@@ -16,6 +20,7 @@ function resolveRecords(recordIds, records) {
     return {
       id: record.id,
       title: record.title,
+      chapter: chapterTitles.get(record.id),
       dateDisplay: record.dateDisplay || '',
     };
   });
@@ -75,6 +80,7 @@ module.exports = function () {
       ...zone,
       factions: associations(zone, source.archive.factionFamilies),
       records: resolveRecords(zone.recordIds, records),
+      history: resolveRecords(zone.historyRecordIds, records),
     })),
   };
 };

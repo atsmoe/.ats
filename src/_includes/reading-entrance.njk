@@ -13,5 +13,5 @@
     <p>{{ entrance.scope }}</p>
     <ul>{% for gap in entrance.gaps %}<li>{{ gap }}</li>{% endfor %}</ul>
   </details>
-  <div class="reading-highlights"><span>{{ entrance.more }}</span>{% for item in entrance.highlights %}<a href="{{ item.href }}">{{ item.text }} →</a>{% endfor %}{% if worldId == 'ff14' %}<a href="#ff-archive-boundary">查看版本范围 →</a>{% endif %}</div>
+  <div class="reading-highlights"><span>{{ entrance.more }}</span>{% for item in entrance.highlights %}<a href="{{ item.href }}">{{ item.text }} →</a>{% endfor %}{% if worldId == 'ff14' %}<a href="./search.html?world=ff14">检索正文 →</a><a href="#ff-archive-boundary">查看版本范围 →</a>{% endif %}</div>
 </section>

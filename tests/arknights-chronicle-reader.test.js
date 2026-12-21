@@ -31,7 +31,7 @@ function mainlineEras() {
     .find(branch => branch.id === 'mainline').eras;
 }
 
-test('deterministic chapter grouping preserves all 876 records once and in source order', () => {
+test('deterministic chapter grouping preserves all Terra records once and in source order', () => {
   const { buildArknightsChapters } = loadModel();
   const eras = mainlineEras();
   const sourceRecords = eras.flatMap(era => era.events);
@@ -39,14 +39,38 @@ test('deterministic chapter grouping preserves all 876 records once and in sourc
   const second = buildArknightsChapters(eras);
   const groupedRecords = first.chapters.flatMap(chapter => chapter.entries.flatMap(entry => entry.records));
 
-  assert.equal(first.chapters.length, 45);
-  assert.equal(groupedRecords.length, 876);
-  assert.equal(new Set(groupedRecords.map(record => record.id)).size, 876);
+  assert.equal(first.chapters.length, 47);
+  assert.equal(groupedRecords.length, 922);
+  assert.equal(new Set(groupedRecords.map(record => record.id)).size, sourceRecords.length);
   assert.deepEqual(groupedRecords.map(record => record.id), sourceRecords.map(record => record.id));
   assert.deepEqual(
     first.chapters.map(chapter => ({ id: chapter.id, ids: chapter.records.map(record => record.id) })),
     second.chapters.map(chapter => ({ id: chapter.id, ids: chapter.records.map(record => record.id) })),
   );
+});
+
+test('each Terra record has a source and belongs to a traceable work', () => {
+  const { works } = require('../src/_data/arknightsChronicle')();
+  const copy = require('../src/_data/readingCopy');
+  const events = mainlineEras().flatMap(era => era.events);
+  const ids = new Set(events.map(e => e.id));
+  assert.equal(Object.keys(works['主题曲']).length, 18);
+  assert.equal(Object.keys(works['活动与故事']).length, 78);
+  for (const work of Object.values(works).flatMap(group => Object.values(group))) {
+    assert.ok(work.length && new Set(work).size === work.length);
+    assert.ok(work.every(id => ids.has(id)));
+  }
+  for (const event of events) {
+    assert.ok(event.prtsSources?.length && event.prtsSources.every(ref => new URL(ref.url).protocol === 'https:'), event.id);
+    assert.ok(copy[event.id]?.sourceWorks?.length, event.id);
+  }
+  const find = id => events.find(e => e.id === id);
+  assert.equal(find('evt-281').dateRaw, '1077');
+  assert.equal(find('evt-360').dateRaw, '1091.2');
+  assert.equal(find('evt-876').datePrecision, 'unknown');
+  assert.ok(!find('evt-916').tags?.includes('平行世界'));
+  assert.ok(find('evt-917').tags.includes('平行世界'));
+  assert.equal(works['活动与故事']['直到大地变成一颗酸橙'].length, 9);
 });
 
 test('short same-date records collapse while major records keep independent anchors', () => {

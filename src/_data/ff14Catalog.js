@@ -69,7 +69,7 @@ module.exports = async function () {
     chronicleSections,
     reflections: source.archive.reflections.map(reflection => ({
       ...reflection,
-      summary: guide.reflections[reflection.id] || (reflection.recordIds?.length ? reflection.summary : '现有资料不足以确认这里的地貌、居民和近况。'),
+      summary: guide.reflections[reflection.id] || reflection.summary,
       records: resolveRecords(reflection.recordIds, records),
     })),
     journeys: source.archive.journeys.map(journey => ({

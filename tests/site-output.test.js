@@ -32,6 +32,7 @@ const FORMAL_PAGES = [
   'ff14-chronicle.html',
   'ff14-reflections.html',
   'ff14-journeys.html',
+  'ff14-index.html',
   'about.html',
   'changelog.html',
 ];
@@ -252,7 +253,7 @@ test('the star map and all archive pages keep the documented two-entry boundary'
     assert.doesNotMatch(html, /src="\.\/js\/virtual-timeline\.js(?:\?[^"\s]*)?"/, `${page} must not load the timeline engine`);
   }
 
-  for (const page of ['ff14.html', 'ff14-reflections.html', 'ff14-journeys.html']) {
+  for (const page of ['ff14.html', 'ff14-reflections.html', 'ff14-journeys.html', 'ff14-index.html']) {
     const html = readDist(page);
     assert.match(html, /src="\.\/js\/bundle\.js(?:\?[^"\s]*)?"/, `${page} needs the shared archive bundle`);
     assert.doesNotMatch(html, /src="\.\/js\/virtual-timeline\.js(?:\?[^"\s]*)?"/, `${page} must not load the timeline engine`);
@@ -263,12 +264,12 @@ test('world data and the global event index are valid build artifacts', () => {
   const index = JSON.parse(readDist('data/event-index.json'));
   const locations = Object.values(index);
   const minimumEvents = {
-    arknights: 895,
-    wh40k: 115,
-    ff14: 433,
+    arknights: 951,
+    wh40k: 205,
+    ff14: 588,
   };
 
-  assert.ok(locations.length >= 1440, `event index unexpectedly shrank to ${locations.length} events`);
+  assert.ok(locations.length >= 1744, `event index unexpectedly shrank to ${locations.length} events`);
   assert.ok(index['ff14-s1-001'], 'FF14 first-shard cross-reference target must be indexed');
   assert.ok(index['ff14-s13-001'], 'FF14 thirteenth-shard cross-reference target must be indexed');
 
@@ -326,6 +327,19 @@ test('Arknights publishes seven sourced integrated-strategy contexts with stable
     }
   }
   assert.doesNotMatch(JSON.stringify(topics), /二手整理|待完工/);
+});
+
+test('every indexed record and ending has one static article in its reader', () => {
+  const index = Object.entries(JSON.parse(readDist('data/event-index.json')));
+  for (const world of ['arknights', 'wh40k', 'ff14']) {
+    const records = index.filter(([, location]) => location.worldId === world);
+    const pages = world === 'arknights' ? ARKNIGHTS_TOPIC_PAGES : [];
+    const ids = new Set(records.map(([id]) => id));
+    const articles = [world + '-chronicle.html', ...pages.map(([page]) => page)]
+      .flatMap(page => [...readDist(page).matchAll(/<article\b[^>]*\sid="([^"]+)"/g)].map(match => match[1]))
+      .filter(id => ids.has(id));
+    assert.deepEqual(articles.sort(), [...ids].sort(), world);
+  }
 });
 
 test('public pages retain the critical navigation and interaction containers', () => {
@@ -411,6 +425,7 @@ test('public pages retain the critical navigation and interaction containers', (
 
   const warZones = readDist('wh40k-war-zones.html');
   assert.match(warZones, /id="war-zone-index"/);
+  assert.equal((warZones.match(/class="wh-zone-history"/g) || []).length, 6);
   assert.equal((warZones.match(/class="wh-zone-card/g) || []).length, 6);
   assert.match(warZones, /href="\.\/wh40k-chronicle\.html#wh-115"/);
   assert.match(warZones, /wh-zone-source\[hidden\]\{display:block!important\}/);
@@ -419,7 +434,6 @@ test('public pages retain the critical navigation and interaction containers', (
   assert.match(whChronicle, /CURATED SEQUENCE/);
   assert.doesNotMatch(whChronicle, /VERIFIED SEQUENCE/);
   assert.match(whChronicle, /id="wh-noscript-title"/);
-  assert.equal((whChronicle.match(/class="wh-noscript-record/g) || []).length, 123);
   assert.equal((whChronicle.match(/class="wh-noscript-record is-disputed/g) || []).length, 7);
   for (const recordId of ['wh-115', 'wh-121', 'wh-122', 'wh-123']) {
     assert.match(whChronicle, new RegExp(`id="${recordId}"`));

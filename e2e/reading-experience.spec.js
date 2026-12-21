@@ -112,6 +112,16 @@ test('world entrances expose three working reading choices and dated scope', asy
     await page.locator('.reading-entrance').screenshot({ path: testInfo.outputPath(`entrance-${world}.png`) });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.locator('.reading-paths > a').last().click();
+    if (world === 'arknights') {
+      await expect(page.locator('.ark-work-select')).toHaveValue('直到大地变成一颗酸橙');
+      await expect(page.locator('.ark-record-matches a')).toHaveCount(9);
+      continue;
+    }
+    if (world === 'ff14') {
+      await expect(page).toHaveURL(/ff14-index\.html$/);
+      await page.goBack();
+      await page.locator('.reading-highlights a[href*="search.html"]').click();
+    }
     await expect(page).toHaveURL(new RegExp(`search.html\\?world=${world}`));
   }
 });

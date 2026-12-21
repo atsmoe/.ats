@@ -4,7 +4,7 @@
     "name": "战锤40K",
     "nameCN": "战锤40K",
     "category": "franchise",
-    "description": "大裂隙把银河撕成两半。人类帝国、混沌诸军与多个异形文明在黑暗中争夺航路、世界与未来；可从纪元、势力和战区查阅这片银河。",
+    "description": "从天堂之战到大裂隙，按纪元翻阅战史，查找九大势力的相遇记录，或从六处战区回看一场战争的来路。",
     "calendarSystem": "银河纪元 / 帝国历（M1–M42）",
     "themeColor": "#a83030",
     "bgPreset": "wh40k"
@@ -2163,7 +2163,7 @@
                 "chronologyRank": 30
               },
               {
-                "title": "纷争时代（M15-M30）",
+                "title": "纷争时代（约 M25 至 M30）",
                 "events": [
                   {
                     "id": "wh-003",
@@ -2210,9 +2210,9 @@
                   },
                   {
                     "id": "wh-109",
-                    "dateDisplay": "M25-M30",
-                    "title": "科技时代的巅峰",
-                    "description": "在科技时代，人类达到了其科技与技术的巅峰，享受着繁荣与进步的黄金时代。「标准建造构型」——STC，一个装有所有已知先进人类技术图样的人工智能计算机数据库——已被人类科学家与工程师臻于完善，使人类得以以前所未有的规模向银河各处扩张。",
+                    "dateDisplay": "科技时代末期",
+                    "title": "殖民地依靠标准建造构型",
+                    "description": "人类把整套工程知识带上了殖民船。借助标准建造构型（STC），定居者能按当地的材料和需要制订生产方案。在彼此隔绝后，许多世界再也没能保住一套完整的系统。",
                     "location": "人类领地",
                     "characters": [
                       "人类"
@@ -2232,9 +2232,9 @@
                   },
                   {
                     "id": "wh-110",
-                    "dateDisplay": "M25-M30",
-                    "title": "赛博叛乱",
-                    "description": "如前所述，人类之所以能成功征服银河的大部分，原因之一便是开发了那些如今仅存于帝国传说中的、人工智能构装体——「铁人」。这些强大而具备完全智能的战斗机器人为人类赢得了许多战争，却出于某种原因在科技黑暗时代末期那场被称为「赛博叛乱」的大冲突中反噬其主。这场战争最终以人类获胜告终，但付出了惨重代价，且仅靠其他势力的介入。这场冲突的破坏被证明是灾难性的，粉碎了人类的大部分力量。不幸的是，随着科技时代落幕，这只是人类厄运的开端。",
+                    "dateDisplay": "科技时代末期",
+                    "title": "铁人叛乱",
+                    "description": "曾为人类开疆拓土的智能机械「铁人」掉转武器，向创造者开战。人类最终活了下来，维系殖民地的技术和兵力却在战争中遭到重创。",
                     "location": "银河",
                     "characters": [
                       "铁人",
@@ -2255,9 +2255,9 @@
                   },
                   {
                     "id": "wh-111",
-                    "dateDisplay": "M25-M30",
-                    "title": "灵族陨落与亚空间风暴",
-                    "description": "随着人类在科技时代遍布银河，古老的灵族帝国开始其衰落；先进的灵族种族的巨大成功，在其帝国最后的千年中导致了规模空前的颓废与享乐主义。在非物质、灵能的亚空间宇宙中，灵族文明的精神腐化映照出一个新的强大灵能集合体——即混沌之神「色孽」——的成形，这又反过来在亚空间中引发了巨大的扰动；银河的部分区域被这些「亚空间风暴」所隔绝，随着岁月流逝，亚空间航行与星际星语通讯日益不可能，切断了许多人类殖民地世界彼此之间的联系，包括太阳系内的那些。",
+                    "dateDisplay": "约 M25 至 M30",
+                    "title": "亚空间风暴封锁航路",
+                    "description": "灵族的旧帝国走向衰亡，色孽在亚空间中逐渐成形。风暴阻断航路，运送粮食和零件的船到不了港，星语讯息也越来越难传到邻近星系。",
                     "location": "银河 / 亚空间",
                     "characters": [
                       "灵族",
@@ -2280,9 +2280,9 @@
                   },
                   {
                     "id": "wh-112",
-                    "dateDisplay": "M25-M30",
-                    "title": "灵能者与魔鬼附身",
-                    "description": "在科技时代末期，灵能者首次出现在人类之中。尽管在许多落后、保守的人类世界上他们作为巫师遭到迫害，但在开明、进步的社会中，这些灵能者起初受到保护与接纳。然而，人类对灵能者涌现的最初不宽容，日后看来颇有先见之明——因为许多人类世界沦陷于魔鬼及其他亚空间生物的支配，后者利用被附身、意志薄弱的灵能者作为进入物理世界的门户。唯有那些严酷镇压灵能者的世界，才得以在纷争时代中幸存。",
+                    "dateDisplay": "纷争时代",
+                    "title": "灵能者与恶魔附身",
+                    "description": "越来越多的人类显露出灵能天赋。缺少训练和防护的灵能者有时会招来亚空间中的恶魔。一人的失控就可能祸及整座城市，许多世界因而开始搜捕灵能者。",
                     "location": "人类领地",
                     "characters": [
                       "灵能者",
@@ -2303,9 +2303,9 @@
                   },
                   {
                     "id": "wh-113",
-                    "dateDisplay": "M25-M30",
-                    "title": "纷争时代的浩劫",
-                    "description": "纷争时代接科技时代而来，人类的星际文明在普遍的疯狂、魔鬼附身、无政府状态与人类内战中崩溃。黄金科技时代的可怖武器被释放，蹂躏了许多人类殖民地，将巴尔次星等曾经翠绿的世界化为辐射肆虐的沙漠行星。许多孤立而脆弱的人类殖民世界也沦为怀有敌意的外星物种——如兽人——的猎物。",
+                    "dateDisplay": "纷争时代",
+                    "title": "失去外援的殖民地",
+                    "description": "有的殖民地毁于内战，有的在兽人来袭时等不到援兵。巴尔的卫星曾有过绿地，战争留下的辐射让那里的居民世世代代都要为干净的水发愁。",
                     "location": "银河",
                     "characters": [
                       "人类",
@@ -2327,9 +2327,9 @@
                   },
                   {
                     "id": "wh-114",
-                    "dateDisplay": "M25-M30",
-                    "title": "五千年的黑暗",
-                    "description": "在相对短暂的时间里，曾经横跨银河的人类文明被击垮，被迫忍受近五个泰拉千年的无政府状态、恐怖、战争、种族灭绝与奴役。除了关于巨大苦难的传说之外，关于这些漫长岁月的少量信息，并未熬过这段黑暗时期而为帝国时代的男男女女所知。",
+                    "dateDisplay": "纷争时代末期",
+                    "title": "延续数千年的旧夜",
+                    "description": "漫长的隔绝改变了各个世界。等泰拉的船只重新出现在天空，有些地方还保存着远航时代的机器，另一些地方的人只能从传说里听到祖先来自星空。",
                     "location": "银河",
                     "characters": [
                       "人类"
@@ -2373,7 +2373,7 @@
                 "chronologyRank": 40
               },
               {
-                "title": "灵族帝国的陨落（约M30）",
+                "title": "灵族帝国的陨落（约 M30）",
                 "events": [
                   {
                     "id": "wh-001",
@@ -2398,18 +2398,17 @@
                   },
                   {
                     "id": "wh-002",
-                    "dateDisplay": "约M30",
-                    "title": "斯拉尼什诞生 / 灵族陨落",
-                    "description": "灵族文明的极度放纵与感官追求在亚空间中孕育出了混沌神斯拉尼什。神灵降生的一刻，灵族帝国几乎在一夜之间覆灭。斯拉尼什的摇篮——大眼——成为混沌冲入现实的永恒裂口。",
-                    "location": "大眼 / 银河全域",
+                    "dateDisplay": "约 M30",
+                    "title": "色孽诞生与恐惧之眼",
+                    "description": "灵族帝国腹地的许多星球在同一场灾难中消失了。新生的混沌神色孽吞噬了无数灵族的灵魂，现实与亚空间在旧帝国的中心重叠。后来的帝国航图把这片区域标成了「恐惧之眼」。",
+                    "location": "灵族旧帝国腹地",
                     "characters": [
-                      "斯拉尼什",
-                      "灵族"
+                      "色孽"
                     ],
                     "tags": [
-                      "混沌",
-                      "灵族",
-                      "灭世事件"
+                      "斯拉尼什",
+                      "灵族陨落",
+                      "恐惧之眼"
                     ],
                     "isKeyEvent": true,
                     "sources": [
@@ -2417,6 +2416,66 @@
                         "kind": "时代综述",
                         "title": "Lexicanum：Fall of the Aeldari Empire",
                         "url": "https://wh40k.lexicanum.com/wiki/Fall_of_the_Aeldari_Empire"
+                      },
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Starting an Aeldari Army in Warhammer 40,000 – Everything you need to know, from painting to lore",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/s9vyktok/starting-an-aeldari-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/"
+                      },
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Starting a Drukhari army in Warhammer 40,000 – Everything you need to know, from painting to lore",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/fiqetk3h/starting-a-drukhari-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-124",
+                    "dateDisplay": "灵族陨落后",
+                    "title": "方舟上的道途",
+                    "description": "早在灾变之前，就有灵族乘坐巨大的方舟，驶离母星。幸存者把一生分成一段段「道途」，一次只专心钻研一门技艺。一个今天在神殿里学剑的武士，往后也可能放下武器，改做诗人或工匠。",
+                    "location": "灵族方舟",
+                    "characters": [],
+                    "tags": [
+                      "艾达灵族",
+                      "方舟世界",
+                      "道途"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Starting an Aeldari Army in Warhammer 40,000 – Everything you need to know, from painting to lore",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/s9vyktok/starting-an-aeldari-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-125",
+                    "dateDisplay": "灵族陨落后",
+                    "title": "网道深处的科摩罗",
+                    "description": "网道挡住了灾变，却没能隔绝色孽。住在科摩罗的灵族发现，自己的灵魂仍在一点点流失。旁人的痛苦能暂时补回损耗，黑暗灵族的袭击舰便从网道出发，一次次回到现实宇宙掳走俘虏。",
+                    "location": "网道 · 科摩罗",
+                    "characters": [
+                      "色孽"
+                    ],
+                    "tags": [
+                      "黑暗灵族",
+                      "德鲁卡里",
+                      "杜鲁卡利",
+                      "网道"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Starting a Drukhari army in Warhammer 40,000 – Everything you need to know, from painting to lore",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/fiqetk3h/starting-a-drukhari-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Commorragh",
+                        "url": "https://wh40k.lexicanum.com/wiki/Commorragh"
                       }
                     ]
                   }
@@ -2424,21 +2483,21 @@
                 "chronologyRank": 45
               },
               {
-                "title": "统一战争（约M30）",
+                "title": "统一战争与太阳系（M30）",
                 "events": [
                   {
                     "id": "wh-008",
-                    "dateDisplay": "约M30",
-                    "title": "泰拉统一战争",
-                    "description": "帝皇率军出征，以雷霆手段终结了泰拉上数十个军阀政权。统一战争奠定了人类帝国的基石。",
-                    "location": "神圣泰拉",
+                    "dateDisplay": "约 M30",
+                    "title": "帝皇统一泰拉",
+                    "description": "旧夜末期，泰拉的军阀各据一方。帝皇率雷霆战士征服各地，战事还没完全结束，喜马拉雅山脉上就已经动工修建皇宫。若干年后，远征舰队从银河各地送来的战报都要在这里汇总。",
+                    "location": "泰拉 · 喜马拉雅山脉",
                     "characters": [
-                      "帝皇",
-                      "雷霆战士"
+                      "帝皇"
                     ],
                     "tags": [
                       "统一战争",
-                      "泰拉"
+                      "雷霆战士",
+                      "皇宫"
                     ],
                     "isKeyEvent": true,
                     "sources": [
@@ -2446,6 +2505,16 @@
                         "kind": "时代综述",
                         "title": "Lexicanum：Unification Wars",
                         "url": "https://wh40k.lexicanum.com/wiki/Unification_Wars"
+                      },
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Saturnine lore focus: The Imperial Palace",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/faggbycw/saturnine-lore-focus-the-imperial-palace/"
+                      },
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Power Armour Through the Ages",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/GiwsJS6T/power-armour-through-the-ages/"
                       }
                     ]
                   },
@@ -2470,27 +2539,100 @@
                         "url": "https://wh40k.lexicanum.com/wiki/Great_Crusade"
                       }
                     ]
+                  },
+                  {
+                    "id": "wh-126",
+                    "dateDisplay": "M30 · 统一战争时期",
+                    "title": "原体从实验室失踪",
+                    "description": "帝皇在泰拉地下培育原体。一次亚空间异变卷走了培育舱，尚未长成的原体落到了相隔遥远的星球。关于谁打开了通道，幸存者的叙述有出入。等帝皇再见到这些孩子，他们早已有了自己的名字和故乡。",
+                    "location": "泰拉地下实验室",
+                    "characters": [
+                      "帝皇"
+                    ],
+                    "tags": [
+                      "原体",
+                      "离散",
+                      "基因工程"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Primarch",
+                        "url": "https://wh40k.lexicanum.com/wiki/Primarch"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-127",
+                    "dateDisplay": "M30",
+                    "title": "奥林匹斯山条约",
+                    "description": "统一战争耗去了大量物资。隔着一段行星航程，火星的铸造厂却还在运转。帝皇同机械教订下条约，换来武器、战舰和技术支援。此后跟随舰队出征的技术神甫依然遵守火星的教规。",
+                    "location": "火星 · 奥林匹斯山",
+                    "characters": [
+                      "帝皇"
+                    ],
+                    "tags": [
+                      "火星",
+                      "机械教",
+                      "铸造世界"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Treaty of Olympus Mons",
+                        "url": "https://wh40k.lexicanum.com/wiki/Treaty_of_Olympus_Mons"
+                      },
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Warhammer 40,000: Famous Crusades",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/rxFKQljI/warhammer-40000-famous-crusades/"
+                      }
+                    ]
                   }
                 ],
                 "chronologyRank": 50
               },
               {
-                "title": "大远征（约M30）",
+                "title": "大远征（M30 至 M31 初）",
                 "events": [
                   {
-                    "id": "wh-010",
-                    "dateDisplay": "约M30",
-                    "title": "大远征",
-                    "description": "帝皇率二十位原体及其军团，从泰拉出发，跨越银河收复失落的百万世界。这是人类历史上最宏大的军事行动，也是最后的黄金时代。",
-                    "location": "银河全域",
+                    "id": "wh-128",
+                    "dateDisplay": "M30 · 远征初期",
+                    "title": "月球基因工坊易手",
+                    "description": "第七、第十三和第十六军团攻上月球，迫使塞勒纳的基因匠人投降。帝皇拿到了完整的基因工坊。随着远征舰队不断扩编，这些设施能替军团培育更多星际战士。",
+                    "location": "月球",
                     "characters": [
-                      "帝皇",
-                      "荷鲁斯",
-                      "原体们"
+                      "帝皇"
                     ],
                     "tags": [
-                      "大远征",
-                      "黄金时代"
+                      "月狼",
+                      "塞勒纳",
+                      "星际战士"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · First Pacification of Luna",
+                        "url": "https://wh40k.lexicanum.com/wiki/First_Pacification_of_Luna"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-010",
+                    "dateDisplay": "M30",
+                    "title": "大远征启航",
+                    "description": "亚空间风暴消退，通向太阳系外的航道陆续恢复。帝皇派出一支支远征舰队，寻找旧夜中失去联系的人类聚居地。有些世界接受了泰拉的管辖，有些选择开战。舰队还有一项任务，寻找失散的原体。",
+                    "location": "泰拉及太阳系外",
+                    "characters": [
+                      "帝皇"
+                    ],
+                    "tags": [
+                      "远征舰队",
+                      "旧夜",
+                      "原体"
                     ],
                     "isKeyEvent": true,
                     "sources": [
@@ -2498,28 +2640,209 @@
                         "kind": "时代综述",
                         "title": "Lexicanum：Great Crusade",
                         "url": "https://wh40k.lexicanum.com/wiki/Great_Crusade"
+                      },
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Warhammer 40,000: Famous Crusades",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/rxFKQljI/warhammer-40000-famous-crusades/"
                       }
                     ]
                   },
                   {
                     "id": "wh-011",
-                    "dateDisplay": "约M30",
-                    "title": "原体的寻回与离散",
-                    "description": "二十位原体在婴儿时期被混沌神窃走，散落在银河各处。帝皇在远征中逐一找到了他们——每位原体的寻回都是一部传奇。",
-                    "location": "银河各处",
+                    "dateDisplay": "大远征期间",
+                    "title": "原体陆续接掌军团",
+                    "description": "远征舰队从各个世界找回原体，再把用他们的基因种子建立的军团交到他们手上。芬里斯的黎曼·鲁斯接过了第六军团，马库拉格的基利曼统领第十三军团。两人失散时还在培育舱里，重逢时已各有一支大军。",
+                    "location": "马库拉格、芬里斯等地",
                     "characters": [
                       "帝皇",
-                      "所有原体"
+                      "罗伯特·基利曼",
+                      "黎曼·鲁斯"
                     ],
                     "tags": [
                       "原体",
-                      "传奇"
+                      "极限战士",
+                      "太空野狼"
                     ],
+                    "isKeyEvent": false,
                     "sources": [
                       {
                         "kind": "时代综述",
                         "title": "Lexicanum：Great Crusade",
                         "url": "https://wh40k.lexicanum.com/wiki/Great_Crusade"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Primarch",
+                        "url": "https://wh40k.lexicanum.com/wiki/Primarch"
+                      },
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Sagas of the Wolf Lords",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/jA1gYqSu/sagas-of-the-wolf-lords/"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-129",
+                    "dateDisplay": "大远征期间",
+                    "title": "完美之城蒙纳契亚被毁",
+                    "description": "怀言者在蒙纳契亚建起神殿，奉帝皇为神。帝皇却派极限战士疏散居民、摧毁城市，又让洛嘉和他的军团跪在废墟里领受训斥。洛嘉离开这里后，转而寻找愿意接受他崇拜的神。",
+                    "location": "库尔 · 蒙纳契亚",
+                    "characters": [
+                      "洛嘉",
+                      "帝皇",
+                      "罗伯特·基利曼"
+                    ],
+                    "tags": [
+                      "怀言者",
+                      "极限战士",
+                      "帝国真理"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Legions of the Horus Heresy – Save the Galaxy’s Soul with the Word Bearers",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/HtuedR3Y/legions-of-the-horus-heresy-save-the-galaxys-soul-with-the-word-bearers/"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-130",
+                    "dateDisplay": "大远征后期",
+                    "title": "乌兰诺凯旋式",
+                    "description": "击溃乌兰诺的兽人帝国后，胜利者削平大片土地，给参加阅兵的军团让出地方。帝皇当众任命荷鲁斯为战帅，把远征军的指挥权交给他，自己返回泰拉。此后其他原体也得听从兄弟的调遣。",
+                    "location": "乌兰诺",
+                    "characters": [
+                      "帝皇",
+                      "荷鲁斯"
+                    ],
+                    "tags": [
+                      "兽人",
+                      "战帅",
+                      "凯旋式"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · The Horus Heresy – How the Great Triumph Led to Greater Tragedy",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/SOKSqkHC/the-horus-heresy-how-the-great-triumph-led-to-greater-tragedy/"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-134",
+                    "dateDisplay": "大远征后期",
+                    "title": "尼凯亚会议叫停军团智库",
+                    "description": "星际战士该不该在战场上使用灵能？支持者主张把有天赋的战士集中训练，反对者担心他们给亚空间的东西开门。帝皇在尼凯亚下令解散军团智库，原来的智库成员归队，按普通战士服役。",
+                    "location": "尼凯亚",
+                    "characters": [
+                      "帝皇",
+                      "马格努斯"
+                    ],
+                    "tags": [
+                      "尼凯亚敕令",
+                      "智库",
+                      "千子",
+                      "灵能"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Council of Nikaea",
+                        "url": "https://wh40k.lexicanum.com/wiki/Council_of_Nikaea"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Librarian",
+                        "url": "https://wh40k.lexicanum.com/wiki/Librarian"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-131",
+                    "dateDisplay": "乌兰诺凯旋式后",
+                    "title": "达文卫星上的伤口",
+                    "description": "艾瑞巴斯带来总督叛变的消息，荷鲁斯亲自追上了达文的卫星。一柄浸透亚空间力量的武器刺伤了他，连军团的药剂师也束手无策。部下听从艾瑞巴斯的建议，把垂死的战帅抬进了当地神殿。",
+                    "location": "达文及其卫星",
+                    "characters": [
+                      "荷鲁斯",
+                      "艾瑞巴斯"
+                    ],
+                    "tags": [
+                      "怀言者",
+                      "荷鲁斯之子",
+                      "战帅"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · The Horus Heresy – How Davin Put the Warmaster on the Path to Heresy",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/OtgmU492/the-horus-heresy-how-davin-put-the-warmaster-on-the-path-to-heresy/"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-132",
+                    "dateDisplay": "马格努斯示警时",
+                    "title": "马格努斯的警告闯进网道",
+                    "description": "察觉荷鲁斯有变，马格努斯用巫术把警告送往泰拉。他为此撞穿了一道保护网道的屏障。恶魔从破口涌入，帝皇在皇宫地下秘密修建的人类通道成了战场。",
+                    "location": "普罗斯佩罗至泰拉",
+                    "characters": [
+                      "马格努斯",
+                      "帝皇",
+                      "荷鲁斯"
+                    ],
+                    "tags": [
+                      "千子",
+                      "网道",
+                      "黄金王座"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Webway Project",
+                        "url": "https://wh40k.lexicanum.com/wiki/Webway_Project"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Fall of Prospero",
+                        "url": "https://wh40k.lexicanum.com/wiki/Fall_of_Prospero"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-133",
+                    "dateDisplay": "004.M31",
+                    "title": "普罗斯佩罗陷落",
+                    "description": "黎曼·鲁斯带着太空野狼、禁军和寂静修女前往千子的母星。抓捕马格努斯的命令最终演变成一场毁灭性的进攻。提兹卡在轨道炮火和巷战中陷落，幸存的千子随原体遁入亚空间。",
+                    "location": "普罗斯佩罗 · 提兹卡",
+                    "characters": [
+                      "黎曼·鲁斯",
+                      "马格努斯"
+                    ],
+                    "tags": [
+                      "太空野狼",
+                      "千子",
+                      "禁军",
+                      "寂静修女"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Fall of Prospero",
+                        "url": "https://wh40k.lexicanum.com/wiki/Fall_of_Prospero"
+                      },
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Traitor lore – How the trap was set",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/w3jmtzfv/traitor-lore-how-the-trap-was-set/"
                       }
                     ]
                   }
@@ -2531,52 +2854,566 @@
                 "events": [
                   {
                     "id": "wh-012",
-                    "dateDisplay": "M31.004-006",
+                    "dateDisplay": "005–014.M31",
                     "title": "荷鲁斯之乱",
-                    "description": "战帅荷鲁斯被混沌四神诱惑堕落，率半数军团举旗叛乱。银河在血与火中分裂，这是人类历史最惨烈的内战。",
-                    "location": "银河全域 / 泰拉 / 伊斯特万",
+                    "description": "从达文归来的荷鲁斯在军团之间秘密串联。等他公开举兵，已有半数军团倒向战帅。可同一艘战舰上，仍有人效忠帝皇，有人只听原体的命令。叛军开战时要除掉的第一批对手，就在自己的队伍里。",
+                    "location": "伊斯特万星系至泰拉",
                     "characters": [
                       "荷鲁斯",
-                      "帝皇",
-                      "桑吉纽斯",
-                      "罗格·多恩"
+                      "帝皇"
                     ],
                     "tags": [
                       "荷鲁斯之乱",
-                      "叛乱",
-                      "混沌"
+                      "战帅",
+                      "内战"
                     ],
                     "isKeyEvent": true,
                     "sources": [
                       {
-                        "kind": "官方时代综述",
-                        "title": "Warhammer Community：The Horus Heresy explained",
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · The Horus Heresy explained – A short history of the Warmaster’s betrayal",
                         "url": "https://www.warhammer-community.com/en-gb/articles/y7oihj6s/the-horus-heresy-explained-a-short-history-of-the-warmasters-betrayal/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Horus Heresy",
+                        "url": "https://wh40k.lexicanum.com/wiki/Horus_Heresy"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-135",
+                    "dateDisplay": "005–006.M31",
+                    "title": "伊斯特万三号的清洗",
+                    "description": "荷鲁斯从四支军团中挑出他认为仍会效忠帝皇的战士，派他们先行登陆。部队到达地表，轨道上的己方舰船却投下了病毒炸弹。提前得到警告的战士躲进掩体，在轰炸过后继续抵抗。",
+                    "location": "伊斯特万三号",
+                    "characters": [
+                      "荷鲁斯"
+                    ],
+                    "tags": [
+                      "荷鲁斯之子",
+                      "帝皇之子",
+                      "死亡守卫",
+                      "吞世者",
+                      "伊斯特凡三号"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · The Horus Heresy: The tragic tale of the Dropsite Massacre",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/5b3wkzet/the-horus-heresy-the-tragic-tale-of-the-dropsite-massacre/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Horus Heresy",
+                        "url": "https://wh40k.lexicanum.com/wiki/Horus_Heresy"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-136",
+                    "dateDisplay": "伊斯特万三号清洗期间",
+                    "title": "爱森斯坦号带出叛乱消息",
+                    "description": "死亡守卫连长纳撒尼尔·加罗夺下护卫舰爱森斯坦号，带着一船幸存者逃出封锁。他把亲眼见到的背叛报告给罗格·多恩。得知战帅在轰炸自己的士兵，多恩召集军团前去讨伐。",
+                    "location": "伊斯特万星系外",
+                    "characters": [
+                      "纳撒尼尔·加罗",
+                      "罗格·多恩"
+                    ],
+                    "tags": [
+                      "死亡守卫",
+                      "帝国之拳",
+                      "艾森斯坦号"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Traitor lore – How the trap was set",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/w3jmtzfv/traitor-lore-how-the-trap-was-set/"
+                      },
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · The Horus Heresy: The tragic tale of the Dropsite Massacre",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/5b3wkzet/the-horus-heresy-the-tragic-tale-of-the-dropsite-massacre/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · The Flight of the Eisenstein",
+                        "url": "https://wh40k.lexicanum.com/wiki/The_Flight_of_the_Eisenstein"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-139",
+                    "dateDisplay": "006.M31",
+                    "title": "伊斯特万五号登陆场大屠杀",
+                    "description": "钢铁之手、火蜥蜴和暗鸦守卫打完第一轮进攻，回撤时迎面撞上了「援军」的炮火。第二梯队的四个军团早已倒向荷鲁斯。费鲁斯·马努斯死于福格瑞姆之手，三支忠诚军团的幸存者分散突围。",
+                    "location": "伊斯特万五号",
+                    "characters": [
+                      "费鲁斯·马努斯",
+                      "福格瑞姆",
+                      "伏尔甘",
+                      "科拉克斯"
+                    ],
+                    "tags": [
+                      "登陆场大屠杀",
+                      "钢铁之手",
+                      "火蜥蜴",
+                      "暗鸦守卫",
+                      "伊斯特凡五号"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · The Horus Heresy: The tragic tale of the Dropsite Massacre",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/5b3wkzet/the-horus-heresy-the-tragic-tale-of-the-dropsite-massacre/"
+                      },
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Traitor lore – How the trap was set",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/w3jmtzfv/traitor-lore-how-the-trap-was-set/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Horus Heresy",
+                        "url": "https://wh40k.lexicanum.com/wiki/Horus_Heresy"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-137",
+                    "dateDisplay": "004–006.M31",
+                    "title": "圣血天使误入西格努斯",
+                    "description": "荷鲁斯把圣血天使派到偏远的西格努斯星团。舰队抵达后才发现退路已被封住，等在地面上的是卡班哈率领的恶魔大军。桑吉纽斯和儿子们得先从包围中杀出去，才有机会回援帝国。",
+                    "location": "西格努斯星团",
+                    "characters": [
+                      "桑吉纽斯",
+                      "卡班哈",
+                      "荷鲁斯"
+                    ],
+                    "tags": [
+                      "圣血天使",
+                      "恐虐",
+                      "西格纳斯"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Signus Campaign",
+                        "url": "https://wh40k.lexicanum.com/wiki/Signus_Campaign"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Horus Heresy",
+                        "url": "https://wh40k.lexicanum.com/wiki/Horus_Heresy"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-138",
+                    "dateDisplay": "005–006.M31",
+                    "title": "火星分裂",
+                    "description": "铸造总监凯尔博·哈尔投向战帅，火星各座铸造厂不得不选边。先是反应堆遭人破坏，接着泰坦军团也加入混战。叛军主力离泰拉尚远，皇宫的守军已经不能指望从邻近的火星照常补给。",
+                    "location": "火星",
+                    "characters": [
+                      "凯尔博·哈尔",
+                      "荷鲁斯"
+                    ],
+                    "tags": [
+                      "机械教",
+                      "黑暗机械教",
+                      "泰坦"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Schism of Mars",
+                        "url": "https://wh40k.lexicanum.com/wiki/Schism_of_Mars"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Horus Heresy",
+                        "url": "https://wh40k.lexicanum.com/wiki/Horus_Heresy"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-140",
+                    "dateDisplay": "007.M31",
+                    "title": "考斯集结变成伏击",
+                    "description": "极限战士以为自己要和怀言者联手出征。两支舰队在考斯轨道上靠得很近，怀言者开火时，连停在船坞里的舰船都成了靶子。当地恒星遭到攻击，地表无法久留，幸存者退进地下继续作战。",
+                    "location": "奥特拉玛 · 考斯",
+                    "characters": [
+                      "罗伯特·基利曼",
+                      "科尔·法伦"
+                    ],
+                    "tags": [
+                      "考斯之战",
+                      "卡尔斯",
+                      "极限战士",
+                      "怀言者",
+                      "地下战争"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Legions of the Horus Heresy – Save the Galaxy’s Soul with the Word Bearers",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/HtuedR3Y/legions-of-the-horus-heresy-save-the-galaxys-soul-with-the-word-bearers/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Battle of Calth",
+                        "url": "https://wh40k.lexicanum.com/wiki/Battle_of_Calth"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Underworld War",
+                        "url": "https://wh40k.lexicanum.com/wiki/Underworld_War"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Horus Heresy",
+                        "url": "https://wh40k.lexicanum.com/wiki/Horus_Heresy"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-141",
+                    "dateDisplay": "007–010.M31",
+                    "title": "萨拉玛斯的追逐战",
+                    "description": "午夜领主袭击散布在银河东缘的帝国世界，暗黑天使不得不跟在他们后面奔波。莱昂最终打散了康拉德·科兹的舰队。可这场追逐整整耗去三年，远处的泰拉始终等不到第一军团。",
+                    "location": "萨拉玛斯星区",
+                    "characters": [
+                      "莱昂·艾尔庄森",
+                      "康拉德·科兹"
+                    ],
+                    "tags": [
+                      "暗黑天使",
+                      "午夜领主",
+                      "萨拉马斯"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Thramas Crusade",
+                        "url": "https://wh40k.lexicanum.com/wiki/Thramas_Crusade"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Horus Heresy",
+                        "url": "https://wh40k.lexicanum.com/wiki/Horus_Heresy"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-142",
+                    "dateDisplay": "007–009.M31",
+                    "title": "暗影远征掀起毁灭风暴",
+                    "description": "洛嘉和安格隆率怀言者与吞世者一路杀入奥特拉玛。大规模屠杀为混沌仪式提供了祭品，随之而起的亚空间风暴遮住星炬。东部的舰船找不到回泰拉的路，连求证皇宫是否还在都成了难事。",
+                    "location": "奥特拉玛",
+                    "characters": [
+                      "洛嘉",
+                      "安格隆"
+                    ],
+                    "tags": [
+                      "毁灭风暴",
+                      "暗影远征",
+                      "怀言者",
+                      "吞世者",
+                      "星炬"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Legions of the Horus Heresy – Save the Galaxy’s Soul with the Word Bearers",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/HtuedR3Y/legions-of-the-horus-heresy-save-the-galaxys-soul-with-the-word-bearers/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Imperium Secundus",
+                        "url": "https://wh40k.lexicanum.com/wiki/Imperium_Secundus"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Horus Heresy",
+                        "url": "https://wh40k.lexicanum.com/wiki/Horus_Heresy"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-143",
+                    "dateDisplay": "M31 · 叛乱中期",
+                    "title": "塔兰的装甲战",
+                    "description": "钢铁勇士的病毒轰炸摧毁了塔兰地表的生物。躲进地下的守军把坦克开了出来，隔着密封装甲在毒雾里作战。战事结束后，云层逐渐散去，昔日的田野再也没有长回来。",
+                    "location": "塔兰",
+                    "characters": [
+                      "佩图拉博"
+                    ],
+                    "tags": [
+                      "钢铁勇士",
+                      "坦克",
+                      "塔兰沙漠袭击者"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Traitor lore – How the trap was set",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/w3jmtzfv/traitor-lore-how-the-trap-was-set/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Tallarn - Executioner",
+                        "url": "https://wh40k.lexicanum.com/wiki/Tallarn_-_Executioner"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Battle of Tallarn",
+                        "url": "https://wh40k.lexicanum.com/wiki/Battle_of_Tallarn"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-144",
+                    "dateDisplay": "M31 · 毁灭风暴期间",
+                    "title": "马库拉格立起第二帝国",
+                    "description": "无法确认泰拉的存亡，基利曼打算先保住还能彼此联络的世界。法罗斯灯塔把失散的舰队引向马库拉格。桑吉纽斯在这里受推举登基，莱昂负责防卫，基利曼亲手搭起了一个自己无意继承的帝国。",
+                    "location": "马库拉格",
+                    "characters": [
+                      "罗伯特·基利曼",
+                      "莱昂·艾尔庄森",
+                      "桑吉纽斯"
+                    ],
+                    "tags": [
+                      "第二帝国",
+                      "极限战士",
+                      "圣血天使",
+                      "暗黑天使"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Imperium Secundus",
+                        "url": "https://wh40k.lexicanum.com/wiki/Imperium_Secundus"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-145",
+                    "dateDisplay": "第二帝国时期",
+                    "title": "法罗斯灯塔最后的闪光",
+                    "description": "午夜领主攻入索萨，巴拉巴斯·丹提欧克让法罗斯灯塔过载，阻止敌人夺走它。最后一道强光给援军指明了航向。更远处，漂浮在星系间黑暗中的泰伦虫群也察觉了这次闪光。",
+                    "location": "索萨 · 法罗斯灯塔",
+                    "characters": [
+                      "巴拉巴斯·丹提欧克"
+                    ],
+                    "tags": [
+                      "午夜领主",
+                      "钢铁勇士",
+                      "泰伦虫族",
+                      "第二帝国"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Battle of Sotha",
+                        "url": "https://wh40k.lexicanum.com/wiki/Battle_of_Sotha"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Pharos",
+                        "url": "https://wh40k.lexicanum.com/wiki/Pharos"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-146",
+                    "dateDisplay": "毁灭风暴消退前",
+                    "title": "三位原体分道驰援",
+                    "description": "得知帝皇仍然活着，三位原体放弃了第二帝国。舰队向泰拉突进时，基利曼和莱昂替圣血天使牵制敌军。桑吉纽斯终于赶到皇宫，和罗格·多恩、察合台可汗一起守城。",
+                    "location": "马库拉格至泰拉",
+                    "characters": [
+                      "桑吉纽斯",
+                      "罗伯特·基利曼",
+                      "莱昂·艾尔庄森"
+                    ],
+                    "tags": [
+                      "第二帝国",
+                      "圣血天使",
+                      "毁灭风暴"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Second Battle of Davin",
+                        "url": "https://wh40k.lexicanum.com/wiki/Second_Battle_of_Davin"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Imperium Secundus",
+                        "url": "https://wh40k.lexicanum.com/wiki/Imperium_Secundus"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Siege of Terra",
+                        "url": "https://wh40k.lexicanum.com/wiki/Siege_of_Terra"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-147",
+                    "dateDisplay": "014.M31",
+                    "title": "太阳系防线失守",
+                    "description": "荷鲁斯的舰队闯进太阳系。月球失陷后，罗格·多恩下令把山阵号撤到外围，免得这座太空堡垒跟着最后一道轨道防线一同葬送。叛军的重炮终于能直接轰击泰拉。",
+                    "location": "太阳系 · 月球轨道",
+                    "characters": [
+                      "荷鲁斯",
+                      "罗格·多恩"
+                    ],
+                    "tags": [
+                      "太阳战争",
+                      "山阵号",
+                      "帝国之拳"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Solar War",
+                        "url": "https://wh40k.lexicanum.com/wiki/Solar_War"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Siege of Terra",
+                        "url": "https://wh40k.lexicanum.com/wiki/Siege_of_Terra"
                       }
                     ]
                   },
                   {
                     "id": "wh-013",
-                    "dateDisplay": "M31.006",
+                    "dateDisplay": "014.M31",
                     "title": "泰拉围城",
-                    "description": "荷鲁斯的大军兵临泰拉城下。帝皇以灵魂粉碎荷鲁斯肉身，但自身遭受不可逆转的损伤。桑吉纽斯被荷鲁斯亲手撕裂。帝皇被送入金座，从此万年沉默。",
-                    "location": "神圣泰拉",
+                    "description": "叛军在泰拉登陆，用成批的步兵压向皇宫护盾。佩图拉博接着夺取狮门太空港，大型攻城装备有了落脚处。城外，双方的泰坦隔墙交火。城内，多恩把一道道防线交给还站得起来的人。",
+                    "location": "泰拉 · 帝国皇宫",
                     "characters": [
-                      "帝皇",
                       "荷鲁斯",
-                      "桑吉纽斯"
+                      "罗格·多恩",
+                      "佩图拉博",
+                      "桑吉纽斯",
+                      "察合台可汗"
                     ],
                     "tags": [
                       "泰拉围城",
-                      "帝皇陨落",
-                      "荷鲁斯之乱终结"
+                      "狮门太空港",
+                      "帝国之拳",
+                      "钢铁勇士"
                     ],
                     "isKeyEvent": true,
                     "sources": [
                       {
-                        "kind": "官方时代综述",
-                        "title": "Warhammer Community：The Horus Heresy explained",
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · The End and the Death Volume I Is Nearly Here – Catch Up on the Siege of Terra So Far",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/4u3q9eWF/the-end-and-the-death-volume-i-is-nearly-here-catch-up-on-the-siege-of-terra-so-far/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Siege of Terra",
+                        "url": "https://wh40k.lexicanum.com/wiki/Siege_of_Terra"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-203",
+                    "dateDisplay": "泰拉围城期间",
+                    "title": "白色伤疤反攻狮门太空港",
+                    "description": "察合台可汗不愿在城里等敌人把重炮一门门运下来。他率白色伤疤冲回狮门太空港，撞上了莫塔里安的死亡守卫。决斗结束时，莫塔里安被放逐回亚空间，可汗自己也倒在了战场上。",
+                    "location": "泰拉 · 狮门太空港",
+                    "characters": [
+                      "察合台可汗",
+                      "莫塔里安"
+                    ],
+                    "tags": [
+                      "泰拉围城",
+                      "白色伤疤",
+                      "死亡守卫"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · The End and the Death Volume I Is Nearly Here – Catch Up on the Siege of Terra So Far",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/4u3q9eWF/the-end-and-the-death-volume-i-is-nearly-here-catch-up-on-the-siege-of-terra-so-far/"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-204",
+                    "dateDisplay": "泰拉围城末期",
+                    "title": "桑吉纽斯守住永恒之门",
+                    "description": "皇宫外墙接连失守，幸存者向永恒之门撤退。桑吉纽斯在最后一道城墙上又遇到西格努斯的老对手卡班哈。他折断恶魔的脊背，把它从城头扔回攻城大军之中。",
+                    "location": "泰拉 · 永恒之门",
+                    "characters": [
+                      "桑吉纽斯",
+                      "卡班哈"
+                    ],
+                    "tags": [
+                      "泰拉围城",
+                      "圣血天使",
+                      "恐虐"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · The End and the Death Volume I Is Nearly Here – Catch Up on the Siege of Terra So Far",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/4u3q9eWF/the-end-and-the-death-volume-i-is-nearly-here-catch-up-on-the-siege-of-terra-so-far/"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-148",
+                    "dateDisplay": "014.M31 · 围城末期",
+                    "title": "复仇之魂号上的决战",
+                    "description": "荷鲁斯的旗舰放下护盾，马卡多替帝皇坐上黄金王座。登舰的队伍在传送中失散了。帝皇找到荷鲁斯时，桑吉纽斯已经战死。帝皇杀死了战帅，自己也身受重创，再也没能独自走下这艘船。",
+                    "location": "复仇之魂号",
+                    "characters": [
+                      "帝皇",
+                      "荷鲁斯",
+                      "桑吉纽斯",
+                      "马卡多"
+                    ],
+                    "tags": [
+                      "泰拉围城",
+                      "黄金王座",
+                      "复仇之魂号"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · The Horus Heresy explained – A short history of the Warmaster’s betrayal",
                         "url": "https://www.warhammer-community.com/en-gb/articles/y7oihj6s/the-horus-heresy-explained-a-short-history-of-the-warmasters-betrayal/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Siege of Terra",
+                        "url": "https://wh40k.lexicanum.com/wiki/Siege_of_Terra"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Golden Throne",
+                        "url": "https://wh40k.lexicanum.com/wiki/Golden_Throne"
                       }
                     ]
                   }
@@ -2584,69 +3421,497 @@
                 "chronologyRank": 70
               },
               {
-                "title": "帝国重建与万年沉默（M31-M41）",
+                "title": "帝国重建至大裂隙（M31 至 M42）",
                 "events": [
                   {
-                    "id": "wh-014",
-                    "dateDisplay": "M31",
-                    "title": "第二次开国",
-                    "description": "荷鲁斯之乱后，基利曼主持「第二次开国」，重建行政体系、编纂法典、整编军团为战团。这是帝国秩序恢复的唯一窗口期。",
-                    "location": "神圣泰拉 / 马库拉格",
-                    "characters": [
-                      "基利曼",
-                      "帝国高领主"
-                    ],
-                    "tags": [
-                      "重建",
-                      "基利曼"
-                    ],
-                    "sources": [
-                      {
-                        "kind": "时代综述",
-                        "title": "Lexicanum：The Great Scouring",
-                        "url": "https://wh40k.lexicanum.com/wiki/The_Great_Scouring"
-                      }
-                    ]
-                  },
-                  {
                     "id": "wh-015",
-                    "dateDisplay": "M31-M41",
-                    "title": "帝皇金座万年沉默",
-                    "description": "帝皇的肉身封入金座后，每日有一千名灵能者被献祭以维持金座能量。帝皇的意志是否仍注视银河——这是帝国最大的禁忌，也是最大的信仰。",
-                    "location": "神圣泰拉 / 金座",
+                    "dateDisplay": "014.M31 起",
+                    "title": "黄金王座维系帝皇的生命",
+                    "description": "多恩把重伤的帝皇带回皇宫。马卡多已经耗尽力气，帝皇重新坐上王座。原本用来控制网道入口的装置经过改造，又承担起维持他生命的任务。此后，臣民再也等不到帝皇亲自出席议事。",
+                    "location": "泰拉 · 帝国皇宫",
                     "characters": [
-                      "帝皇"
+                      "帝皇",
+                      "罗格·多恩",
+                      "马卡多"
                     ],
                     "tags": [
+                      "黄金王座",
                       "金座",
-                      "帝皇",
-                      "信仰"
+                      "网道"
                     ],
+                    "isKeyEvent": false,
                     "sources": [
                       {
                         "kind": "时代综述",
                         "title": "Lexicanum：Emperor of Mankind",
                         "url": "https://wh40k.lexicanum.com/wiki/Emperor_of_Mankind"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Golden Throne",
+                        "url": "https://wh40k.lexicanum.com/wiki/Golden_Throne"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-149",
+                    "dateDisplay": "M31 · 泰拉解围后",
+                    "title": "大清洗追向恐惧之眼",
+                    "description": "战帅一死，围攻皇宫的联军开始溃逃。赶来救援的忠诚军团转入反攻，沿途夺回一度向荷鲁斯宣誓的世界。许多叛军把舰队开进恐惧之眼，追兵很难再按常规航图找到他们。",
+                    "location": "太阳系至恐惧之眼",
+                    "characters": [
+                      "罗伯特·基利曼"
+                    ],
+                    "tags": [
+                      "大清洗",
+                      "叛徒军团",
+                      "恐惧之眼"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · The Scouring timeline – How the Warhammer Studio worked with Black Library authors on the new series",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/xmlkha5o/the-scouring-timeline-how-the-warhammer-studio-worked-with-black-library-authors-on-the-new-series/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · The Great Scouring",
+                        "url": "https://wh40k.lexicanum.com/wiki/The_Great_Scouring"
+                      },
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Return to Cadia: Watch the trailer and catch up on the story of a broken world",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/wvxehbcj/return-to-cadia-watch-the-trailer-and-catch-up-on-the-story-of-a-broken-world/"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-014",
+                    "dateDisplay": "M31 · 大清洗时期",
+                    "title": "第二次建军与《阿斯塔特圣典》",
+                    "description": "基利曼希望再没有哪个指挥官能调动一整支军团发起叛乱。忠诚军团依照新的编制拆分为多个战团。帝国之拳留下了旧名，西吉斯蒙德带走另一批战士，举起了黑色圣堂的十字旗。",
+                    "location": "泰拉及各军团母星",
+                    "characters": [
+                      "罗伯特·基利曼",
+                      "罗格·多恩",
+                      "西吉斯蒙德"
+                    ],
+                    "tags": [
+                      "第二次开国",
+                      "第二次建军",
+                      "阿斯塔特圣典",
+                      "星际战士",
+                      "黑色圣堂"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Later Founding",
+                        "url": "https://wh40k.lexicanum.com/wiki/Later_Founding"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Black Templars",
+                        "url": "https://wh40k.lexicanum.com/wiki/Black_Templars"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-161",
+                    "dateDisplay": "121.M31",
+                    "title": "基利曼被送进静滞力场",
+                    "description": "基利曼在塞萨拉迎战已经升魔的福格瑞姆。利刃划开他的喉咙，极限战士把奄奄一息的原体送进静滞力场。此后数千年，来马库拉格朝圣的人还能透过力场看见那道没有愈合的伤口。",
+                    "location": "塞萨拉至马库拉格",
+                    "characters": [
+                      "罗伯特·基利曼",
+                      "福格瑞姆"
+                    ],
+                    "tags": [
+                      "极限战士",
+                      "帝皇之子",
+                      "静滞力场"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Battle of Thessala",
+                        "url": "https://wh40k.lexicanum.com/wiki/Battle_of_Thessala"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Roboute Guilliman",
+                        "url": "https://wh40k.lexicanum.com/wiki/Roboute_Guilliman"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-150",
+                    "dateDisplay": "781.M31",
+                    "title": "黑色军团发动第一次黑色远征",
+                    "description": "阿巴顿带着重组的黑色军团杀出恐惧之眼。等在航道上的黑色圣堂大元帅西吉斯蒙德登舰迎战，死在阿巴顿剑下。帝国后来收到了他的遗体，还有刻在剑上的归来宣言。",
+                    "location": "恐惧之眼出口 · 卡迪亚一带",
+                    "characters": [
+                      "阿巴顿",
+                      "西吉斯蒙德"
+                    ],
+                    "tags": [
+                      "第一次黑色远征",
+                      "黑色圣堂",
+                      "黑色军团"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · 13 Black Crusades and Now the Arks of Omen – Is Abaddon Warhammer 40,000’s Biggest Bad?",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/cIZhIO0L/13-black-crusades-and-now-the-arks-of-omen-is-abaddon-warhammer-40000s-biggest-bad/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · 1st Black Crusade",
+                        "url": "https://wh40k.lexicanum.com/wiki/1st_Black_Crusade"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Sigismund",
+                        "url": "https://wh40k.lexicanum.com/wiki/Sigismund"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-151",
+                    "dateDisplay": "M32",
+                    "title": "千子围攻狼牙堡",
+                    "description": "马格努斯利用太空野狼对他的追捕，把大批守军引离芬里斯，自己带着千子折返，攻向狼牙堡。留守的战士唤醒了沉睡在无畏机甲里的比约恩。普罗斯佩罗的旧仇，这一回打到了狼群家门口。",
+                    "location": "芬里斯 · 狼牙堡",
+                    "characters": [
+                      "马格努斯",
+                      "比约恩"
+                    ],
+                    "tags": [
+                      "千子",
+                      "太空野狼",
+                      "普罗斯佩罗"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Battle of the Fang",
+                        "url": "https://wh40k.lexicanum.com/wiki/Battle_of_the_Fang"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-152",
+                    "dateDisplay": "544–546.M32",
+                    "title": "野兽战争与兽人的战斗月亮",
+                    "description": "帝国之拳在阿达曼图亚上空遭遇一颗会移动的兽人要塞，战团几乎全军覆没。紧接着，更多这样的「战斗月亮」出现在太阳星域。帝国军反攻乌兰诺，才发现当年凯旋式的会场又成了兽人的老巢。",
+                    "location": "阿达曼图亚、泰拉、乌兰诺",
+                    "characters": [
+                      "野兽",
+                      "库尔兰"
+                    ],
+                    "tags": [
+                      "野兽战争",
+                      "帝国之拳",
+                      "兽人",
+                      "战斗月亮"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · War of the Beast",
+                        "url": "https://wh40k.lexicanum.com/wiki/War_of_the_Beast"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-153",
+                    "dateDisplay": "546.M32",
+                    "title": "刺客庭在一天内清洗高领主",
+                    "description": "野兽战争刚刚结束，刺客庭大导师范戈里奇就对泰拉高领主动了手。他安排刺客在同一天发动袭击，趁主力部队在外征战，夺取了泰拉的控制权。下一次有人能把他赶下台，已是一个世纪以后。",
+                    "location": "泰拉",
+                    "characters": [
+                      "德拉肯·范戈里奇"
+                    ],
+                    "tags": [
+                      "斩首事件",
+                      "刺客庭",
+                      "泰拉高领主"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · The Beheading",
+                        "url": "https://wh40k.lexicanum.com/wiki/The_Beheading"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-154",
+                    "dateDisplay": "780–860.M33",
+                    "title": "假原体战争",
+                    "description": "一名自称原体的人在太平星域召集追随者。战事拖了八十年，泰拉高领主最后派出五个战团，清剿被判为叛徒的十一个兄弟战团。关于那个挑起战争的人，留下的记录反倒少得多。",
+                    "location": "太平星域",
+                    "characters": [],
+                    "tags": [
+                      "伪原体",
+                      "血腥五人议会",
+                      "星际战士"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · War of the False Primarch",
+                        "url": "https://wh40k.lexicanum.com/wiki/War_of_the_False_Primarch"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-155",
+                    "dateDisplay": "401.M34",
+                    "title": "一声灵能尖啸扰乱星炬",
+                    "description": "黑色圣堂处决了一个能操纵众多星系居民的异形。它临死时发出的灵能尖啸在亚空间中放大，摧毁了无数星语者的心智。航行中的舰船突然辨不清星炬的信号，整个次星区就此失联。",
+                    "location": "帝国多处星区",
+                    "characters": [],
+                    "tags": [
+                      "黑色圣堂",
+                      "星炬",
+                      "星语者",
+                      "大嚎叫"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · The Howling",
+                        "url": "https://wh40k.lexicanum.com/wiki/The_Howling"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-156",
+                    "dateDisplay": "约 M35",
+                    "title": "新泰拉另立议会",
+                    "description": "新泰拉的议会拒绝承认泰拉高领主的管辖，自称有权统治太平星域。两个政府各自发号施令，分裂延续了九个世纪。争端还蔓延到铸造世界，机械教内部爆发了莫伊赖分裂。",
+                    "location": "太平星域 · 新泰拉",
+                    "characters": [],
+                    "tags": [
+                      "双帝国时期",
+                      "新泰拉空位期",
+                      "机械教"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Nova Terra Interregnum",
+                        "url": "https://wh40k.lexicanum.com/wiki/Nova_Terra_Interregnum"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-162",
+                    "dateDisplay": "M35",
+                    "title": "帝国舰队闯进科摩罗",
+                    "description": "一艘帝国战舰被拖进黑暗灵族的都城，追来营救的火蜥蜴也把战火带进了网道。混战中，几户旧贵族接连倒台。布下这道局的维克特借机抬高了黑心阴谋团在城里的地位。",
+                    "location": "网道 · 科摩罗",
+                    "characters": [
+                      "阿斯德鲁巴尔·维克特"
+                    ],
+                    "tags": [
+                      "黑暗灵族",
+                      "杜鲁卡利",
+                      "火蜥蜴",
+                      "黑心阴谋团"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Commorragh Raid",
+                        "url": "https://wh40k.lexicanum.com/wiki/Commorragh_Raid"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-163",
+                    "dateDisplay": "789.M35",
+                    "title": "机械教初探钛星",
+                    "description": "机械教的探勘舰发现钛星时，地面的居民还在使用简单的工具和武器。亚空间风暴阻断了后续航程，接踵而来的叛教时代又分散了泰拉的注意。帝国很久以后才知道，这个星球上的居民已经造出了自己的星舰。",
+                    "location": "银河东缘 · 钛星",
+                    "characters": [],
+                    "tags": [
+                      "钛族",
+                      "机械教",
+                      "探勘舰"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · T'au (Planet)",
+                        "url": "https://wh40k.lexicanum.com/wiki/T%27au_(Planet)"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Tau Expansion",
+                        "url": "https://wh40k.lexicanum.com/wiki/Tau_Expansion"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-157",
+                    "dateDisplay": "M36",
+                    "title": "叛教时代与血腥统治",
+                    "description": "戈吉·范迪尔一手控制帝国行政部，一手掌握国教。他把一群信奉帝皇的女战士调到身边，封她们为「帝皇新娘」。当反对范迪尔的军队打到泰拉，挡住他们的正是这支近卫军。",
+                    "location": "泰拉",
+                    "characters": [
+                      "戈吉·范迪尔"
+                    ],
+                    "tags": [
+                      "国教",
+                      "行政部",
+                      "叛教时代",
+                      "帝皇新娘"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Starting an Adepta Sororitas Army in Warhammer 40,000 – Everything You Need To Know, From Painting to Lore",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/PFyXcQCJ/starting-an-adepta-sororitas-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Age of Apostasy",
+                        "url": "https://wh40k.lexicanum.com/wiki/Age_of_Apostasy"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-158",
+                    "dateDisplay": "M36 · 血腥统治末期",
+                    "title": "多米尼卡从王座前归来",
+                    "description": "禁军带艾丽西亚·多米尼卡觐见帝皇。没人知道她在王座前听到或看到了什么。离开那里，她径直前去处决了自己一直守护的范迪尔。她和五名同伴的教诲日后分别传入战斗修女的六大修会。",
+                    "location": "泰拉 · 帝国皇宫",
+                    "characters": [
+                      "艾丽西亚·多米尼卡",
+                      "戈吉·范迪尔"
+                    ],
+                    "tags": [
+                      "国教",
+                      "战斗修女",
+                      "禁军"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Starting an Adepta Sororitas Army in Warhammer 40,000 – Everything You Need To Know, From Painting to Lore",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/PFyXcQCJ/starting-an-adepta-sororitas-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Age of Apostasy",
+                        "url": "https://wh40k.lexicanum.com/wiki/Age_of_Apostasy"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-159",
+                    "dateDisplay": "321.M37 起",
+                    "title": "三十个战团被判远征深渊",
+                    "description": "在国教清查信仰的年代，圣人巴西利乌斯判定三十个战团不够虔诚。他们得在处决和闯进恐惧之眼之间做选择。等幸存者终于回来，帝国才查明，当初给他们定罪的圣人自己就在侍奉混沌。",
+                    "location": "恐惧之眼",
+                    "characters": [
+                      "巴西利乌斯"
+                    ],
+                    "tags": [
+                      "救赎时代",
+                      "深渊远征",
+                      "星际战士"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Age of Redemption",
+                        "url": "https://wh40k.lexicanum.com/wiki/Age_of_Redemption"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Abyssal Crusade",
+                        "url": "https://wh40k.lexicanum.com/wiki/Abyssal_Crusade"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-160",
+                    "dateDisplay": "M39",
+                    "title": "安茹远征开辟卡利西斯星区",
+                    "description": "高领主授权安茹向卡利克斯星域进军。来自太阳星域的部队编成四支战斗群，另留一支预备队。黑色圣堂等战团和泰坦军团也参加了远征。战后，帝国把占领的诸世界编入卡利西斯星区。",
+                    "location": "银河北部 · 卡利西斯星区",
+                    "characters": [
+                      "戈尔根纳·安茹"
+                    ],
+                    "tags": [
+                      "安茹远征",
+                      "黑色圣堂",
+                      "泰坦军团"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Angevin Crusade",
+                        "url": "https://wh40k.lexicanum.com/wiki/Angevin_Crusade"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-164",
+                    "dateDisplay": "052.M40",
+                    "title": "奥洛泰普王朝苏醒得太迟",
+                    "description": "太空死灵在科科洛斯的墓穴中苏醒，地面上的人类却已经死光了。王朝领主率部沿着地道往里走，发现一位恶魔王子挖空了星球内部，在那里安放自己的王座。刚出墓穴的死灵也败在了它手里。",
+                    "location": "科科洛斯",
+                    "characters": [],
+                    "tags": [
+                      "太空死灵",
+                      "奥洛泰普王朝",
+                      "恶魔王子"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Cocholos",
+                        "url": "https://wh40k.lexicanum.com/wiki/Cocholos"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · M40",
+                        "url": "https://wh40k.lexicanum.com/wiki/M40"
                       }
                     ]
                   },
                   {
                     "id": "wh-016",
-                    "dateDisplay": "约M41",
-                    "title": "第41千年：没有希望的时代",
-                    "description": "银河一百万世界中，每一天都在燃烧。星界军征兵令永无止境，混沌掠夺者从不间歇，虫族吞噬星系，死灵从永恒墓穴中苏醒，灵族如鬼影徘徊。帝皇在金座上沉默，而人类仍在战斗。",
-                    "location": "银河全域",
-                    "characters": [
-                      "人类帝国",
-                      "混沌",
-                      "虫族",
-                      "死灵",
-                      "灵族"
-                    ],
+                    "dateDisplay": "M41",
+                    "title": "第 41 千年的帝国航图",
+                    "description": "一端是恐惧之眼外把守航路的卡迪亚，另一端是银河东缘与钛帝国接壤的达摩克里斯湾。当地守军还在交战，审判官已经循着一连串死寂的行星，追查从银河以外抵达的舰队。",
+                    "location": "卡迪亚、达摩克里斯湾、银河东缘",
+                    "characters": [],
                     "tags": [
-                      "M41",
-                      "当代",
-                      "黑暗千年"
+                      "人类帝国",
+                      "银河东缘"
                     ],
                     "isKeyEvent": true,
                     "sources": [
@@ -2654,6 +3919,931 @@
                         "kind": "时代综述",
                         "title": "Lexicanum：The Imperium",
                         "url": "https://wh40k.lexicanum.com/wiki/The_Imperium"
+                      },
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Return to Cadia: Watch the trailer and catch up on the story of a broken world",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/wvxehbcj/return-to-cadia-watch-the-trailer-and-catch-up-on-the-story-of-a-broken-world/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Damocles Crusade",
+                        "url": "https://wh40k.lexicanum.com/wiki/Damocles_Crusade"
+                      },
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · A Brief and Bloody History of the Tyrannic Wars",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/gsgP4Jht/a-brief-and-bloody-history-of-the-tyrannic-wars/"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-165",
+                    "dateDisplay": "M41 初期",
+                    "title": "哥特战争争夺黑石要塞",
+                    "description": "帝国海军把黑石要塞改成了守卫星系的炮台。直到阿巴顿夺走第一座，海军才发现，自己一直没能唤醒要塞真正的武器。\n\n151.M41，一支艾达海盗舰队突然闯入战场。帝国一方正担心要两面迎敌，海盗却把炮口全对准了混沌舰队。战局由此逆转。第十二次黑色远征结束时，哥特星区仍由帝国掌握，阿巴顿带走了两座黑石要塞。",
+                    "location": "哥特星区",
+                    "characters": [
+                      "阿巴顿"
+                    ],
+                    "tags": [
+                      "第十二次黑色远征",
+                      "黑石要塞",
+                      "帝国海军",
+                      "艾达灵族",
+                      "Gethsemane"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · 13 Black Crusades and Now the Arks of Omen – Is Abaddon Warhammer 40,000’s Biggest Bad?",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/cIZhIO0L/13-black-crusades-and-now-the-arks-of-omen-is-abaddon-warhammer-40000s-biggest-bad/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Gothic War",
+                        "url": "https://wh40k.lexicanum.com/wiki/Gothic_War"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Gethsemane sub-sector",
+                        "url": "https://wh40k.lexicanum.com/wiki/Gethsemane_sub-sector"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-166",
+                    "dateDisplay": "392–399.M41",
+                    "title": "马卡里乌斯打到银河西缘",
+                    "description": "太阳领主马卡里乌斯率领星界军一路向西。七年间，近千个世界被纳入帝国版图。到了晕星带，前方再也找不到可供信赖的航图。他还想继续进军，跟了他一路的将士却不肯再走了。",
+                    "location": "太平星域至晕星带",
+                    "characters": [
+                      "马卡里乌斯"
+                    ],
+                    "tags": [
+                      "马卡里乌斯远征",
+                      "星界军",
+                      "帝国卫队"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Macharian Crusade",
+                        "url": "https://wh40k.lexicanum.com/wiki/Macharian_Crusade"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-167",
+                    "dateDisplay": "约 444.M41",
+                    "title": "第一次阿米吉多顿战争",
+                    "description": "先打到这颗工业世界的是恶魔原体安格隆。他率吞世者与恐虐恶魔登上阿米吉多顿，太空野狼和行星防卫军在地面死守。赶来增援的灰骑士付出惨重伤亡，才把安格隆放逐回亚空间。",
+                    "location": "阿米吉多顿",
+                    "characters": [
+                      "安格隆",
+                      "洛根·格里姆纳"
+                    ],
+                    "tags": [
+                      "吞世者",
+                      "恐虐",
+                      "太空野狼",
+                      "灰骑士",
+                      "第一次阿米吉多顿战争"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · The First War for Armageddon",
+                        "url": "https://wh40k.lexicanum.com/wiki/The_First_War_for_Armageddon"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-168",
+                    "dateDisplay": "742–745.M41",
+                    "title": "达摩克里斯远征军止步达利斯",
+                    "description": "帝国舰队穿过达摩克里斯湾，一路收复边境世界。到了钛族的达利斯，远征军却被钛族火力和克鲁特盟军拖进僵局。此时银河东缘传回新的警报，帝国得把兵力抽去对付正在逼近的虫巢舰队。",
+                    "location": "达摩克里斯湾 · 达利斯",
+                    "characters": [],
+                    "tags": [
+                      "钛帝国",
+                      "达摩克里斯湾远征",
+                      "达利斯",
+                      "克鲁特"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Damocles Crusade",
+                        "url": "https://wh40k.lexicanum.com/wiki/Damocles_Crusade"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · First Tyrannic War",
+                        "url": "https://wh40k.lexicanum.com/wiki/First_Tyrannic_War"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-169",
+                    "dateDisplay": "745.M41",
+                    "title": "泰伦星留下的记录",
+                    "description": "审判官克里普特曼抵达泰伦星时，连海洋都消失了。守军留下的资料让他看清了袭击者的模样。他沿着一个又一个被吃空的世界追下去，发出警告。极限战士得赶在虫群抵达前守住母星。",
+                    "location": "泰伦星",
+                    "characters": [
+                      "克里普特曼"
+                    ],
+                    "tags": [
+                      "第一次泰伦战争",
+                      "贝希摩斯",
+                      "贝希摩特",
+                      "虫巢舰队"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · A Brief and Bloody History of the Tyrannic Wars",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/gsgP4Jht/a-brief-and-bloody-history-of-the-tyrannic-wars/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · First Tyrannic War",
+                        "url": "https://wh40k.lexicanum.com/wiki/First_Tyrannic_War"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-170",
+                    "dateDisplay": "745.M41",
+                    "title": "马库拉格极地要塞陷落",
+                    "description": "卡尔加把能动用的军舰和商船都派上了战场。轨道上的贝希摩斯舰队最终被击溃，地面上的救援却迟了一步。援军进入极地要塞时，极限战士第一连已经全员阵亡，终结者的遗体仍围成最后一道防线。",
+                    "location": "马库拉格",
+                    "characters": [
+                      "马涅乌斯·卡尔加"
+                    ],
+                    "tags": [
+                      "第一次泰伦战争",
+                      "贝希摩斯",
+                      "极限战士",
+                      "终结者"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · A Brief and Bloody History of the Tyrannic Wars",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/gsgP4Jht/a-brief-and-bloody-history-of-the-tyrannic-wars/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Battle for Macragge",
+                        "url": "https://wh40k.lexicanum.com/wiki/Battle_for_Macragge"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-171",
+                    "dateDisplay": "897.M41",
+                    "title": "第 101 圣所遇袭",
+                    "description": "太空死灵突袭了战斗修女驻守的第 101 圣所。等调查人员抵达，守军已经遇害。这里常被记作帝国与太空死灵首次公开接触的地点。早在这份报告之前，银河别处就已有墓穴世界苏醒。",
+                    "location": "第 101 圣所",
+                    "characters": [
+                      "伊莫特克"
+                    ],
+                    "tags": [
+                      "太空死灵",
+                      "索泰克王朝",
+                      "战斗修女"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Sanctuary 101",
+                        "url": "https://wh40k.lexicanum.com/wiki/Sanctuary_101"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-172",
+                    "dateDisplay": "901–912.M41",
+                    "title": "巴达布战争",
+                    "description": "负责守卫大漩涡边境的星辰之爪扣下应当上交的资源，围绕什一税的争执越闹越大，多个星际战士战团分别出兵助战。巴达布陷落后，重伤的休伦逃进大漩涡。后来人们再遇到他时，他已经统领着红海盗。",
+                    "location": "大漩涡边境 · 巴达布",
+                    "characters": [
+                      "卢夫特·休伦"
+                    ],
+                    "tags": [
+                      "星辰之爪",
+                      "红海盗",
+                      "什一税",
+                      "巴达布战争"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Badab War",
+                        "url": "https://wh40k.lexicanum.com/wiki/Badab_War"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Lufgt Huron",
+                        "url": "https://wh40k.lexicanum.com/wiki/Lufgt_Huron"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Red Corsairs",
+                        "url": "https://wh40k.lexicanum.com/wiki/Red_Corsairs"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-173",
+                    "dateDisplay": "941.M41",
+                    "title": "第二次阿米吉多顿战争",
+                    "description": "加兹古尔率兽人攻入阿米吉多顿。总督的防御部署接连失效，亚瑞克政委却在哈迪斯巢都把能拿起武器的人都组织了起来。兽人为了拿下这一座城耗去大量时间，给了帝国援军反攻的机会。",
+                    "location": "阿米吉多顿 · 哈迪斯巢都",
+                    "characters": [
+                      "塞巴斯蒂安·亚瑞克",
+                      "加兹古尔·萨拉卡"
+                    ],
+                    "tags": [
+                      "兽人",
+                      "碎骨者",
+                      "哈迪斯巢都",
+                      "第二次阿米吉多顿战争"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Lore of Armageddon Part 2 – The surface of Armageddon",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/uhmcsz3s/lore-of-armageddon-part-2-the-surface-of-armageddon/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Second War for Armageddon",
+                        "url": "https://wh40k.lexicanum.com/wiki/Second_War_for_Armageddon"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-174",
+                    "dateDisplay": "955.M41",
+                    "title": "圣血天使与太空死灵短暂停火",
+                    "description": "但丁率圣血天使第三连与沉默之王的军队鏖战了三个星期。泰伦虫群逼近之际，双方停火，一起对付新来的敌人。等虫群退去，两边都已伤亡惨重，各自撤走，没有重开战端。",
+                    "location": "盖亨纳",
+                    "characters": [
+                      "但丁",
+                      "沉默之王"
+                    ],
+                    "tags": [
+                      "圣血天使",
+                      "太空死灵",
+                      "泰伦虫族"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Gehenna Campaign",
+                        "url": "https://wh40k.lexicanum.com/wiki/Gehenna_Campaign"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-175",
+                    "dateDisplay": "973.M41",
+                    "title": "达姆诺斯失守",
+                    "description": "冰层下的太空死灵苏醒后，极限战士第二连赶到达姆诺斯。西卡留斯在近战中负伤，部队再也守不住整颗星球，转而掩护居民撤离。战团带走了幸存者，把矿场和城市留给了死灵。",
+                    "location": "达姆诺斯",
+                    "characters": [
+                      "卡托·西卡留斯"
+                    ],
+                    "tags": [
+                      "极限战士",
+                      "第二连",
+                      "太空死灵"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Damnos Incident",
+                        "url": "https://wh40k.lexicanum.com/wiki/Damnos_Incident"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Damnos",
+                        "url": "https://wh40k.lexicanum.com/wiki/Damnos"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-176",
+                    "dateDisplay": "990–993.M41",
+                    "title": "第二次泰伦战争蔓延到伊查四号",
+                    "description": "克拉肯分成许多支舰队，从不同方向逼近。帝国以为早就清除了伊查四号的基因窃取者，可虫巢舰队一到，成千上万的感染者从地底涌了出来。好在上次清剿留下了警讯，守军已有时间设防。",
+                    "location": "伊查四号",
+                    "characters": [
+                      "马涅乌斯·卡尔加"
+                    ],
+                    "tags": [
+                      "第二次泰伦战争",
+                      "克拉肯",
+                      "基因窃取者教派",
+                      "极限战士"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · A Brief and Bloody History of the Tyrannic Wars",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/gsgP4Jht/a-brief-and-bloody-history-of-the-tyrannic-wars/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Ichar IV Campaign",
+                        "url": "https://wh40k.lexicanum.com/wiki/Ichar_IV_Campaign"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-177",
+                    "dateDisplay": "第二次泰伦战争期间",
+                    "title": "伊瑞尔驰援伊扬登方舟",
+                    "description": "克拉肯的另一支舰队追上了伊扬登。灵族战死者越来越多，先知不得不唤醒魂石里的亡者，驱动幽冥构造体参战。曾发誓永不回来的伊瑞尔王子带着海盗舰队折返，帮故乡保住了最后一批生者。",
+                    "location": "伊扬登方舟",
+                    "characters": [
+                      "伊瑞尔王子"
+                    ],
+                    "tags": [
+                      "艾达灵族",
+                      "伊阳登",
+                      "幽冥构造体",
+                      "克拉肯",
+                      "第二次泰伦战争"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Battle of Iyanden (Kraken)",
+                        "url": "https://wh40k.lexicanum.com/wiki/Battle_of_Iyanden_(Kraken)"
+                      },
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · A Brief and Bloody History of the Tyrannic Wars",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/gsgP4Jht/a-brief-and-bloody-history-of-the-tyrannic-wars/"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-178",
+                    "dateDisplay": "997.M41 起",
+                    "title": "第三次泰伦战争从银盘下方开始",
+                    "description": "克拉肯败退还不到五年，克里普特曼又发现了新的虫巢舰队。利维坦从银河盘面下方伸出多股触须，相距遥远的星系几乎同时告急。帝国沿东部边境布置的防线，没能挡住这支舰队。",
+                    "location": "银河南部",
+                    "characters": [
+                      "克里普特曼"
+                    ],
+                    "tags": [
+                      "第三次泰伦战争",
+                      "利维坦",
+                      "虫巢舰队"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · A Brief and Bloody History of the Tyrannic Wars",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/gsgP4Jht/a-brief-and-bloody-history-of-the-tyrannic-wars/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Third Tyrannic War",
+                        "url": "https://wh40k.lexicanum.com/wiki/Third_Tyrannic_War"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-179",
+                    "dateDisplay": "998.M41 起",
+                    "title": "第三次阿米吉多顿战争",
+                    "description": "加兹古尔第二次来攻，没给亚瑞克再守一次哈迪斯的机会。兽人从轨道上投下一颗小行星，把巢都整个砸毁。登陆部队随后扑向别处，赫尔斯里奇的码头和内陆的工厂也成了战场。",
+                    "location": "阿米吉多顿 · 哈迪斯、赫尔斯里奇",
+                    "characters": [
+                      "加兹古尔·萨拉卡",
+                      "塞巴斯蒂安·亚瑞克"
+                    ],
+                    "tags": [
+                      "兽人",
+                      "碎骨者",
+                      "赫尔斯里奇",
+                      "第三次阿米吉多顿战争"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Lore of Armageddon Part 2 – The surface of Armageddon",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/uhmcsz3s/lore-of-armageddon-part-2-the-surface-of-armageddon/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Third War for Armageddon",
+                        "url": "https://wh40k.lexicanum.com/wiki/Third_War_for_Armageddon"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-180",
+                    "dateDisplay": "999.M41",
+                    "title": "极限战士重返达姆诺斯",
+                    "description": "第一次撤退时，西卡留斯没能守住达姆诺斯。二十多年后，卡尔加带着增援回来，极限战士重新向死灵的阵地进攻。这一次，帝国军打开了通往地下墓穴的道路，夺回了这颗矿业世界。",
+                    "location": "达姆诺斯",
+                    "characters": [
+                      "马涅乌斯·卡尔加",
+                      "卡托·西卡留斯"
+                    ],
+                    "tags": [
+                      "极限战士",
+                      "太空死灵",
+                      "第二次达姆诺斯之战"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Second Battle of Damnos",
+                        "url": "https://wh40k.lexicanum.com/wiki/Second_Battle_of_Damnos"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Damnos",
+                        "url": "https://wh40k.lexicanum.com/wiki/Damnos"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-181",
+                    "dateDisplay": "第三次泰伦战争期间",
+                    "title": "克里普特曼把虫群引向奥克塔琉斯",
+                    "description": "克里普特曼让死亡守望捕获活的基因窃取者，借它们把利维坦的一支舰队引入兽人领地。他盼着两边互相消耗。可兽人打得越久越强壮，虫群也能吞食战死者，孵出下一批战士。",
+                    "location": "奥克塔琉斯星区",
+                    "characters": [
+                      "克里普特曼"
+                    ],
+                    "tags": [
+                      "兽人",
+                      "泰伦虫族",
+                      "死亡守望",
+                      "第三次泰伦战争",
+                      "奥克塔瑞斯"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Octarius War",
+                        "url": "https://wh40k.lexicanum.com/wiki/Octarius_War"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-182",
+                    "dateDisplay": "M41 末期",
+                    "title": "第十三次黑色远征攻破卡迪亚",
+                    "description": "在卡迪亚地下，考尔和太空死灵收藏家塔拉辛一起启动黑石方尖碑，恐惧之眼一度开始收缩。阿巴顿转而把黑石要塞的残骸推向这颗行星。大陆破裂，防线和支撑它的方尖碑一起坍塌了。",
+                    "location": "卡迪亚",
+                    "characters": [
+                      "阿巴顿",
+                      "贝利撒留·考尔",
+                      "无尽者塔拉辛",
+                      "乌萨卡·克里德"
+                    ],
+                    "tags": [
+                      "卡地亚",
+                      "黑石要塞",
+                      "第十三次黑色远征",
+                      "恐惧之眼"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Return to Cadia: Watch the trailer and catch up on the story of a broken world",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/wvxehbcj/return-to-cadia-watch-the-trailer-and-catch-up-on-the-story-of-a-broken-world/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Cadia",
+                        "url": "https://wh40k.lexicanum.com/wiki/Cadia"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Fall of Cadia",
+                        "url": "https://wh40k.lexicanum.com/wiki/Fall_of_Cadia"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-183",
+                    "dateDisplay": "卡迪亚陷落后",
+                    "title": "大裂隙把银河一分为二",
+                    "description": "卡迪亚原址附近的裂口迅速扩展，多处亚空间风暴连成一线。裂隙另一边的领航员再也看不清泰拉的星炬。帝国把这半边银河称作「帝国暗面」。少数还能通航的缺口，随即成了各路舰队争夺的要地。",
+                    "location": "银河全境",
+                    "characters": [],
+                    "tags": [
+                      "大裂隙",
+                      "帝国暗面",
+                      "星炬",
+                      "纳赫蒙德走廊"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Great Rift",
+                        "url": "https://wh40k.lexicanum.com/wiki/Great_Rift"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Imperium Nihilus",
+                        "url": "https://wh40k.lexicanum.com/wiki/Imperium_Nihilus"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-184",
+                    "dateDisplay": "M41 末期",
+                    "title": "比耶坦方舟碎裂",
+                    "description": "伊芙蕾妮试图借助比耶坦无限回路里保存的灵魂唤醒死神伊尼德。仪式带来了死神的化身，也让方舟本体裂成数段。幸存者仍靠舰船维持联系，有人追随伊芙蕾妮，也有人永远无法原谅她。",
+                    "location": "比耶坦方舟",
+                    "characters": [
+                      "伊芙蕾妮",
+                      "伊尼德"
+                    ],
+                    "tags": [
+                      "艾达灵族",
+                      "死神军",
+                      "伊纳瑞",
+                      "伊纳里",
+                      "无限回路"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Yvraine",
+                        "url": "https://wh40k.lexicanum.com/wiki/Yvraine"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Biel-tan",
+                        "url": "https://wh40k.lexicanum.com/wiki/Biel-tan"
+                      },
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · How to use the Ynnari and Harlequins in the new Codex: Aeldari",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/swcvd7jb/how-to-use-the-ynnari-and-harlequins-in-the-new-codex-aeldari/"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-185",
+                    "dateDisplay": "卡迪亚陷落后",
+                    "title": "基利曼走出静滞力场",
+                    "description": "混沌军队已经攻入存放基利曼躯体的圣殿。大贤者考尔带来了命运之铠，死神军的伊芙蕾妮也赶到了马库拉格。静滞力场关闭后，一万年前留下的致命伤终于有了转机。醒来的原体拔剑加入了战斗。",
+                    "location": "马库拉格",
+                    "characters": [
+                      "罗伯特·基利曼",
+                      "贝利撒留·考尔",
+                      "伊芙蕾妮"
+                    ],
+                    "tags": [
+                      "极限战士",
+                      "命运之铠",
+                      "死神军"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Three Times Roboute Guilliman Triumphed Using the Power of... Careful Project Management",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/9BwYfwLE/three-times-roboute-guilliman-triumphed-using-the-power-of-careful-project-management/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Armor of Fate",
+                        "url": "https://wh40k.lexicanum.com/wiki/Armor_of_Fate"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Roboute Guilliman",
+                        "url": "https://wh40k.lexicanum.com/wiki/Roboute_Guilliman"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-186",
+                    "dateDisplay": "基利曼复苏后",
+                    "title": "泰拉远征与狮门之战",
+                    "description": "基利曼从马库拉格赶往泰拉，途中被迫改走网道，最后从月球附近脱身。此时恐虐麾下的恶魔正在冲击帝国皇宫。禁军与灰骑士在狮门苦战，等来了原体的援军。",
+                    "location": "月球至泰拉",
+                    "characters": [
+                      "罗伯特·基利曼",
+                      "帝皇"
+                    ],
+                    "tags": [
+                      "泰拉远征",
+                      "狮门之战",
+                      "禁军",
+                      "恐虐"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Terran Crusade",
+                        "url": "https://wh40k.lexicanum.com/wiki/Terran_Crusade"
+                      },
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · 3 Key Conflicts That Shaped the Destiny of the 41st Millennium",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/sM45KF7s/3-key-conflicts-that-shaped-the-destiny-of-the-41st-millennium/"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-187",
+                    "dateDisplay": "大裂隙形成后",
+                    "title": "不屈远征与原铸星际战士",
+                    "description": "奉基利曼之命，考尔用了近万年培育新一代星际战士。等原体重掌军权，第一批原铸战士跟着不屈远征舰队出发。有些人加入了濒临覆灭的旧战团，有些人则领到一面全新的战旗。",
+                    "location": "泰拉及不屈远征各舰队",
+                    "characters": [
+                      "罗伯特·基利曼",
+                      "贝利撒留·考尔"
+                    ],
+                    "tags": [
+                      "不屈远征",
+                      "原铸星际战士",
+                      "灰盾"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · 40 Years of Warhammer – Primaris Intercessors and the Dawn of a New Age",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/vsfaBtkh/40-years-of-warhammer-primaris-intercessors-and-the-dawn-of-a-new-age/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Indomitus Crusade",
+                        "url": "https://wh40k.lexicanum.com/wiki/Indomitus_Crusade"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Unnumbered Sons",
+                        "url": "https://wh40k.lexicanum.com/wiki/Unnumbered_Sons"
+                      },
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · 5 Times The Imperium Would Have Been Doomed Without Roboute Guilliman",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/1BHx3iuB/5-times-the-imperium-would-have-been-doomed-without-roboute-guilliman/"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-188",
+                    "dateDisplay": "大裂隙形成前后",
+                    "title": "巴尔保卫战",
+                    "description": "但丁向圣血天使的子团求援，守卫军团的故乡。利维坦围攻巴尔时，大裂隙撕开了天空，虫群的联系一度中断，恶魔又闯入战场。基利曼率援军赶到后，把守卫帝国暗面的重担交给了幸存的但丁。",
+                    "location": "巴尔及其卫星",
+                    "characters": [
+                      "但丁",
+                      "罗伯特·基利曼",
+                      "卡班哈"
+                    ],
+                    "tags": [
+                      "圣血天使",
+                      "巴尔之战",
+                      "利维坦",
+                      "第三次泰伦战争",
+                      "帝国暗面"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · A Brief and Bloody History of the Tyrannic Wars",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/gsgP4Jht/a-brief-and-bloody-history-of-the-tyrannic-wars/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Devastation of Baal",
+                        "url": "https://wh40k.lexicanum.com/wiki/Devastation_of_Baal"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Warden of the Imperium Nihilus",
+                        "url": "https://wh40k.lexicanum.com/wiki/Warden_of_the_Imperium_Nihilus"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-189",
+                    "dateDisplay": "不屈远征期间",
+                    "title": "瘟疫战争烧到伊亚克斯",
+                    "description": "奥特拉玛的伤兵曾被集中送往伊亚克斯休养。莫塔里安和库加斯却选中这里设伏，用「弑神瘟疫」对付前来迎战的基利曼。原体一度倒下，借帝皇的力量重回战场，反击的火焰一路烧进了纳垢花园。",
+                    "location": "奥特拉玛 · 伊亚克斯",
+                    "characters": [
+                      "罗伯特·基利曼",
+                      "莫塔里安",
+                      "库加斯"
+                    ],
+                    "tags": [
+                      "死亡守卫",
+                      "纳垢",
+                      "瘟疫战争",
+                      "极限战士"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Dark Imperium: Godblight Sees Guilliman and Mortarion Clash at Last, and We Got the Author to Spill the Beans",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/51Co0AvV/dark-imperium-godblight-sees-guilliman-and-mortarion-clash-at-last-and-we-got-the-author-to-spill-the-beans/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Plague Wars",
+                        "url": "https://wh40k.lexicanum.com/wiki/Plague_Wars"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-190",
+                    "dateDisplay": "大裂隙形成后",
+                    "title": "维吉鲁斯的多线围攻",
+                    "description": "维吉鲁斯扼守纳赫蒙德走廊的一端。兽人在城外集结，基因窃取者教派从巢都内部发难，混沌军队也扑向这条少数能穿越大裂隙的航道。卡尔加赶到后，几座城区已经无力全部守住。",
+                    "location": "纳赫蒙德走廊 · 维吉鲁斯",
+                    "characters": [
+                      "马涅乌斯·卡尔加"
+                    ],
+                    "tags": [
+                      "极限战士",
+                      "兽人",
+                      "基因窃取者教派",
+                      "黑色军团",
+                      "贫民王子"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Discover the (Very Bloody) History of Vigilus, the Lynchpin of War Zone Nachmund",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/udfAYZI5/discover-the-very-bloody-history-of-vigilus-the-lynchpin-of-war-zone-nachmund/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · War of Beasts",
+                        "url": "https://wh40k.lexicanum.com/wiki/War_of_Beasts"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-191",
+                    "dateDisplay": "维吉鲁斯战役期间",
+                    "title": "卡尔加拖住阿巴顿",
+                    "description": "卡尔加亲自迎战阿巴顿，几乎死在对方手里。就在他们交锋的这点时间里，一艘灵族舰船重创了复仇之魂号。阿巴顿要保住旗舰，只得中断决斗，离开维吉鲁斯。",
+                    "location": "维吉鲁斯近地轨道及地表",
+                    "characters": [
+                      "马涅乌斯·卡尔加",
+                      "阿巴顿"
+                    ],
+                    "tags": [
+                      "复仇之魂号",
+                      "艾达灵族",
+                      "黑色军团",
+                      "纳赫蒙德走廊"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Discover the (Very Bloody) History of Vigilus, the Lynchpin of War Zone Nachmund",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/udfAYZI5/discover-the-very-bloody-history-of-vigilus-the-lynchpin-of-war-zone-nachmund/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · War of Beasts",
+                        "url": "https://wh40k.lexicanum.com/wiki/War_of_Beasts"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-205",
+                    "dateDisplay": "大裂隙形成后",
+                    "title": "帕里亚节点里的寂静",
+                    "description": "涅菲利姆星区的黑石方尖碑连成一张网，逐步压制亚空间活动。居民失去意志，星语者越来越难向外传信。死灵的屏障能阻拦亚空间侵入，也断了闯进来的帝国舰队的退路。",
+                    "location": "涅菲利姆星区",
+                    "characters": [
+                      "沉默之王"
+                    ],
+                    "tags": [
+                      "帕里亚节点",
+                      "太空死灵",
+                      "黑石",
+                      "静默区域"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Pariah Nexus",
+                        "url": "https://wh40k.lexicanum.com/wiki/Pariah_Nexus"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Stilling",
+                        "url": "https://wh40k.lexicanum.com/wiki/Stilling"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-192",
+                    "dateDisplay": "不屈远征期间",
+                    "title": "第四舰队遭遇杀戮诅咒",
+                    "description": "不屈远征第四舰队在马拉克贝尔守卫一座巨大的灵能装置。安格隆把恐虐的力量引到这里，摧毁了合唱引擎。灵能冲击沿着战线扩散，舰队中大批刚才还在并肩作战的人，转身就向同袍开火。",
+                    "location": "马拉克贝尔",
+                    "characters": [
+                      "安格隆"
+                    ],
+                    "tags": [
+                      "不屈远征",
+                      "第四舰队",
+                      "恐虐",
+                      "杀戮诅咒"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Malakbael",
+                        "url": "https://wh40k.lexicanum.com/wiki/Malakbael"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Murder-Curse",
+                        "url": "https://wh40k.lexicanum.com/wiki/Murder-Curse"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-193",
+                    "dateDisplay": "预兆方舟战役末期",
+                    "title": "狮王重返战场",
+                    "description": "但丁倒地后，安格隆又补了一击。挡住这一下的是一面金色的盾牌。莱昂·艾尔庄森从雾中现身，在沃姆伍德与兄弟交手，最终用帝皇之盾将他放逐。\n\n这场决斗没能阻止瓦什托尔。等银光吞没沃姆伍德，他和阿巴顿要的那把「钥匙」已经铸成。",
+                    "location": "沃姆伍德",
+                    "characters": [
+                      "莱昂·艾尔庄森",
+                      "安格隆",
+                      "但丁"
+                    ],
+                    "tags": [
+                      "狮王",
+                      "暗黑天使",
+                      "圣血天使",
+                      "预兆方舟",
+                      "帝皇之盾",
+                      "Arks of Omen",
+                      "凶兆方舟",
+                      "莱恩·艾尔庄森",
+                      "瓦什托尔"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · 预兆方舟终章",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/Xye5dRYB/spoiler-alert-what-happened-when-the-dark-angels-fought-vashtorr-in-the-final-chapter-of-the-arks-of-omen-saga/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Arks of Omen Campaign",
+                        "url": "https://wh40k.lexicanum.com/wiki/Arks_of_Omen_Campaign"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Lion El'Jonson",
+                        "url": "https://wh40k.lexicanum.com/wiki/Lion_El%27Jonson"
                       }
                     ]
                   }
@@ -2661,8 +4851,148 @@
                 "chronologyRank": 80
               },
               {
-                "title": "当代势力接触档案（M41-M42）",
+                "title": "势力沿革与边境接触",
                 "events": [
+                  {
+                    "id": "wh-194",
+                    "dateDisplay": "钛族早期传说",
+                    "title": "菲奥陶恩城下的停战",
+                    "description": "钛族早期的传说把以太的出现记在一座被围困的城下。城里是后来的土氏族，城外是平原战士和空中的盟友。两名陌生人分别走进两军营地，劝双方坐到一起，谈论一个超出各自部族利益的目标。",
+                    "location": "钛星 · 菲奥陶恩",
+                    "characters": [],
+                    "tags": [
+                      "钛族",
+                      "以太",
+                      "上上善道",
+                      "氏族"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Fio'taun",
+                        "url": "https://wh40k.lexicanum.com/wiki/Fio%27taun"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Ethereals",
+                        "url": "https://wh40k.lexicanum.com/wiki/Ethereals"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-195",
+                    "dateDisplay": "M37 至 M41",
+                    "title": "钛帝国的前两次扩张",
+                    "description": "第一次扩张期间，钛族在邻近星系建立了八个成熟的殖民区，也把克鲁特等族群纳入盟约。第二次扩张把他们带到更远的地方。等贸易船来到人类定居点，帝国边防军才发现一些边境世界已经换了效忠对象。",
+                    "location": "钛星周边至银河东缘",
+                    "characters": [],
+                    "tags": [
+                      "钛族",
+                      "第一扩张球",
+                      "第二扩张球",
+                      "克鲁特",
+                      "达摩克里斯湾"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Tau Expansion",
+                        "url": "https://wh40k.lexicanum.com/wiki/Tau_Expansion"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Damocles Crusade",
+                        "url": "https://wh40k.lexicanum.com/wiki/Damocles_Crusade"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-196",
+                    "dateDisplay": "达摩克里斯远征后",
+                    "title": "远见在边疆自立",
+                    "description": "在阿尔萨斯·莫洛克，突然涌现的红色生物杀死了随军的以太。指挥官远见用当地找到的剑和护符关闭传送门。此后他留在边疆，建立了没有以太管辖的远见飞地，当地居民仍然信奉上上善道。",
+                    "location": "阿尔萨斯·莫洛克及远见飞地",
+                    "characters": [
+                      "远见"
+                    ],
+                    "tags": [
+                      "钛帝国",
+                      "晨光之刃",
+                      "以太",
+                      "远见飞地"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Ethereals Hate Him – This T’au Commander Discovered One Weird Trick to Becoming a Legend",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/5NspqPvu/ethereals-hate-him-this-tau-commander-discovered-one-weird-trick-to-becoming-a-legend/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Farsight Enclaves",
+                        "url": "https://wh40k.lexicanum.com/wiki/Farsight_Enclaves"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-197",
+                    "dateDisplay": "M41 · 第三次扩张",
+                    "title": "影阳攻占阿格雷兰",
+                    "description": "阿格雷兰的首府巢都有帝国重型坦克把守。影阳投入新式 XV104 激流战斗服，击破了这道装甲防线。帝国人熟悉的阿格雷兰，在钛族星图上从此有了另一个名字，穆古拉斯湾。",
+                    "location": "达摩克里斯湾 · 阿格雷兰",
+                    "characters": [
+                      "影阳",
+                      "安瓦"
+                    ],
+                    "tags": [
+                      "钛帝国",
+                      "第三次扩张球",
+                      "穆古拉斯湾",
+                      "激流战斗服"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Battle for Mu'gulath Bay",
+                        "url": "https://wh40k.lexicanum.com/wiki/Battle_for_Mu%27gulath_Bay"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Third Sphere of Expansion",
+                        "url": "https://wh40k.lexicanum.com/wiki/Third_Sphere_of_Expansion"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-198",
+                    "dateDisplay": "第四次扩张期间",
+                    "title": "失踪舰队与星潮枢纽",
+                    "description": "第四次扩张的舰船一齐启动新式引擎，整支舰队从钛族的探测范围里消失。多年后，通信无人机穿过裂口，重新联系上幸存者。这个通向奈姆亚环礁的异常通道有了名字，也给第五次扩张留下了入口。",
+                    "location": "达摩克里斯湾至奈姆亚环礁",
+                    "characters": [],
+                    "tags": [
+                      "钛帝国",
+                      "第四次扩张球",
+                      "星潮枢纽"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Fourth Sphere of Expansion",
+                        "url": "https://wh40k.lexicanum.com/wiki/Fourth_Sphere_of_Expansion"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Startide Nexus",
+                        "url": "https://wh40k.lexicanum.com/wiki/Startide_Nexus"
+                      }
+                    ]
+                  },
                   {
                     "id": "wh-121",
                     "dateDisplay": "M42 / FIFTH SPHERE",
@@ -2705,6 +5035,109 @@
                       {
                         "title": "Warhammer Community：Anatomy of an Oathband",
                         "url": "https://www.warhammer-community.com/en-gb/articles/766zpeqi/anatomy-of-an-oathband-how-graf01-organises-the-leagues-of-votann/"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-199",
+                    "dateDisplay": "利维坦入侵期间",
+                    "title": "一个沃坦联盟只剩一名幸存者",
+                    "description": "利维坦的一支触须袭击了恩贝格·埃格尼尔联盟。氏族战士拼死守卫先祖核心。等虫群吃尽最后一点可用的生物质，联盟只剩布里一个幸存者。他把泰伦生物的颅骨披在身上，继续猎杀毁掉故乡的敌人。",
+                    "location": "恩贝格·埃格尼尔联盟领地",
+                    "characters": [
+                      "布里·埃格尼尔森"
+                    ],
+                    "tags": [
+                      "沃坦联盟",
+                      "泰伦虫族",
+                      "利维坦",
+                      "先祖核心"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · New Codex, new lore – Understanding the Leagues of Votann",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/crvgbjec/new-codex-new-lore-understanding-the-leagues-of-votann/"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Fall of the Emberg-Aegnir Bloc",
+                        "url": "https://wh40k.lexicanum.com/wiki/Fall_of_the_Emberg-Aegnir_Bloc"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-200",
+                    "dateDisplay": "贝塔·德西玛战事期间",
+                    "title": "勘探队在海上平台突围",
+                    "description": "一艘失事舰船把沃坦勘探队留在贝塔·德西玛。队员要沿着海上设施狭窄的栈道逃出去，基因窃取者教派的巢群兄弟却在平台之间拦截他们。昔日运送物资的通道成了两边争夺的退路。",
+                    "location": "贝塔·德西玛",
+                    "characters": [],
+                    "tags": [
+                      "沃坦联盟",
+                      "基因窃取者教派",
+                      "巢群兄弟"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · Saturday Pre-orders – Leagues of Votann Battle Genestealer Cults in New Kill Team",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/bau0eyh8/saturday-pre-orders-leagues-of-votann-battle-genestealer-cults-in-new-kill-team/"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-201",
+                    "dateDisplay": "M38 末期起",
+                    "title": "扭曲螺旋教派的药厂",
+                    "description": "维乔维姆三号的研究人员把基因窃取者带进实验室，逃脱的样本感染了第一名宿主。当地贵族又被说服喝下提取液，指望改善自身。教派控制药厂后，带有异形遗传物质的制剂混进了出口药品。",
+                    "location": "维乔维姆三号",
+                    "characters": [],
+                    "tags": [
+                      "扭曲螺旋",
+                      "基因窃取者教派"
+                    ],
+                    "isKeyEvent": false,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Cult of the Twisted Helix",
+                        "url": "https://wh40k.lexicanum.com/wiki/Cult_of_the_Twisted_Helix"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wh-202",
+                    "dateDisplay": "M41 中期",
+                    "title": "死亡守望调查戈萨五号",
+                    "description": "审判庭追查戈萨五号上的异常，发现四臂帝皇教派已经渗透了整个社会。前往调查的审判官死于混血教众之手。卡西乌斯带领死亡守望杀戮小队深入当地，帝国才逐渐认清这类教派的规模。",
+                    "location": "戈萨五号",
+                    "characters": [
+                      "奥坦·卡西乌斯"
+                    ],
+                    "tags": [
+                      "四臂帝皇",
+                      "基因窃取者教派",
+                      "死亡守望"
+                    ],
+                    "isKeyEvent": true,
+                    "sources": [
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Ghosar Quintus",
+                        "url": "https://wh40k.lexicanum.com/wiki/Ghosar_Quintus"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Ortan Cassius",
+                        "url": "https://wh40k.lexicanum.com/wiki/Ortan_Cassius"
+                      },
+                      {
+                        "kind": "资料汇编",
+                        "title": "Lexicanum · Chaegryn",
+                        "url": "https://wh40k.lexicanum.com/wiki/Chaegryn"
                       }
                     ]
                   },
@@ -2874,6 +5307,11 @@
                       {
                         "title": "Warhammer Community · Titus and the Fourth Tyrannic War",
                         "url": "https://www.warhammer-community.com/en-gb/articles/wr3d2srg/who-is-lieutenant-titus-the-long-and-glorious-history-of-the-space-marine-2-hero/"
+                      },
+                      {
+                        "kind": "官方战史与设定",
+                        "title": "Warhammer Community · 利维坦与太平星域的机动舰队",
+                        "url": "https://www.warhammer-community.com/en-gb/articles/hwWRUgXH/the-lore-of-leviathan-whats-the-background-of-the-boxed-set/"
                       }
                     ]
                   },
@@ -2921,8 +5359,8 @@
       "asOf": "2026-12-21",
       "edition": "Warhammer 40,000 第11版",
       "status": "active",
-      "scope": "从天堂之战到大裂隙后的银河战事，另收九大势力与六处战区。",
-      "notice": "部分战事只能确定所属纪元。标有 VERIFIED 的条目已逐条核验。重复、有误或存疑的记载另列在附录中，保留原文和出处。",
+      "scope": "从天堂之战到大裂隙后的六处战区。大远征以后的战史按关键战役编排，钛族、沃坦氏族和基因窃取者教派另有沿革。",
+      "notice": "同一纪元的几场战争可能同时发生。日期按原始战报或资料汇编标注，能确定到哪个时期就写到哪个时期。标有 VERIFIED 的记录已逐条核验，存疑原文与出处保留在附录。",
       "excludedRecordIds": [
         "wh-001",
         "wh-003",
@@ -2951,12 +5389,87 @@
         "latin": "IMPERIUM",
         "group": "humanity",
         "tone": "百万个世界奉帝皇之名作战。",
-        "summary": "帝皇从泰拉起兵，人类帝国的疆域一度扩张到百万个世界。帝皇退居金座后，帝国的统治与防务由高领主、国教、机械修会、星际战士和帝国卫队等共同维持。",
+        "summary": "帝皇在泰拉起兵。荷鲁斯之乱后，昔日的军团分成战团，国教和泰拉高领主也先后掌权。如今星炬照不到大裂隙的另一边，帝国暗面的许多世界只能靠驻军自保。",
         "recordIds": [
           "wh-008",
+          "wh-126",
+          "wh-127",
+          "wh-128",
           "wh-010",
+          "wh-011",
+          "wh-129",
+          "wh-130",
+          "wh-134",
+          "wh-131",
+          "wh-132",
+          "wh-133",
           "wh-012",
+          "wh-135",
+          "wh-136",
+          "wh-139",
+          "wh-137",
+          "wh-138",
+          "wh-140",
+          "wh-141",
+          "wh-142",
+          "wh-143",
+          "wh-144",
+          "wh-145",
+          "wh-146",
+          "wh-147",
+          "wh-013",
+          "wh-203",
+          "wh-204",
+          "wh-148",
+          "wh-015",
+          "wh-149",
           "wh-014",
+          "wh-161",
+          "wh-150",
+          "wh-151",
+          "wh-152",
+          "wh-153",
+          "wh-154",
+          "wh-155",
+          "wh-156",
+          "wh-162",
+          "wh-163",
+          "wh-157",
+          "wh-158",
+          "wh-159",
+          "wh-160",
+          "wh-016",
+          "wh-165",
+          "wh-166",
+          "wh-167",
+          "wh-168",
+          "wh-169",
+          "wh-170",
+          "wh-171",
+          "wh-172",
+          "wh-173",
+          "wh-174",
+          "wh-175",
+          "wh-176",
+          "wh-178",
+          "wh-179",
+          "wh-180",
+          "wh-181",
+          "wh-182",
+          "wh-183",
+          "wh-185",
+          "wh-186",
+          "wh-187",
+          "wh-188",
+          "wh-189",
+          "wh-190",
+          "wh-191",
+          "wh-205",
+          "wh-192",
+          "wh-193",
+          "wh-195",
+          "wh-197",
+          "wh-202",
           "wh-115",
           "wh-116",
           "wh-117",
@@ -2978,11 +5491,50 @@
         "latin": "CHAOS",
         "group": "warp",
         "tone": "叛军、恶魔与信徒听命于不同的混沌诸神。",
-        "summary": "荷鲁斯反叛时，半数阿斯塔特军团随他倒向混沌。万年后，世界宣告者哈肯重返纳赫蒙德走廊，矛头指向桑瓜·泰拉。",
+        "summary": "荷鲁斯兵败后，叛军退入恐惧之眼。阿巴顿收拢旧部，带着黑色军团一次次出征，直到卡迪亚破碎。其他恶魔原体也各有战场，莫塔里安把瘟疫带回了基利曼的故乡。",
         "recordIds": [
+          "wh-111",
           "wh-002",
+          "wh-125",
+          "wh-129",
+          "wh-131",
+          "wh-132",
+          "wh-133",
           "wh-012",
+          "wh-135",
+          "wh-136",
+          "wh-139",
+          "wh-137",
+          "wh-138",
+          "wh-140",
+          "wh-141",
+          "wh-142",
+          "wh-143",
+          "wh-145",
+          "wh-146",
+          "wh-147",
           "wh-013",
+          "wh-203",
+          "wh-204",
+          "wh-148",
+          "wh-149",
+          "wh-161",
+          "wh-150",
+          "wh-151",
+          "wh-159",
+          "wh-164",
+          "wh-165",
+          "wh-167",
+          "wh-182",
+          "wh-183",
+          "wh-185",
+          "wh-186",
+          "wh-188",
+          "wh-189",
+          "wh-190",
+          "wh-191",
+          "wh-192",
+          "wh-193",
           "wh-118"
         ],
         "sources": [
@@ -2999,10 +5551,18 @@
         "latin": "AELDARI",
         "group": "xenos",
         "tone": "帝国陨落，幸存者走上不同的求生之路。",
-        "summary": "色孽诞生时，灵族帝国覆灭。幸存者中有些人栖身方舟世界。德鲁卡里、丑角与伊纳瑞的历史也要追溯到这场灾变。",
+        "summary": "灵族帝国覆灭后，方舟居民选择道途，德鲁卡里躲进网道深处的科摩罗。为了唤醒死神伊尼德，伊纳瑞的追随者又走到了一起。",
         "recordIds": [
+          "wh-111",
           "wh-002",
-          "wh-111"
+          "wh-124",
+          "wh-125",
+          "wh-162",
+          "wh-165",
+          "wh-177",
+          "wh-184",
+          "wh-185",
+          "wh-191"
         ],
         "sources": [
           {
@@ -3024,6 +5584,13 @@
           "wh-051",
           "wh-079",
           "wh-090",
+          "wh-164",
+          "wh-171",
+          "wh-174",
+          "wh-175",
+          "wh-180",
+          "wh-182",
+          "wh-205",
           "wh-117",
           "wh-120"
         ],
@@ -3041,10 +5608,16 @@
         "latin": "ORKS",
         "group": "xenos",
         "tone": "战帮追随军阀，在征战中迁徙壮大。",
-        "summary": "兽人战帮追随军阀，聚成一场场 Waaagh! 碎骨者再次进攻阿米吉多顿，亚瑞克也回到了这颗星球。",
+        "summary": "军阀打赢的仗越多，来投奔的战帮就越多。野兽一度把战斗月亮开到泰拉附近。数千年后，碎骨者加兹古尔又盯上了阿米吉多顿。",
         "recordIds": [
           "wh-069",
           "wh-113",
+          "wh-130",
+          "wh-152",
+          "wh-173",
+          "wh-179",
+          "wh-181",
+          "wh-190",
           "wh-115",
           "wh-116"
         ],
@@ -3062,8 +5635,18 @@
         "latin": "TYRANIDS",
         "group": "xenos",
         "tone": "虫巢意志驱使舰队，吞噬一颗又一颗星球。",
-        "summary": "虫巢舰队吞噬沿途世界，也在战斗中不断适应对手。第四次泰伦战争中，利维坦改变进攻方向，帝国被迫分兵。",
+        "summary": "贝希摩斯冲向马库拉格，克拉肯分头进攻人类世界和灵族方舟。如今利维坦的触须已伸到银河西缘。一颗星球落入虫群手里，连留给下一批殖民者的海水都不会剩下。",
         "recordIds": [
+          "wh-169",
+          "wh-170",
+          "wh-174",
+          "wh-176",
+          "wh-177",
+          "wh-178",
+          "wh-181",
+          "wh-188",
+          "wh-199",
+          "wh-123",
           "wh-119"
         ],
         "sources": [
@@ -3082,8 +5665,12 @@
         "tone": "教徒潜伏数代，等待「飞升之日」。",
         "summary": "教派用几代人的时间渗入工厂、行政机构和驻军。「飞升之日」到来，教众公开起义，以灵能信标为虫巢舰队引路。",
         "recordIds": [
-          "wh-123",
-          "wh-119"
+          "wh-176",
+          "wh-190",
+          "wh-200",
+          "wh-201",
+          "wh-202",
+          "wh-123"
         ],
         "sources": [
           {
@@ -3103,8 +5690,15 @@
         "latin": "T'AU EMPIRE",
         "group": "xenos",
         "tone": "不同种族在「上上善道」的旗帜下向外扩张。",
-        "summary": "钛帝国从奈姆亚环礁向查尔纳斯推进。第五次扩张球抵达维迪克一带，外交谈判、秘密行动与舰队交战同时展开。",
+        "summary": "达摩克里斯湾曾是钛族与人类远征军的战场。一次试航让钛族失去了整支舰队，也打开通往远方的星潮枢纽。第五次扩张的舰船正沿着这条路驶向查尔纳斯。",
         "recordIds": [
+          "wh-163",
+          "wh-168",
+          "wh-194",
+          "wh-195",
+          "wh-196",
+          "wh-197",
+          "wh-198",
           "wh-121"
         ],
         "sources": [
@@ -3127,7 +5721,9 @@
         "tone": "来自银河核心的氏族以契约结盟。",
         "summary": "沃坦联盟的自治氏族独立于人类帝国，以先祖核心和誓约维系联系。誓约战帮、勘探队和商队已将活动范围扩展到银河核心之外。",
         "recordIds": [
-          "wh-122"
+          "wh-122",
+          "wh-199",
+          "wh-200"
         ],
         "sources": [
           {
@@ -3164,7 +5760,12 @@
             "url": "https://www.warhammer-community.com/en-gb/articles/hfd3qxcr/warhammer-40000-lore-what-is-operation-imperator/"
           }
         ],
-        "dispatch": "星界军能联络到的最后一支星语者合唱团就在这座巢都。信号传出去后，几支原本各自为战的舰队有了同一个目标。"
+        "dispatch": "星界军能联络到的最后一支星语者合唱团就在这座巢都。信号传出去后，几支原本各自为战的舰队有了同一个目标。",
+        "historyRecordIds": [
+          "wh-167",
+          "wh-173",
+          "wh-179"
+        ]
       },
       {
         "id": "death-mire",
@@ -3188,7 +5789,12 @@
             "url": "https://www.warhammer-community.com/en-gb/articles/qbmycfzj/the-siege-of-death-mire-ends-who-won/"
           }
         ],
-        "dispatch": "三周的玩家战役以平局收场。帝国赢下前两处战场，兽人扳回后两处。官方公布的 53.7% 是兽人玩家在巢都核心的胜率。"
+        "dispatch": "三周的玩家战役以平局收场。帝国赢下前两处战场，兽人扳回后两处。官方公布的 53.7% 是兽人玩家在巢都核心的胜率。",
+        "historyRecordIds": [
+          "wh-173",
+          "wh-179",
+          "wh-115"
+        ]
       },
       {
         "id": "vespator-front",
@@ -3216,7 +5822,12 @@
             "url": "https://www.warhammer-community.com/en-gb/articles/h0ecbqlt/500-worlds-titus-what-makes-other-necrons-so-scared-of-nekrosor-ammentar/"
           }
         ],
-        "dispatch": "泰图斯还要兼顾马库拉格和奥特拉玛腹地的安全。他身边既有二连老兵，也有统率防卫舰队的凡人军官。"
+        "dispatch": "泰图斯还要兼顾马库拉格和奥特拉玛腹地的安全。他身边既有二连老兵，也有统率防卫舰队的凡人军官。",
+        "historyRecordIds": [
+          "wh-170",
+          "wh-175",
+          "wh-180"
+        ]
       },
       {
         "id": "nachmund-gauntlet",
@@ -3240,7 +5851,12 @@
             "url": "https://www.warhammer-community.com/en-gb/articles/llvpv2wh/nachmund-gauntlet-crusade-campaigns-continue-in-warhammer-40000-as-haarken-worldclaimer-returns/"
           }
         ],
-        "dispatch": "纳赫蒙德是少数能穿越大裂隙的航道之一。行星上的堡垒和太空港都成了争夺目标，战斗修女也赶来增援。"
+        "dispatch": "纳赫蒙德是少数能穿越大裂隙的航道之一。行星上的堡垒和太空港都成了争夺目标，战斗修女也赶来增援。",
+        "historyRecordIds": [
+          "wh-183",
+          "wh-190",
+          "wh-191"
+        ]
       },
       {
         "id": "fourth-tyrannic-war",
@@ -3268,7 +5884,16 @@
             "url": "https://www.warhammer-community.com/en-gb/articles/wr3d2srg/who-is-lieutenant-titus-the-long-and-glorious-history-of-the-space-marine-2-hero/"
           }
         ],
-        "dispatch": "太平星域不少守军头一回见到泰伦虫族。求援信送到泰拉时，西部各地还在各自应战。"
+        "dispatch": "太平星域不少守军头一回见到泰伦虫族。求援信送到泰拉时，西部各地还在各自应战。",
+        "historyRecordIds": [
+          "wh-169",
+          "wh-170",
+          "wh-176",
+          "wh-177",
+          "wh-178",
+          "wh-181",
+          "wh-188"
+        ]
       },
       {
         "id": "pariah-nexus",
@@ -3292,7 +5917,10 @@
             "url": "https://www.warhammer-community.com/en-gb/articles/QIdVW6Hv/the-adeptus-mechanicus-have-their-ocular-arrays-fixed-on-the-pariah-nexus-in-the-upcoming-crusade-book/"
           }
         ],
-        "dispatch": "考尔率领机械修会舰队前来增援。可在这位大贤者的计划里，采集黑石比救人更要紧。"
+        "dispatch": "考尔率领机械修会舰队前来增援。可在这位大贤者的计划里，采集黑石比救人更要紧。",
+        "historyRecordIds": [
+          "wh-205"
+        ]
       }
     ]
   }

@@ -5,7 +5,7 @@ bodyClass: world-ff14 ff-reflections-page
 pageType: ff14-reflections
 worldId: ff14
 catalogArt: prism
-description: 原初世界与十三个镜像世界曾是一体。星盘上亮起的标记代表已有编年记录的世界。
+description: 点亮一处镜像，读当地的故事。金色标记指向原初世界的灵灾记录，编号据水晶公的演示推定。
 cssFiles:
   - base.css
   - nav.css
@@ -24,8 +24,9 @@ cssFiles:
     <div><h1 id="reflection-title">镜界棱镜</h1><p>{{ description }}</p></div>
     <div class="catalog-meta ff-atlas-legend">
       <span><i class="is-source"></i>原初世界</span>
-      <span><i class="is-recorded"></i>已有记录</span>
-      <span><i class="is-quiet"></i>暂无独立记录</span>
+      <span><i class="is-recorded"></i>已有见闻</span>
+      <span><i class="is-rejoined"></i>合并推定</span>
+      <span><i class="is-quiet"></i>尚无确证</span>
     </div>
   </header>
 
@@ -80,10 +81,13 @@ cssFiles:
           <h2>{{ reflection.name }}</h2>
           {% if reflection.latin %}<small>{{ reflection.latin }}</small>{% endif %}
         </header>
+        {% if reflection.tone === 'rejoined' %}
+        <p class="ff-inference">水晶公演示世界合并时没有念出编号。按画面顺序推算，这次灵灾可能与{{ reflection.name }}有关。以下是原初世界留下的记载。</p>
+        {% endif %}
         <p>{{ reflection.summary }}</p>
         <div class="ff-reflection-records">
           {% if reflection.records.length %}
-          <span>相关编年 · {{ reflection.records.length }} 条</span>
+          <span>{% if reflection.tone === "rejoined" %}原初世界的记载{% else %}相关编年{% endif %} · {{ reflection.records.length }} 条</span>
           {% for record in reflection.records %}
           <a href="./ff14-chronicle.html#{{ record.id }}"><time>{{ readingCopy[record.id].readingDate or record.dateDisplay }}</time><strong>{{ readingCopy[record.id].readingTitle or record.title }}</strong><i>→</i></a>
           {% endfor %}
@@ -103,8 +107,8 @@ cssFiles:
   </div>
 
   <aside class="ff-model-rule frame">
-    <strong>收录说明</strong>
-    <p>编号 1 至 13 只用于镜像世界。第八灵灾发生在另一条时间线上，天外文明与联动世界 Vana’diel 也不计入这十三个世界。</p>
+    <strong>怎样读星盘</strong>
+    <p>星盘标出的是原初世界和十三个镜像世界。七次合并与各世界编号的对应关系来自对「灵光卫」任务画面的解读。第八灵灾发生在另一条时间线上，天外文明和联动世界也另作区分。</p>
     <a href="https://na.finalfantasyxiv.com/lodestone/topics/detail/97a2a4790be2d450e2737f8a53e8d0ce19fc122d" target="_blank" rel="noopener noreferrer">设定参考 / Encyclopædia Eorzea III ↗</a>
   </aside>
 </article>

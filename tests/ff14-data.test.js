@@ -38,26 +38,30 @@ test('FFXIV current chronicle separates the old-star finale from the new adventu
   const latestIds = latestEra.events.map(record => record.id);
 
   assert.equal(latestEra.id, 'newfound-adventure');
-  assert.deepEqual(latestIds, [
-    'ff14-332',
-    'ff14-333',
-    'ff14-334',
-    'ff14-335',
-    'ff14-patch-071',
-    'ff14-patch-072',
-    'ff14-336',
-    'ff14-patch-074',
-    'ff14-337',
-    'ff14-338',
+  assert.deepEqual(latestIds.map(id => id.slice(5)), [
+    '332', '381', '382', '383', '384', '385', '386', '387', '388', '389', '390', '391',
+    '333', '334', '392', '393', '394', '395', '335', '396', '397', '398',
+    'patch-071', 'patch-072', '336', 'patch-074', '337', '399', '400', '401', '338',
   ]);
   assert.match(latestEra.events[0].title, /崭新的冒险/);
-  assert.deepEqual(latestEra.events.slice(4).map(entry => entry.title), [
-    '与未知邂逅', '永久探求者', '明日的路标', '雾中奇境', '天际的行路·第一部', '天际的行路·第二部',
+  const versions = mainline.eras.slice(-5).flatMap(era => era.events)
+    .flatMap(entry => entry.tags.filter(tag => /^\d+\.\d+$/.test(tag)));
+  assert.deepEqual([...new Set(versions.filter(v => Number(v) >= 4.4))], [
+    '4.4', '4.5', '4.56', '5.0', '5.1', '5.2', '5.3', '5.4', '5.5', '5.55', '6.0',
+    '6.1', '6.2', '6.3', '6.4', '6.5', '6.55', '7.0', '7.1', '7.2', '7.3', '7.4', '7.5', '7.56',
+  ]);
+  assert.deepEqual(latestEra.events.slice(-9).map(entry => entry.title), [
+    '与未知邂逅', '永久探求者', '明日的路标', '雾中奇境', '天际的行路·第一部', '凌冬会的主张',
+    '曾经的雪景与突如其来的寒风', '冻结的世界', '天际的行路·第二部',
   ]);
   const latest = latestEra.events.at(-1);
   assert.match(latest.description, /大至日/);
   assert.ok(latest.sources.some(source => source.title === 'Patch 7.56 Notes'));
-  assert.deepEqual(data.archive.journeys.at(-1).recordIds, latestIds.slice(1));
+  const stops = data.archive.journeys.at(-1).recordIds;
+  assert.equal(stops[0], 'ff14-333');
+  assert.equal(stops.at(-1), latest.id);
+  assert.deepEqual(stops, latestIds.filter(id => stops.includes(id)));
+  assert.ok(stops.includes('ff14-401'));
 });
 
 test('FFXIV 6.0 era contains Endwalker events rather than reclassified earlier dialogue', () => {
@@ -65,13 +69,13 @@ test('FFXIV 6.0 era contains Endwalker events rather than reclassified earlier d
   const mainline = data.subEntities[0].timeline.branches.find(branch => branch.id === 'mainline');
   const endwalker = mainline.eras.find(era => era.id === 'endwalker');
 
-  assert.deepEqual(endwalker.events.map(record => record.id), [
-    'ff14-327',
-    'ff14-328',
-    'ff14-329',
-    'ff14-330',
-    'ff14-331',
+  assert.deepEqual(endwalker.events.map(record => Number(record.id.slice(5))), [
+    371, 372, 373, 374, 375, 328, 327, 376, 377, 329, 378, 330, 379, 380, 331,
   ]);
+  const report = mainline.eras.find(era => era.id === 'endwalker-history');
+  assert.equal(report.events.length, 14);
+  assert.match(report.events.find(r => r.id === 'ff14-022').dateDisplay, /第六星历 1311 年/);
+  assert.ok(report.events.every(r => r.sources.some(s => s.title.includes('末日的真相'))));
   for (const record of endwalker.events) {
     assert.match(record.dateDisplay, /6\.0/);
     assert.ok(record.tags.includes('6.0'));
@@ -104,7 +108,7 @@ test('every published FFXIV record has a traceable source', () => {
   const data = loadData();
   const records = data.subEntities[0].timeline.branches.flatMap(branch => collectRecords(branch));
 
-  assert.ok(records.length >= 449);
+  assert.ok(records.length >= 588);
   for (const record of records) {
     assert.ok(
       record.sources?.some(source => /^https:\/\//.test(source.url)),
@@ -125,8 +129,15 @@ test('FFXIV catalog exposes only admitted clear media alongside fourteen reflect
   assert.equal(catalog.reflections.length, 14);
   assert.deepEqual(
     catalog.reflections.filter(reflection => reflection.recordIds.length > 0).map(item => item.id),
-    ['source', 'reflection-1', 'reflection-9', 'reflection-13'],
+    ['source', ...[1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13].map(n => 'reflection-' + n)],
   );
+  const inferred = catalog.reflections.filter(world => world.tone === 'rejoined');
+  assert.deepEqual(inferred.map(r => r.recordIds[0]), [
+    'ff14-033', 'ff14-042', 'ff14-029', 'ff14-046', 'ff14-217', 'ff14-048', 'ff14-031',
+  ]);
+  assert.ok(inferred.every(r => r.status.includes('推定') && r.sources.some(s => s.url.endsWith('/The_Reflections'))));
+  assert.deepEqual(catalog.reflections[4].recordIds, ['ff14-400', 'ff14-401', 'ff14-338']);
+  assert.deepEqual(catalog.reflections.filter(r => r.tone === 'quiet').map(r => r.id), ['reflection-8', 'reflection-11']);
   assert.equal(catalog.journeys.length, 8);
   assert.deepEqual(
     catalog.journeys.map(journey => journey.id),

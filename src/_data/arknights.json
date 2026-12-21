@@ -14,7 +14,7 @@
     {
       "id": "main",
       "name": "主线编年史",
-      "description": "泰拉大陆主线时间线，收录从纪元前到遥远未来的关键事件。",
+      "description": "泰拉历下的主线与活动，联动故事和塔卫二另作标注。",
       "timeline": {
         "branches": [
           {
@@ -48,12 +48,37 @@
                     ]
                   },
                   {
+                    "id": "evt-877",
+                    "dateRaw": "前文明时期",
+                    "dateDisplay": "前文明时期",
+                    "datePrecision": "unknown",
+                    "title": "「安眠桥」的实验留下了什么",
+                    "description": "研究者试图把物质和生命一并写入数据。实验没能达到最初的目的，倒是留下了另一个问题。怎样传递这些数据，才能让它们在途中尽量少受损失？凯尔希后来向博士解释源石时，提到了由此而来的模型。",
+                    "characters": [
+                      "凯尔希",
+                      "博士"
+                    ],
+                    "isLargeEvent": true,
+                    "isConcurrent": false,
+                    "isKeyEvent": true,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "15-9 行动后",
+                        "url": "https://prts.wiki/w/15-9_%E5%87%8F%E5%8E%8B%E7%97%87%E5%80%99/END",
+                        "title": "15-9 减压症候"
+                      }
+                    ]
+                  },
+                  {
                     "id": "evt-002",
                     "dateRaw": "纪元前",
                     "dateDisplay": "前文明时期",
                     "datePrecision": "unknown",
                     "title": "AMa-10项目取得成果,以双生循环系统为核心研发",
-                    "description": "AMa-10项目取得成果,以双生循环系统为核心研发的机械生命诞生,但没有等到量产的机会",
+                    "description": "AMa-10 是一种用双生循环系统维持运作的机械生命。预言家后来给它取名凯尔希。",
                     "characters": [],
                     "isLargeEvent": false,
                     "isConcurrent": false,
@@ -66,6 +91,33 @@
                         "text": "档案资料四",
                         "url": "https://prts.wiki/w/Mon3tr#干员档案",
                         "title": "Mon3tr"
+                      },
+                      {
+                        "text": "BB-8 行动后",
+                        "url": "https://prts.wiki/w/BB-8_%E7%BB%88%E5%B1%80%E5%80%92%E8%AE%A1%E6%97%B6/END",
+                        "title": "BB-8 终局倒计时/END"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-878",
+                    "dateRaw": "前文明时期",
+                    "dateDisplay": "前文明时期",
+                    "datePrecision": "unknown",
+                    "title": "巨兽的细胞与精灵的来历",
+                    "description": "《无中生有》的附记里，精灵的起源可以追溯到前文明的一项实验。研究者把人类和巨兽的细胞结合在了一起。",
+                    "characters": [],
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "见字图册：结局·肆：无中生有 附加文本PART 2",
+                        "url": "https://prts.wiki/w/%E5%B2%81%E7%9A%84%E7%95%8C%E5%9B%AD%E5%BF%97%E5%BC%82#%E8%A7%81%E5%AD%97%E5%9B%BE%E5%86%8C",
+                        "title": "岁的界园志异"
                       }
                     ]
                   },
@@ -92,6 +144,26 @@
                         "text": "CW-9 行动后",
                         "url": "https://prts.wiki/w/CW-9_%E6%81%A9%E6%80%A8%E7%BA%A0%E8%91%9B/END",
                         "title": "CW-9 恩怨纠葛/END"
+                      },
+                      {
+                        "text": "CW-ST-3",
+                        "url": "https://prts.wiki/w/CW-ST-3_%E7%95%99%E4%B8%8B%E7%9A%84%E4%BA%BA/NBT",
+                        "title": "CW-ST-3 留下的人"
+                      },
+                      {
+                        "text": "“预言家”的录音",
+                        "url": "https://www.bilibili.com/video/BV1dM4m1k7TK",
+                        "title": "官方资料"
+                      },
+                      {
+                        "text": "模组【新生代】基础信息",
+                        "url": "https://prts.wiki/w/%E6%B5%8A%E5%BF%83%E6%96%AF%E5%8D%A1%E8%92%82#%E6%96%B0%E7%94%9F%E4%BB%A3",
+                        "title": "浊心斯卡蒂"
+                      },
+                      {
+                        "text": "BB-ST-2",
+                        "url": "https://prts.wiki/w/BB-ST-2_%E5%9C%A8%E7%96%B2%E6%83%AB%E4%B8%AD%E8%8B%8F%E9%86%92/NBT",
+                        "title": "BB-ST-2 在疲惫中苏醒"
                       }
                     ]
                   },
@@ -114,6 +186,11 @@
                         "text": "15-12 行动前",
                         "url": "https://prts.wiki/w/15-12_%E7%9B%AE%E5%87%BB%E4%BC%97%E7%A5%9E%E6%AD%BB%E4%BA%A1%E7%9A%84%E8%8D%92%E5%8E%9F/BEG",
                         "title": "15-12 目击众神死亡的荒原/BEG"
+                      },
+                      {
+                        "text": "模组【新生代】基础信息",
+                        "url": "https://prts.wiki/w/%E6%B5%8A%E5%BF%83%E6%96%AF%E5%8D%A1%E8%92%82#%E6%96%B0%E7%94%9F%E4%BB%A3",
+                        "title": "浊心斯卡蒂"
                       }
                     ]
                   },
@@ -123,7 +200,7 @@
                     "dateDisplay": "前文明 · TT 197/19/09",
                     "datePrecision": "unknown",
                     "title": "AMa-10项目取得成果,以双生循环系统为核心研发",
-                    "description": "AMa-10项目取得成果,以双生循环系统为核心研发的机械生命诞生,但没有等到量产的机会",
+                    "description": "Mon3tr 的档案为 AMa-10 留下了这一天的记录。这项计划做出了能运转的机械生命，却没能等到量产。",
                     "characters": [],
                     "isLargeEvent": false,
                     "isConcurrent": false,
@@ -136,6 +213,31 @@
                         "text": "档案资料四",
                         "url": "https://prts.wiki/w/Mon3tr#干员档案",
                         "title": "Mon3tr"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-879",
+                    "dateRaw": "前文明时期",
+                    "dateDisplay": "前文明时期",
+                    "datePrecision": "unknown",
+                    "title": "陆最后一次召集四位海神",
+                    "description": "海里的幸存者纷纷离去。陆给自己注射药物，嘱咐四位海神在她死后分食遗体，好让她积累的知识留在海里，并抹去祂们对人类的记忆。",
+                    "characters": [
+                      "陆"
+                    ],
+                    "location": "海底研究站",
+                    "isLargeEvent": true,
+                    "isConcurrent": false,
+                    "isKeyEvent": true,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "模组【新生代】基础信息",
+                        "url": "https://prts.wiki/w/%E6%B5%8A%E5%BF%83%E6%96%AF%E5%8D%A1%E8%92%82#%E6%96%B0%E7%94%9F%E4%BB%A3",
+                        "title": "浊心斯卡蒂"
                       }
                     ]
                   },
@@ -213,12 +315,44 @@
                     ]
                   },
                   {
+                    "id": "evt-020",
+                    "dateRaw": "纪元前",
+                    "dateDisplay": "泰拉纪元前，年份不详",
+                    "datePrecision": "unknown",
+                    "title": "神民和先民从塔卫二“降临”至泰拉",
+                    "description": "搭载神民和先民的飞船从塔卫二来到泰拉。降落的具体年份未定。",
+                    "characters": [],
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "BB-7 行动前",
+                        "url": "https://prts.wiki/w/BB-7_%E9%98%B4%E5%BD%B1%E6%98%BE%E7%8E%B0/BEG",
+                        "title": "BB-7 阴影显现/BEG"
+                      },
+                      {
+                        "text": "BB-8 行动后",
+                        "url": "https://prts.wiki/w/BB-8_%E7%BB%88%E5%B1%80%E5%80%92%E8%AE%A1%E6%97%B6/END",
+                        "title": "BB-8 终局倒计时/END"
+                      },
+                      {
+                        "text": "15-17 行动后",
+                        "url": "https://prts.wiki/w/15-17_%E2%80%9C%E5%A5%B9%E2%80%9D/END/SP2",
+                        "title": "15-17 “她”"
+                      }
+                    ]
+                  },
+                  {
                     "id": "evt-009",
                     "dateRaw": "纪元前",
                     "dateDisplay": "泰拉纪元前未知年份",
                     "datePrecision": "unknown",
                     "title": "预言家提前苏醒,对这片名为泰拉的大地进行了勘测,给",
-                    "description": "预言家提前苏醒,对这片名为泰拉的大地进行了勘测,给AMa-10命名为“凯尔希”,将其放出",
+                    "description": "预言家休眠一万个自然日后提前醒来，勘察了泰拉的地表，给 AMa-10 取名凯尔希。预言家回到石棺，凯尔希独自出发，去寻找其他生命。",
                     "characters": [
                       "凯尔希",
                       "预言家"
@@ -244,6 +378,84 @@
                         "text": "档案资料四",
                         "url": "https://prts.wiki/w/Mon3tr#干员档案",
                         "title": "Mon3tr"
+                      },
+                      {
+                        "text": "17-18 行动前",
+                        "url": "https://prts.wiki/w/17-18_%E7%81%B5%E9%AD%82%E6%82%84%E7%84%B6/BEG",
+                        "title": "17-18 灵魂悄然"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-880",
+                    "dateRaw": "泰拉纪元前，年份不详",
+                    "dateDisplay": "泰拉纪元前，年份不详",
+                    "datePrecision": "unknown",
+                    "title": "凯尔希把北方的同伴葬在冻土里",
+                    "description": "离开石棺后，凯尔希一路向北。在一群鸟中，她遇到了一个能与她交流的个体。他们同行多年。旅伴死后，凯尔希把它埋在离石棺不远的冻土下。",
+                    "characters": [
+                      "凯尔希"
+                    ],
+                    "location": "北方冻土",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "17-18 行动前",
+                        "url": "https://prts.wiki/w/17-18_%E7%81%B5%E9%AD%82%E6%82%84%E7%84%B6/BEG",
+                        "title": "17-18 灵魂悄然"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-881",
+                    "dateRaw": "泰拉纪元前，年份不详",
+                    "dateDisplay": "泰拉纪元前，年份不详",
+                    "datePrecision": "unknown",
+                    "title": "争夺石棺的部落",
+                    "description": "几支部落在遗迹前相遇。他们语言不通，都把石棺当作神迹。长矛决定了谁能留下来。尸体间蔓延的瘟疫又夺走了胜者的性命。",
+                    "characters": [],
+                    "location": "石棺遗迹",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "17-18 行动前",
+                        "url": "https://prts.wiki/w/17-18_%E7%81%B5%E9%AD%82%E6%82%84%E7%84%B6/BEG",
+                        "title": "17-18 灵魂悄然"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-882",
+                    "dateRaw": "泰拉纪元前，年份不详",
+                    "dateDisplay": "泰拉纪元前，年份不详",
+                    "datePrecision": "unknown",
+                    "title": "凯尔希向萨米求援",
+                    "description": "距凯尔希第一次走到大地北端，已经过去了数千年。北方星门后的邪魔威胁到整片大地，她为此找到了萨米。",
+                    "characters": [
+                      "凯尔希"
+                    ],
+                    "location": "萨米",
+                    "isLargeEvent": true,
+                    "isConcurrent": false,
+                    "isKeyEvent": true,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "17-18 行动前",
+                        "url": "https://prts.wiki/w/17-18_%E7%81%B5%E9%AD%82%E6%82%84%E7%84%B6/BEG",
+                        "title": "17-18 灵魂悄然"
                       }
                     ]
                   },
@@ -298,6 +510,16 @@
                         "text": "结局四 - 无中生有",
                         "url": "https://prts.wiki/w/RO5-END-4/NBT",
                         "title": "RO5-END-4/NBT"
+                      },
+                      {
+                        "text": "WB-9 行动后",
+                        "url": "https://prts.wiki/w/WB-9_%E2%80%9C%E5%86%AC%E8%97%8F%E2%80%9D/END",
+                        "title": "WB-9 “冬藏”"
+                      },
+                      {
+                        "text": "《明日方舟》特别映像-【炎：劫争】",
+                        "url": "https://www.bilibili.com/video/BV15G4y1w7KE",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -430,7 +652,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-018",
@@ -446,7 +674,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-019",
@@ -469,33 +703,6 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
-                      }
-                    ]
-                  },
-                  {
-                    "id": "evt-020",
-                    "dateRaw": "-9000",
-                    "dateDisplay": "约泰拉纪元前9000年",
-                    "datePrecision": "approximate",
-                    "title": "神民和先民从塔卫二“降临”至泰拉",
-                    "description": "神民和先民从塔卫二“降临”至泰拉",
-                    "characters": [],
-                    "isLargeEvent": false,
-                    "isConcurrent": false,
-                    "isKeyEvent": false,
-                    "isDivergePoint": false,
-                    "crossRefs": [],
-                    "divergesTo": [],
-                    "prtsSources": [
-                      {
-                        "text": "BB-7 行动前",
-                        "url": "https://prts.wiki/w/BB-7_%E9%98%B4%E5%BD%B1%E6%98%BE%E7%8E%B0/BEG",
-                        "title": "BB-7 阴影显现/BEG"
-                      },
-                      {
-                        "text": "BB-8 行动后",
-                        "url": "https://prts.wiki/w/BB-8_%E7%BB%88%E5%B1%80%E5%80%92%E8%AE%A1%E6%97%B6/END",
-                        "title": "BB-8 终局倒计时/END"
                       }
                     ]
                   },
@@ -549,6 +756,11 @@
                         "text": "MT-8 行动后",
                         "url": "https://prts.wiki/w/MT-8_%E6%9C%9D%E5%9C%A3/END",
                         "title": "MT-8 朝圣/END"
+                      },
+                      {
+                        "text": "《明日方舟》特别映像-【拉特兰：圣灵】",
+                        "url": "https://www.bilibili.com/video/BV1Ac411J7Ki",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -582,7 +794,7 @@
                     "dateDisplay": "约泰拉纪元前8000年",
                     "datePrecision": "approximate",
                     "title": "有记载的第一场天灾降临泰拉这一场天灾摧毁了第一座卡",
-                    "description": "有记载的第一场天灾降临泰拉这一场天灾摧毁了第一座卡兹戴尔,提卡兹更名为“萨卡兹”,同时造成了深远的影响",
+                    "description": "有记载的第一场天灾摧毁了最早的卡兹戴尔。这一场天灾夺去了守城者的肉身，他们成了死魂灵。此后，提卡兹有了「萨卡兹」这个名字。",
                     "characters": [],
                     "isLargeEvent": false,
                     "isConcurrent": false,
@@ -595,6 +807,16 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
+                      },
+                      {
+                        "text": "14-17 行动前",
+                        "url": "https://prts.wiki/w/14-17_%E6%A0%B8%E5%BF%83%E8%88%B1%E6%94%BB%E9%98%B2%E6%88%98/BEG",
+                        "title": "14-17 核心舱攻防战"
                       }
                     ]
                   },
@@ -621,6 +843,33 @@
                     ]
                   },
                   {
+                    "id": "evt-883",
+                    "dateRaw": "约泰拉纪元前8000至7000",
+                    "dateDisplay": "约泰拉纪元前 8000 至 7000 年",
+                    "datePrecision": "approximate",
+                    "title": "兽主的来历",
+                    "description": "一场天灾改变了部分先民祖先的生命形态。他们脱离了原来的躯体，以超域精魂的形式存续。这些生命后来被称为兽主。",
+                    "characters": [],
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "《明日方舟》特别映像[兽主：无形的同行者",
+                        "url": "https://www.bilibili.com/video/BV1Ty1tY2E9K",
+                        "title": "官方资料"
+                      },
+                      {
+                        "text": "大地巡旅",
+                        "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
+                        "title": "PRTS"
+                      }
+                    ]
+                  },
+                  {
                     "id": "evt-026",
                     "dateRaw": "-8000",
                     "dateDisplay": "约泰拉纪元前8000年",
@@ -634,7 +883,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "《明日方舟》特别映像-【拉特兰：圣灵】",
+                        "url": "https://www.bilibili.com/video/BV1Ac411J7Ki",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-027",
@@ -819,7 +1074,18 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
+                      },
+                      {
+                        "text": "《明日方舟》特别映像 【萨尔贡：万王之王】",
+                        "url": "https://www.bilibili.com/video/BV1Zw411B7K2",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-035",
@@ -857,7 +1123,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-037",
@@ -895,7 +1167,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-039",
@@ -911,7 +1189,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-040",
@@ -964,6 +1248,11 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "《明日方舟》特别映像 【萨尔贡：万王之王】",
+                        "url": "https://www.bilibili.com/video/BV1Zw411B7K2",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -1047,7 +1336,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-046",
@@ -1073,6 +1368,11 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -1090,7 +1390,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-048",
@@ -1230,6 +1536,37 @@
                     ]
                   },
                   {
+                    "id": "evt-884",
+                    "dateRaw": "7世纪",
+                    "dateDisplay": "泰拉历 7 世纪",
+                    "datePrecision": "approximate",
+                    "title": "雾里的巨兽险些撞上卡兹戴尔",
+                    "description": "杜卡雷还没坐上王庭之主的位置。巨兽逼近卡兹戴尔，他把它打得只剩骸骨。随之而来的时空乱流困住了一群人，厄尔苏拉把他们从幻象中带了出来。",
+                    "characters": [
+                      "杜卡雷",
+                      "厄尔苏拉"
+                    ],
+                    "location": "卡兹戴尔",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "13-20",
+                        "url": "https://prts.wiki/w/13-20_%E8%A1%80%E6%BD%AE%E7%BF%BB%E6%B6%8C/END",
+                        "title": "13-20 血潮翻涌"
+                      },
+                      {
+                        "text": "13-21",
+                        "url": "https://prts.wiki/w/13-21_%E6%AE%B7%E7%BA%A2%E5%90%9B%E4%B8%BB/BEG",
+                        "title": "13-21 殷红君主"
+                      }
+                    ]
+                  },
+                  {
                     "id": "evt-054",
                     "dateRaw": "653",
                     "dateDisplay": "泰拉历 653年",
@@ -1265,7 +1602,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-056",
@@ -1281,7 +1624,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-057",
@@ -1319,7 +1668,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-059",
@@ -1340,6 +1695,58 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-885",
+                    "dateRaw": "8世纪",
+                    "dateDisplay": "泰拉历 8 世纪",
+                    "datePrecision": "approximate",
+                    "title": "零号公路最早是几截土路",
+                    "description": "雷姆必拓的部落之间，天灾只留下几条勉强能走的路。第一次大移民带来了工人和技术。开拓者沿着旧路修整，把它们连成了一条公路。",
+                    "characters": [],
+                    "location": "雷姆必拓",
+                    "isLargeEvent": true,
+                    "isConcurrent": false,
+                    "isKeyEvent": true,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "TO-ST-1",
+                        "url": "https://prts.wiki/w/TO-ST-1_%E4%B8%80%E5%B0%81%E6%83%B3%E5%86%99%E7%9A%84%E4%BF%A1/NBT",
+                        "title": "TO-ST-1 一封想写的信"
+                      },
+                      {
+                        "text": "大地巡旅",
+                        "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
+                        "title": "PRTS"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-886",
+                    "dateRaw": "8世纪",
+                    "dateDisplay": "泰拉历 8 世纪",
+                    "datePrecision": "approximate",
+                    "title": "佩德洛停止长大",
+                    "description": "佩德洛在一场意外中成了长生种。从那以后，年岁照常过去，他的身体却不再长大。",
+                    "characters": [
+                      "佩德洛"
+                    ],
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "漫游症",
+                        "url": "https://prts.wiki/w/BD-ST7_%E6%BC%AB%E6%B8%B8%E7%97%87/NBT",
+                        "title": "BD-ST7 漫游症"
                       }
                     ]
                   },
@@ -1379,7 +1786,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-062",
@@ -1466,6 +1879,11 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -1510,7 +1928,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-068",
@@ -1548,7 +1972,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-070",
@@ -1586,7 +2016,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "一分（多）钟看泰拉#3",
+                        "url": "https://www.bilibili.com/video/BV1JesZzkEjM",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-072",
@@ -1651,7 +2087,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-075",
@@ -1667,7 +2109,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-076",
@@ -1838,7 +2286,7 @@
                   {
                     "id": "evt-083",
                     "dateRaw": "850",
-                    "dateDisplay": "约泰拉历 9世纪",
+                    "dateDisplay": "约泰拉历 9世纪中叶",
                     "datePrecision": "approximate",
                     "title": "9世纪中叶,乌萨斯割占萨米诸部落大片土地,西北部边",
                     "description": "9世纪中叶,乌萨斯割占萨米诸部落大片土地,西北部边界就此形成",
@@ -1969,6 +2417,11 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -2030,7 +2483,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-092",
@@ -2046,7 +2505,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-093",
@@ -2062,7 +2527,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-094",
@@ -2144,7 +2615,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-098",
@@ -2204,7 +2681,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-101",
@@ -2269,6 +2752,11 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -2278,7 +2766,7 @@
                     "dateDisplay": "约泰拉历 885年–897年",
                     "datePrecision": "approximate",
                     "title": "维多利亚、高卢和莱塔尼亚就控制玻利瓦尔一事接下来混",
-                    "description": "维多利亚、高卢和莱塔尼亚就控制玻利瓦尔一事接下来混乱的外交拉锯战最终,莱塔尼亚获胜",
+                    "description": "伊比利亚失去对玻利瓦尔的控制后，维多利亚、高卢和莱塔尼亚又为这片土地争夺了十余年。最终胜出的是莱塔尼亚。",
                     "characters": [],
                     "isLargeEvent": false,
                     "isConcurrent": false,
@@ -2291,6 +2779,11 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -2313,6 +2806,11 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -2755,6 +3253,11 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "《明日方舟》特别映像-【莱塔尼亚：余烬】",
+                        "url": "https://www.bilibili.com/video/BV16u411k75m",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -2785,6 +3288,11 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "《明日方舟》特别映像-【莱塔尼亚：余烬】",
+                        "url": "https://www.bilibili.com/video/BV16u411k75m",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -2794,7 +3302,7 @@
                     "dateDisplay": "泰拉历 969年",
                     "datePrecision": "exact",
                     "title": "叙拉古城邦盟会议事厅被炸毁叙拉古长达70年的内乱爆",
-                    "description": "叙拉古城邦盟会议事厅被炸毁叙拉古长达70年的内乱爆发",
+                    "description": "叙拉古城邦盟的议事厅被炸毁。此后各家族之间的内乱持续了七十年。",
                     "characters": [],
                     "isLargeEvent": false,
                     "isConcurrent": false,
@@ -2833,6 +3341,29 @@
                     ]
                   },
                   {
+                    "id": "evt-887",
+                    "dateRaw": "977",
+                    "dateDisplay": "泰拉历 977 年",
+                    "datePrecision": "exact",
+                    "title": "拍卖槌下的一座城堡",
+                    "description": "卡西米尔的一场拍卖会上，一名骑士扈从为一座城堡报出了惊人的高价。城堡就此易主。",
+                    "characters": [],
+                    "location": "卡西米尔",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "档案资料三",
+                        "url": "https://prts.wiki/w/%E7%91%95%E5%85%89#%E5%B9%B2%E5%91%98%E6%A1%A3%E6%A1%88",
+                        "title": "瑕光"
+                      }
+                    ]
+                  },
+                  {
                     "id": "evt-127",
                     "dateRaw": "978",
                     "dateDisplay": "泰拉历 978年",
@@ -2846,7 +3377,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-128",
@@ -3168,7 +3705,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-142",
@@ -3211,6 +3754,11 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -3238,6 +3786,11 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -3436,6 +3989,11 @@
                         "text": "订单:荣誉勋章",
                         "url": "https://prts.wiki/w/%E4%BC%97%E7%94%9F%E8%A1%8C%E8%AE%B0/%E5%B7%A5%E5%9D%8A%E6%97%A5%E5%BF%97#客户:帕特里奇昂",
                         "title": "众生行记/工坊日志"
+                      },
+                      {
+                        "text": "订单：荣誉勋章",
+                        "url": "https://prts.wiki/w/%E4%BC%97%E7%94%9F%E8%A1%8C%E8%AE%B0/%E5%B7%A5%E5%9D%8A%E6%97%A5%E5%BF%97#%E5%AE%A2%E6%88%B7%EF%BC%9A%E5%B8%95%E7%89%B9%E9%87%8C%E5%A5%87%E6%98%82",
+                        "title": "众生行记/工坊日志"
                       }
                     ]
                   },
@@ -3460,6 +4018,11 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "《明日方舟》特别映像-【莱塔尼亚：余烬】",
+                        "url": "https://www.bilibili.com/video/BV16u411k75m",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -3515,7 +4078,7 @@
                     "dateDisplay": "约泰拉历 11世纪30年代",
                     "datePrecision": "approximate",
                     "title": "源石勘探运动明确“三大主矿脉”的概念,将诸国的目光",
-                    "description": "源石勘探运动明确“三大主矿脉”的概念,将诸国的目光再次引向雷姆必拓",
+                    "description": "勘探者划定了三大主矿脉。各国的视线重新投向雷姆必拓，第二次大移民随之而来。",
                     "characters": [],
                     "isLargeEvent": false,
                     "isConcurrent": false,
@@ -3528,6 +4091,11 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -3572,6 +4140,16 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "《明日方舟》特别映像-【莱塔尼亚：余烬】",
+                        "url": "https://www.bilibili.com/video/BV16u411k75m",
+                        "title": "官方资料"
+                      },
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -3660,6 +4238,16 @@
                         "text": "收藏品:“游禽的左眼” / “游禽的右眼” - 描述",
                         "url": "https://prts.wiki/w/%E5%82%80%E5%BD%B1%E4%B8%8E%E7%8C%A9%E7%BA%A2%E5%AD%A4%E9%92%BB/%E9%95%BF%E7%94%9F%E8%80%85%E5%AE%9D%E7%9B%92#183",
                         "title": "傀影与猩红孤钻/长生者宝盒"
+                      },
+                      {
+                        "text": "《明日方舟》特别映像-【莱塔尼亚：余烬】",
+                        "url": "https://www.bilibili.com/video/BV16u411k75m",
+                        "title": "官方资料"
+                      },
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -3823,6 +4411,31 @@
                         "text": "MT-ST-1",
                         "url": "https://prts.wiki/w/MT-ST-1_%E2%80%9C%E5%A0%95%E5%A4%A9%E2%80%9D/NBT",
                         "title": "MT-ST-1 “堕天”/NBT"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-888",
+                    "dateRaw": "1033",
+                    "dateDisplay": "泰拉历 1033 年",
+                    "datePrecision": "exact",
+                    "title": "奥卢斯不再讲述全部理想",
+                    "description": "奥卢斯从这一年起不再向人完整解释自己的主张。多年后，伊比利亚人会在港都的打捞现场再遇到他。",
+                    "characters": [
+                      "奥卢斯"
+                    ],
+                    "location": "伊比利亚",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "YW-7 行动后",
+                        "url": "https://prts.wiki/w/YW-7_%E6%AE%89%E8%91%AC%E5%93%81/END",
+                        "title": "YW-7 殉葬品"
                       }
                     ]
                   },
@@ -4047,6 +4660,29 @@
                     ]
                   },
                   {
+                    "id": "evt-889",
+                    "dateRaw": "11世纪40年代",
+                    "dateDisplay": "泰拉历 11 世纪 40 年代",
+                    "datePrecision": "approximate",
+                    "title": "国防部接管卢米内斯大学",
+                    "description": "哥伦比亚把卢米内斯大学划归国防部。此后军方在玻利瓦尔推行的研究，也会借用这所大学的名义。",
+                    "characters": [],
+                    "location": "哥伦比亚",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "干员档案：档案资料一",
+                        "url": "https://prts.wiki/w/%E8%B0%AC%E5%9B%A0#%E5%B9%B2%E5%91%98%E6%A1%A3%E6%A1%88",
+                        "title": "谬因"
+                      }
+                    ]
+                  },
+                  {
                     "id": "evt-181",
                     "dateRaw": "1040",
                     "dateDisplay": "约泰拉历 11世纪40年代",
@@ -4116,7 +4752,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-184",
@@ -4264,7 +4906,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-191",
@@ -4341,6 +4989,39 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-890",
+                    "dateRaw": "1048",
+                    "dateDisplay": "泰拉历 1048 年",
+                    "datePrecision": "exact",
+                    "title": "两位圣徒同归于尽，瓦列里奥又活了过来",
+                    "description": "讨伐海嗣时，卡门的计划把瓦列里奥推到了叛投深海教会的伊格纳西奥面前。两位圣徒一同战死。奥卢斯用炼金术救回了瓦列里奥。",
+                    "characters": [
+                      "瓦列里奥",
+                      "伊格纳西奥",
+                      "卡门",
+                      "奥卢斯"
+                    ],
+                    "location": "伊比利亚",
+                    "isLargeEvent": true,
+                    "isConcurrent": false,
+                    "isKeyEvent": true,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "YW-7 行动后",
+                        "url": "https://prts.wiki/w/YW-7_%E6%AE%89%E8%91%AC%E5%93%81/END",
+                        "title": "YW-7 殉葬品"
                       }
                     ]
                   },
@@ -4358,7 +5039,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-195",
@@ -4396,7 +5083,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-197",
@@ -4421,6 +5114,11 @@
                       {
                         "text": "订单:来信",
                         "url": "https://prts.wiki/w/%E4%BC%97%E7%94%9F%E8%A1%8C%E8%AE%B0/%E5%B7%A5%E5%9D%8A%E6%97%A5%E5%BF%97#客户:帕特里奇昂",
+                        "title": "众生行记/工坊日志"
+                      },
+                      {
+                        "text": "订单：来信",
+                        "url": "https://prts.wiki/w/%E4%BC%97%E7%94%9F%E8%A1%8C%E8%AE%B0/%E5%B7%A5%E5%9D%8A%E6%97%A5%E5%BF%97#%E5%AE%A2%E6%88%B7%EF%BC%9A%E5%B8%95%E7%89%B9%E9%87%8C%E5%A5%87%E6%98%82",
                         "title": "众生行记/工坊日志"
                       }
                     ]
@@ -4549,7 +5247,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-204",
@@ -4619,6 +5323,29 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-891",
+                    "dateRaw": "11世纪60年代",
+                    "dateDisplay": "泰拉历 11 世纪 60 年代",
+                    "datePrecision": "approximate",
+                    "title": "卢米内斯大学在拉乌尼达开办分校",
+                    "description": "随着哥伦比亚推行「提前遏制」战略，卢米内斯大学把第一所分校办到了玻利瓦尔。拉乌尼达后来迎来了一位研究应用源石学的青年学者。",
+                    "characters": [],
+                    "location": "玻利瓦尔·拉乌尼达",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "干员档案：档案资料一",
+                        "url": "https://prts.wiki/w/%E8%B0%AC%E5%9B%A0#%E5%B9%B2%E5%91%98%E6%A1%A3%E6%A1%88",
+                        "title": "谬因"
                       }
                     ]
                   },
@@ -4994,7 +5721,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-222",
@@ -5017,6 +5750,11 @@
                         "text": "7-3 行动后",
                         "url": "https://prts.wiki/w/7-3_%E5%8F%98%E8%8A%82%E4%B9%8B%E5%88%83/END",
                         "title": "7-3 变节之刃/END"
+                      },
+                      {
+                        "text": "END8-1",
+                        "url": "https://prts.wiki/w/END8-1_%E5%B0%BE%E5%A3%B0%EF%BC%8C%E6%8A%91%E6%88%96%E5%BC%80%E5%A7%8B/NBT",
+                        "title": "END8-1 尾声，抑或开始"
                       }
                     ]
                   },
@@ -5198,7 +5936,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-230",
@@ -5264,7 +6008,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-233",
@@ -5309,6 +6059,11 @@
                         "text": "FC-ST-2",
                         "url": "https://prts.wiki/w/FC-ST-2_%E8%87%AA%E7%81%B0%E7%83%AC%E4%B9%8B%E4%B8%AD/NBT",
                         "title": "FC-ST-2 自灰烬之中/NBT"
+                      },
+                      {
+                        "text": "《明日方舟》特别映像-【维多利亚：红龙的誓言】",
+                        "url": "https://www.bilibili.com/video/BV1Hm4y1F7oo",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -5331,6 +6086,31 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-892",
+                    "dateRaw": "11世纪70年代",
+                    "dateDisplay": "泰拉历 11 世纪 70 年代",
+                    "datePrecision": "approximate",
+                    "title": "罗伯特·洛伦茨赴玻利瓦尔",
+                    "description": "罗伯特三十出头，已经凭几篇论文在哥伦比亚学界出了名。他离开本国，前往卢米内斯大学拉乌尼达分校，继续研究应用源石学。",
+                    "characters": [
+                      "罗伯特·洛伦茨"
+                    ],
+                    "location": "拉乌尼达",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "干员档案：档案资料四",
+                        "url": "https://prts.wiki/w/%E8%B0%AC%E5%9B%A0#%E5%B9%B2%E5%91%98%E6%A1%A3%E6%A1%88",
+                        "title": "谬因"
                       }
                     ]
                   },
@@ -5457,6 +6237,32 @@
                     ]
                   },
                   {
+                    "id": "evt-893",
+                    "dateRaw": "1072",
+                    "dateDisplay": "泰拉历 1072 年",
+                    "datePrecision": "exact",
+                    "title": "斯尼茨临阵接过骑士团的指挥权",
+                    "description": "征战骑士突袭乌萨斯。临光夫妇在同一面军旗下作战。团长身负重伤，斯尼茨临时接替了他。此后公开战报里便很难再找到夫妻二人的名字。",
+                    "characters": [
+                      "斯尼茨",
+                      "临光夫妇"
+                    ],
+                    "location": "乌萨斯",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "干员档案：档案资料三",
+                        "url": "https://prts.wiki/w/%E7%8E%9B%E6%81%A9%E7%BA%B3#%E5%B9%B2%E5%91%98%E6%A1%A3%E6%A1%88",
+                        "title": "玛恩纳"
+                      }
+                    ]
+                  },
+                  {
                     "id": "evt-241",
                     "dateRaw": "1072",
                     "dateDisplay": "泰拉历 1072年",
@@ -5519,6 +6325,11 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -5585,6 +6396,16 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
+                      },
+                      {
+                        "text": "PA-7 行动后",
+                        "url": "https://prts.wiki/w/PA-7_%E6%AD%BB%E7%BB%93%E4%B8%A4%E7%AB%AF/END",
+                        "title": "PA-7 死结两端"
                       }
                     ]
                   },
@@ -5702,6 +6523,11 @@
                         "text": "7-19",
                         "url": "https://prts.wiki/w/7-19_11:15:38/NBT",
                         "title": "7-19 11:15:38/NBT"
+                      },
+                      {
+                        "text": "6-13",
+                        "url": "https://prts.wiki/w/6-13_%E6%B2%A1%E6%9C%89%E7%81%AB%EF%BC%8C%E6%B2%A1%E6%9C%89%E5%85%89/NBT",
+                        "title": "6-13 没有火，没有光"
                       }
                     ]
                   },
@@ -5790,6 +6616,11 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -5856,6 +6687,11 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -5887,7 +6723,7 @@
                     "dateDisplay": "泰拉历 1075年",
                     "datePrecision": "exact",
                     "title": "凯尔希从哥伦比亚到萨尔贡,救下艾利奥特,将其托付给",
-                    "description": "凯尔希从哥伦比亚到萨尔贡,救下艾利奥特,将其托付给老伊辛,随后前往切尔诺伯格",
+                    "description": "布莱恩创生科技的「沙卒」小队在萨尔贡遭遇沙暴，研究员索恩遇难。凯尔希救下艾利奥特，把他托付给老伊辛，随后启程前往切尔诺伯格。",
                     "characters": [
                       "凯尔希"
                     ],
@@ -5902,6 +6738,11 @@
                         "text": "WD-7 行动后",
                         "url": "https://prts.wiki/w/WD-7_%E5%AE%B6%E5%9B%AD/END",
                         "title": "WD-7 家园/END"
+                      },
+                      {
+                        "text": "WD-1 行动后",
+                        "url": "https://prts.wiki/w/WD-1_%E8%B5%A4%E8%A7%92%E5%B0%8F%E9%95%87%E4%B9%8B%E5%9B%B4/END",
+                        "title": "WD-1 赤角小镇之围"
                       }
                     ]
                   },
@@ -5958,6 +6799,11 @@
                         "text": "7-18 行动后",
                         "url": "https://prts.wiki/w/7-18_%E7%88%B1%E5%9B%BD%E8%80%85%E4%B9%8B%E6%AD%BB/END",
                         "title": "7-18 爱国者之死/END"
+                      },
+                      {
+                        "text": "6-13",
+                        "url": "https://prts.wiki/w/6-13_%E6%B2%A1%E6%9C%89%E7%81%AB%EF%BC%8C%E6%B2%A1%E6%9C%89%E5%85%89/NBT",
+                        "title": "6-13 没有火，没有光"
                       }
                     ]
                   },
@@ -6101,6 +6947,35 @@
                     ]
                   },
                   {
+                    "id": "evt-281",
+                    "dateRaw": "1077",
+                    "dateDisplay": "泰拉历 1077年",
+                    "datePrecision": "exact",
+                    "title": "临光的父母离开大骑士领,下落不明",
+                    "description": "斯尼茨夫妇奉命离开大骑士领，执行一项秘密任务。几年后，两人的消息彻底断了。",
+                    "characters": [
+                      "临光"
+                    ],
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "模组【耀阳锋刃】信息",
+                        "url": "https://prts.wiki/w/%E8%80%80%E9%AA%91%E5%A3%AB%E4%B8%B4%E5%85%89#耀阳锋刃",
+                        "title": "耀骑士临光"
+                      },
+                      {
+                        "text": "空盔甲",
+                        "url": "https://prts.wiki/w/AW-ST6_%E7%A9%BA%E7%9B%94%E7%94%B2/NBT",
+                        "title": "AW-ST6 空盔甲"
+                      }
+                    ]
+                  },
+                  {
                     "id": "evt-268",
                     "dateRaw": "1077",
                     "dateDisplay": "泰拉历 1077年",
@@ -6167,6 +7042,11 @@
                         "text": "崔林特尔梅之金",
                         "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#崔林特尔梅之金",
                         "title": "情报处理室"
+                      },
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -6301,6 +7181,11 @@
                         "text": "6-13",
                         "url": "https://prts.wiki/w/6-13_%E6%B2%A1%E6%9C%89%E7%81%AB,%E6%B2%A1%E6%9C%89%E5%85%89/NBT",
                         "title": "6-13 没有火,没有光/NBT"
+                      },
+                      {
+                        "text": "6-13",
+                        "url": "https://prts.wiki/w/6-13_%E6%B2%A1%E6%9C%89%E7%81%AB%EF%BC%8C%E6%B2%A1%E6%9C%89%E5%85%89/NBT",
+                        "title": "6-13 没有火，没有光"
                       }
                     ]
                   },
@@ -6404,30 +7289,6 @@
                         "text": "WR-6 行动后",
                         "url": "https://prts.wiki/w/WR-6_%E7%94%BB%E4%B8%AD/END",
                         "title": "WR-6 画中/END"
-                      }
-                    ]
-                  },
-                  {
-                    "id": "evt-281",
-                    "dateRaw": "1080",
-                    "dateDisplay": "约泰拉历 11世纪80年代",
-                    "datePrecision": "approximate",
-                    "title": "临光的父母离开大骑士领,下落不明",
-                    "description": "临光的父母离开大骑士领,下落不明",
-                    "characters": [
-                      "临光"
-                    ],
-                    "isLargeEvent": false,
-                    "isConcurrent": false,
-                    "isKeyEvent": false,
-                    "isDivergePoint": false,
-                    "crossRefs": [],
-                    "divergesTo": [],
-                    "prtsSources": [
-                      {
-                        "text": "模组【耀阳锋刃】信息",
-                        "url": "https://prts.wiki/w/%E8%80%80%E9%AA%91%E5%A3%AB%E4%B8%B4%E5%85%89#耀阳锋刃",
-                        "title": "耀骑士临光"
                       }
                     ]
                   },
@@ -6620,6 +7481,31 @@
                     ]
                   },
                   {
+                    "id": "evt-894",
+                    "dateRaw": "1081",
+                    "dateDisplay": "泰拉历 1081 年",
+                    "datePrecision": "exact",
+                    "title": "斐戴拉出任大审判官",
+                    "description": "伊比利亚审判庭在这一年迎来了一位新的大审判官，斐戴拉。",
+                    "characters": [
+                      "斐戴拉"
+                    ],
+                    "location": "伊比利亚",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "YW-6 行动后",
+                        "url": "https://prts.wiki/w/YW-6_%E5%A4%A7%E4%BA%BA%E7%89%A9/END",
+                        "title": "YW-6 大人物"
+                      }
+                    ]
+                  },
+                  {
                     "id": "evt-290",
                     "dateRaw": "1082",
                     "dateDisplay": "泰拉历 1082年",
@@ -6682,6 +7568,68 @@
                         "text": "7-6 行动后",
                         "url": "https://prts.wiki/w/7-6_%E9%81%97%E5%BF%98%E4%B9%8B%E5%9C%B0/END",
                         "title": "7-6 遗忘之地/END"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-895",
+                    "dateRaw": "1082",
+                    "dateDisplay": "泰拉历 1082 年",
+                    "datePrecision": "exact",
+                    "title": "洛伦茨一家搬到特科马",
+                    "description": "罗伯特带着家人搬到特科马。年幼的托妮就在这座小镇上度过了父亲进行树海实验的那几年。",
+                    "characters": [
+                      "罗伯特·洛伦茨",
+                      "托妮·洛伦茨"
+                    ],
+                    "location": "玻利瓦尔·特科马",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "干员档案：档案资料三",
+                        "url": "https://prts.wiki/w/%E8%B0%AC%E5%9B%A0#%E5%B9%B2%E5%91%98%E6%A1%A3%E6%A1%88",
+                        "title": "谬因"
+                      },
+                      {
+                        "text": "分形索引：结局【维度重构】及附加文本Part.3",
+                        "url": "https://prts.wiki/w/%E6%B2%89%E6%B2%A6%E8%80%85%E7%9A%84%E9%BB%91%E6%B5%81%E6%A0%91%E6%B5%B7/%E9%BB%91%E6%B5%81%E6%95%B0%E6%8D%AE%E5%BA%93#%E5%88%86%E5%BD%A2%E7%B4%A2%E5%BC%95",
+                        "title": "沉沦者的黑流树海/黑流数据库"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-896",
+                    "dateRaw": "1082",
+                    "dateDisplay": "泰拉历 1082 年",
+                    "datePrecision": "exact",
+                    "title": "玛恩纳独自回到大骑士领",
+                    "description": "哥哥和嫂子领命离开大骑士领五年后，玛恩纳结束了寻找。他一个人回到临光家，斯尼茨夫妇依旧下落不明。",
+                    "characters": [
+                      "玛恩纳",
+                      "斯尼茨"
+                    ],
+                    "location": "卡西米尔·大骑士领",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "NL-ST-4",
+                        "url": "https://prts.wiki/w/NL-ST-4_%E6%9C%AA%E7%9F%A5%E4%B8%8E%E6%9C%AA%E6%9D%A5/NBT",
+                        "title": "NL-ST-4 未知与未来"
+                      },
+                      {
+                        "text": "空盔甲",
+                        "url": "https://prts.wiki/w/AW-ST6_%E7%A9%BA%E7%9B%94%E7%94%B2/NBT",
+                        "title": "AW-ST6 空盔甲"
                       }
                     ]
                   },
@@ -6914,6 +7862,11 @@
                         "text": "6-13",
                         "url": "https://prts.wiki/w/6-13_%E6%B2%A1%E6%9C%89%E7%81%AB,%E6%B2%A1%E6%9C%89%E5%85%89/NBT",
                         "title": "6-13 没有火,没有光/NBT"
+                      },
+                      {
+                        "text": "6-13",
+                        "url": "https://prts.wiki/w/6-13_%E6%B2%A1%E6%9C%89%E7%81%AB%EF%BC%8C%E6%B2%A1%E6%9C%89%E5%85%89/NBT",
+                        "title": "6-13 没有火，没有光"
                       }
                     ]
                   },
@@ -7082,6 +8035,11 @@
                         "text": "6-13",
                         "url": "https://prts.wiki/w/6-13_%E6%B2%A1%E6%9C%89%E7%81%AB,%E6%B2%A1%E6%9C%89%E5%85%89/NBT",
                         "title": "6-13 没有火,没有光/NBT"
+                      },
+                      {
+                        "text": "6-13",
+                        "url": "https://prts.wiki/w/6-13_%E6%B2%A1%E6%9C%89%E7%81%AB%EF%BC%8C%E6%B2%A1%E6%9C%89%E5%85%89/NBT",
+                        "title": "6-13 没有火，没有光"
                       }
                     ]
                   },
@@ -7157,6 +8115,36 @@
                         "text": "WD-8 行动后",
                         "url": "https://prts.wiki/w/WD-8_%E5%A4%A7%E9%9B%AA%E5%B0%86%E8%87%B3/END",
                         "title": "WD-8 大雪将至/END"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-897",
+                    "dateRaw": "1084.8.24",
+                    "dateDisplay": "泰拉历 1084 年 8 月 24 日",
+                    "datePrecision": "exact",
+                    "title": "塔妮出生",
+                    "description": "塔妮生于八月二十四日。十八年后，她会选在生日这天离开大涌泉镇，去走奶奶讲过的路。",
+                    "characters": [
+                      "塔妮"
+                    ],
+                    "location": "雷姆必拓",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "TO-1 行动前",
+                        "url": "https://prts.wiki/w/TO-1_%E6%94%B6%E4%BF%A1%E5%9C%B0%EF%BC%9A%E7%BB%88%E7%82%B9/BEG",
+                        "title": "TO-1 收信地：终点"
+                      },
+                      {
+                        "text": "TO-1 行动后",
+                        "url": "https://prts.wiki/w/TO-1_%E6%94%B6%E4%BF%A1%E5%9C%B0%EF%BC%9A%E7%BB%88%E7%82%B9/END",
+                        "title": "TO-1 收信地：终点"
                       }
                     ]
                   },
@@ -7237,6 +8225,37 @@
                         "text": "ZT-8 行动后",
                         "url": "https://prts.wiki/w/ZT-8_%E5%A4%9C%E6%AD%8C%E2%80%9C%E6%9C%AA%E8%A7%81%E7%9A%84%E9%AB%98%E5%A1%94%E2%80%9D/END",
                         "title": "ZT-8 夜歌“未见的高塔”/END"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-898",
+                    "dateRaw": "1085",
+                    "dateDisplay": "泰拉历 1085 年",
+                    "datePrecision": "exact",
+                    "title": "「Theory-3」启动，黑流外泄",
+                    "description": "在罗伯特的记忆里，实验室里曾有人轻声说实验成功了。两个月后，他在电视上看见救护车不断接走昏迷的病人。实验重创了犬之主卡德霍，特科马开始集中收治猎犬病患者。",
+                    "characters": [
+                      "罗伯特·洛伦茨",
+                      "卡德霍"
+                    ],
+                    "location": "玻利瓦尔·特科马",
+                    "isLargeEvent": true,
+                    "isConcurrent": false,
+                    "isKeyEvent": true,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "漫游症",
+                        "url": "https://prts.wiki/w/BD-ST7_%E6%BC%AB%E6%B8%B8%E7%97%87/NBT",
+                        "title": "BD-ST7 漫游症"
+                      },
+                      {
+                        "text": "分形索引：结局【维度重构】及附加文本Part.2",
+                        "url": "https://prts.wiki/w/%E6%B2%89%E6%B2%A6%E8%80%85%E7%9A%84%E9%BB%91%E6%B5%81%E6%A0%91%E6%B5%B7/%E9%BB%91%E6%B5%81%E6%95%B0%E6%8D%AE%E5%BA%93#%E5%88%86%E5%BD%A2%E7%B4%A2%E5%BC%95",
+                        "title": "沉沦者的黑流树海/黑流数据库"
                       }
                     ]
                   },
@@ -7464,6 +8483,36 @@
                         "text": "BI-ST-1",
                         "url": "https://prts.wiki/w/BI-ST-1_%E5%85%A5%E4%B9%A1%E9%9A%8F%E4%BF%97/NBT",
                         "title": "BI-ST-1 入乡随俗/NBT"
+                      },
+                      {
+                        "text": "官方漫画-《序言组曲·利锏银锋》",
+                        "url": "https://terra-historicus.hypergryph.com/comic/7747/episode/5756",
+                        "title": "官方资料"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-899",
+                    "dateRaw": "1086",
+                    "dateDisplay": "泰拉历 1086 年",
+                    "datePrecision": "exact",
+                    "title": "克莱门莎就任阿戈尔执政官",
+                    "description": "克莱门莎接下了阿戈尔执政官的职务。十五年后，她将以这个身份主持港都打捞。",
+                    "characters": [
+                      "克莱门莎"
+                    ],
+                    "location": "阿戈尔",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "YW-4 行动前",
+                        "url": "https://prts.wiki/w/YW-4_%E8%B5%B0%E4%B8%8A%E8%A1%97%E9%81%93/BEG",
+                        "title": "YW-4 走上街道"
                       }
                     ]
                   },
@@ -7587,6 +8636,31 @@
                     ]
                   },
                   {
+                    "id": "evt-900",
+                    "dateRaw": "1087",
+                    "dateDisplay": "泰拉历 1087 年",
+                    "datePrecision": "exact",
+                    "title": "玛恩纳进了公司",
+                    "description": "玛恩纳回到大骑士领五年后，为补贴家用，在公司找了一份工作。",
+                    "characters": [
+                      "玛恩纳"
+                    ],
+                    "location": "卡西米尔·大骑士领",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "NL-10 行动后",
+                        "url": "https://prts.wiki/w/NL-10_%E8%80%80%E9%AA%91%E5%A3%AB/END",
+                        "title": "NL-10 耀骑士"
+                      }
+                    ]
+                  },
+                  {
                     "id": "evt-329",
                     "dateRaw": "1087",
                     "dateDisplay": "泰拉历 1087年",
@@ -7607,6 +8681,31 @@
                         "text": "ZT-ST-1",
                         "url": "https://prts.wiki/w/ZT-ST-1_%E5%89%8D%E5%A5%8F%E2%80%9C%E6%84%8F%E5%A4%96%E5%BD%92%E6%9D%A5%E2%80%9D/NBT",
                         "title": "ZT-ST-1 前奏“意外归来”/NBT"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-901",
+                    "dateRaw": "1087",
+                    "dateDisplay": "泰拉历 1087 年",
+                    "datePrecision": "exact",
+                    "title": "嘉辛塔熬过了五岁那年的重病",
+                    "description": "嘉辛塔五岁时就感染了矿石病。发病时病情危重，她活了下来，后来也上了穿越雷姆必拓的那辆车。",
+                    "characters": [
+                      "嘉辛塔"
+                    ],
+                    "location": "雷姆必拓",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "TO-6 行动后",
+                        "url": "https://prts.wiki/w/TO-6_%E6%9C%80%E9%9A%BE%E5%9D%A6%E8%AF%9A/END",
+                        "title": "TO-6 最难坦诚"
                       }
                     ]
                   },
@@ -7763,7 +8862,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "求索泰拉 INVESTIGATED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1vN14YWEk1",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-337",
@@ -7786,6 +8891,11 @@
                         "text": "6-13",
                         "url": "https://prts.wiki/w/6-13_%E6%B2%A1%E6%9C%89%E7%81%AB,%E6%B2%A1%E6%9C%89%E5%85%89/NBT",
                         "title": "6-13 没有火,没有光/NBT"
+                      },
+                      {
+                        "text": "6-13",
+                        "url": "https://prts.wiki/w/6-13_%E6%B2%A1%E6%9C%89%E7%81%AB%EF%BC%8C%E6%B2%A1%E6%9C%89%E5%85%89/NBT",
+                        "title": "6-13 没有火，没有光"
                       }
                     ]
                   },
@@ -8016,7 +9126,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "官方漫画-《序言组曲·利锏银锋》",
+                        "url": "https://terra-historicus.hypergryph.com/comic/7747/episode/5756",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-348",
@@ -8323,28 +9439,6 @@
                     ]
                   },
                   {
-                    "id": "evt-360",
-                    "dateRaw": "1090",
-                    "dateDisplay": "泰拉历 1090年",
-                    "datePrecision": "exact",
-                    "title": "萨卢佐家族吞下了莫雷蒂家族的源石生意并让其在叙拉古",
-                    "description": "萨卢佐家族吞下了莫雷蒂家族的源石生意并让其在叙拉古彻底消失,坐稳了灰厅的椅子",
-                    "characters": [],
-                    "isLargeEvent": false,
-                    "isConcurrent": false,
-                    "isKeyEvent": false,
-                    "isDivergePoint": false,
-                    "crossRefs": [],
-                    "divergesTo": [],
-                    "prtsSources": [
-                      {
-                        "text": "PV-3 行动后",
-                        "url": "https://prts.wiki/w/PV-3_%E6%81%B6%E5%AE%A2%E7%9B%88%E9%97%A8/END",
-                        "title": "PV-3 恶客盈门/END"
-                      }
-                    ]
-                  },
-                  {
                     "id": "evt-361",
                     "dateRaw": "1090",
                     "dateDisplay": "泰拉历 1090年",
@@ -8426,6 +9520,34 @@
                     ]
                   },
                   {
+                    "id": "evt-902",
+                    "dateRaw": "1090",
+                    "dateDisplay": "泰拉历 1090 年",
+                    "datePrecision": "exact",
+                    "title": "威尼斯家族调停两家争端",
+                    "description": "萨卢佐与莫雷蒂两家发生争执，威尼斯家族出面斡旋。第二年二月，莫雷蒂家族的源石生意落到萨卢佐手里。",
+                    "characters": [],
+                    "location": "叙拉古",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "PV-3 行动后",
+                        "url": "https://prts.wiki/w/PV-3_%E6%81%B6%E5%AE%A2%E7%9B%88%E9%97%A8/END",
+                        "title": "PV-3 恶客盈门"
+                      },
+                      {
+                        "text": "官方漫画-《序言组曲·旧创》",
+                        "url": "https://terra-historicus.hypergryph.com/comic/0695/episode/1587",
+                        "title": "官方资料"
+                      }
+                    ]
+                  },
+                  {
                     "id": "evt-364",
                     "dateRaw": "1090",
                     "dateDisplay": "泰拉历 1090年",
@@ -8444,6 +9566,33 @@
                         "text": "MT-7 行动后",
                         "url": "https://prts.wiki/w/MT-7_%E4%B8%A7%E7%A4%BC/END",
                         "title": "MT-7 丧礼/END"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-360",
+                    "dateRaw": "1091.2",
+                    "dateDisplay": "泰拉历 1091年2月",
+                    "datePrecision": "exact",
+                    "title": "萨卢佐家族吞下了莫雷蒂家族的源石生意并让其在叙拉古",
+                    "description": "二月，萨卢佐家族接手了莫雷蒂家的源石生意。莫雷蒂家族从叙拉古消失，萨卢佐家族在灰厅站稳了脚跟。",
+                    "characters": [],
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "PV-3 行动后",
+                        "url": "https://prts.wiki/w/PV-3_%E6%81%B6%E5%AE%A2%E7%9B%88%E9%97%A8/END",
+                        "title": "PV-3 恶客盈门/END"
+                      },
+                      {
+                        "text": "官方漫画-《序言组曲·旧创》",
+                        "url": "https://terra-historicus.hypergryph.com/comic/0695/episode/1587",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -8793,6 +9942,80 @@
                     ]
                   },
                   {
+                    "id": "evt-903",
+                    "dateRaw": "1091",
+                    "dateDisplay": "泰拉历 1091 年",
+                    "datePrecision": "exact",
+                    "title": "特菲第一次对证裁官说谎",
+                    "description": "在家乡的小镇，特菲第一次用编出来的故事骗过证裁官。此后，讲故事成了谋生的手段。",
+                    "characters": [
+                      "特菲"
+                    ],
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "YW-6 行动后",
+                        "url": "https://prts.wiki/w/YW-6_%E5%A4%A7%E4%BA%BA%E7%89%A9/END",
+                        "title": "YW-6 大人物"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-904",
+                    "dateRaw": "1091",
+                    "dateDisplay": "泰拉历 1091 年",
+                    "datePrecision": "exact",
+                    "title": "港都工人鲁菲纳病逝",
+                    "description": "鲁菲纳曾亲手参与建设港都。打捞队找到港都中心城区时，离鲁菲纳病逝已经过去十年。",
+                    "characters": [
+                      "鲁菲纳"
+                    ],
+                    "location": "伊比利亚",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "YW-1 行动后",
+                        "url": "https://prts.wiki/w/YW-1_%E4%BA%92%E5%8A%A9%E4%BC%9A/END",
+                        "title": "YW-1 互助会"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-905",
+                    "dateRaw": "1091",
+                    "dateDisplay": "泰拉历 1091 年",
+                    "datePrecision": "exact",
+                    "title": "德鲁莎到审判庭训练所任教",
+                    "description": "德鲁莎从这一年起在伊比利亚审判庭的训练所担任教官。",
+                    "characters": [
+                      "德鲁莎"
+                    ],
+                    "location": "伊比利亚",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "YW-8 行动前",
+                        "url": "https://prts.wiki/w/YW-8_%E9%B3%9E%E7%9A%84%E8%AE%B0%E5%BF%86/BEG",
+                        "title": "YW-8 鳞的记忆"
+                      }
+                    ]
+                  },
+                  {
                     "id": "evt-378",
                     "dateRaw": "1091",
                     "dateDisplay": "泰拉历 1091年",
@@ -9041,7 +10264,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "官方漫画-《序言组曲·无拘奏音》",
+                        "url": "https://terra-historicus.hypergryph.com/comic/1420/episode/5764",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-388",
@@ -9473,6 +10702,42 @@
                         "text": "温德米尔的快乐之家 第二记录点",
                         "url": "https://prts.wiki/w/%E5%85%B3%E5%8D%A1%E4%B8%80%E8%A7%88/%E4%B8%BB%E9%A2%98%E6%9B%B2/%E6%B8%A9%E5%BE%B7%E7%B1%B3%E5%B0%94%E7%9A%84%E5%BF%AB%E4%B9%90%E4%B9%8B%E5%AE%B6#第二记录点:13-11",
                         "title": "关卡一览/主题曲/温德米尔的快乐之家"
+                      },
+                      {
+                        "text": "温德米尔的快乐之家 第二记录点",
+                        "url": "https://prts.wiki/w/%E5%85%B3%E5%8D%A1%E4%B8%80%E8%A7%88/%E4%B8%BB%E9%A2%98%E6%9B%B2/%E6%B8%A9%E5%BE%B7%E7%B1%B3%E5%B0%94%E7%9A%84%E5%BF%AB%E4%B9%90%E4%B9%8B%E5%AE%B6#%E7%AC%AC%E4%BA%8C%E8%AE%B0%E5%BD%95%E7%82%B9%EF%BC%9A13-11",
+                        "title": "关卡一览/主题曲/温德米尔的快乐之家"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-906",
+                    "dateRaw": "1093",
+                    "dateDisplay": "泰拉历 1093 年",
+                    "datePrecision": "exact",
+                    "title": "十六岁的托妮获得博士学位",
+                    "description": "托妮·洛伦茨取得博士学位后留校任教。后来，档案把她的职务写作卢米内斯大学拉乌尼达分校副教授。",
+                    "characters": [
+                      "托妮·洛伦茨",
+                      "谬因"
+                    ],
+                    "location": "玻利瓦尔",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "干员档案：档案资料一",
+                        "url": "https://prts.wiki/w/%E8%B0%AC%E5%9B%A0#%E5%B9%B2%E5%91%98%E6%A1%A3%E6%A1%88",
+                        "title": "谬因"
+                      },
+                      {
+                        "text": "分形索引：结局【维度重构】及附加文本Part.3",
+                        "url": "https://prts.wiki/w/%E6%B2%89%E6%B2%A6%E8%80%85%E7%9A%84%E9%BB%91%E6%B5%81%E6%A0%91%E6%B5%B7/%E9%BB%91%E6%B5%81%E6%95%B0%E6%8D%AE%E5%BA%93#%E5%88%86%E5%BD%A2%E7%B4%A2%E5%BC%95",
+                        "title": "沉沦者的黑流树海/黑流数据库"
                       }
                     ]
                   },
@@ -9575,6 +10840,21 @@
                       {
                         "text": "温德米尔的快乐之家:第五记录点",
                         "url": "https://prts.wiki/w/%E5%85%B3%E5%8D%A1%E4%B8%80%E8%A7%88/%E4%B8%BB%E9%A2%98%E6%9B%B2/%E6%B8%A9%E5%BE%B7%E7%B1%B3%E5%B0%94%E7%9A%84%E5%BF%AB%E4%B9%90%E4%B9%8B%E5%AE%B6#第五记录点:13-21",
+                        "title": "关卡一览/主题曲/温德米尔的快乐之家"
+                      },
+                      {
+                        "text": "温德米尔的快乐之家 第三记录点",
+                        "url": "https://prts.wiki/w/%E5%85%B3%E5%8D%A1%E4%B8%80%E8%A7%88/%E4%B8%BB%E9%A2%98%E6%9B%B2/%E6%B8%A9%E5%BE%B7%E7%B1%B3%E5%B0%94%E7%9A%84%E5%BF%AB%E4%B9%90%E4%B9%8B%E5%AE%B6#%E7%AC%AC%E4%B8%89%E8%AE%B0%E5%BD%95%E7%82%B9%EF%BC%9A13-14",
+                        "title": "关卡一览/主题曲/温德米尔的快乐之家"
+                      },
+                      {
+                        "text": "温德米尔的快乐之家：第四记录点",
+                        "url": "https://prts.wiki/w/%E5%85%B3%E5%8D%A1%E4%B8%80%E8%A7%88/%E4%B8%BB%E9%A2%98%E6%9B%B2/%E6%B8%A9%E5%BE%B7%E7%B1%B3%E5%B0%94%E7%9A%84%E5%BF%AB%E4%B9%90%E4%B9%8B%E5%AE%B6#%E7%AC%AC%E5%9B%9B%E8%AE%B0%E5%BD%95%E7%82%B9%EF%BC%9A13-18",
+                        "title": "关卡一览/主题曲/温德米尔的快乐之家"
+                      },
+                      {
+                        "text": "温德米尔的快乐之家：第五记录点",
+                        "url": "https://prts.wiki/w/%E5%85%B3%E5%8D%A1%E4%B8%80%E8%A7%88/%E4%B8%BB%E9%A2%98%E6%9B%B2/%E6%B8%A9%E5%BE%B7%E7%B1%B3%E5%B0%94%E7%9A%84%E5%BF%AB%E4%B9%90%E4%B9%8B%E5%AE%B6#%E7%AC%AC%E4%BA%94%E8%AE%B0%E5%BD%95%E7%82%B9%EF%BC%9A13-21",
                         "title": "关卡一览/主题曲/温德米尔的快乐之家"
                       }
                     ]
@@ -9962,6 +11242,11 @@
                       {
                         "text": "温德米尔的快乐之家:第四记录点",
                         "url": "https://prts.wiki/w/%E5%85%B3%E5%8D%A1%E4%B8%80%E8%A7%88/%E4%B8%BB%E9%A2%98%E6%9B%B2/%E6%B8%A9%E5%BE%B7%E7%B1%B3%E5%B0%94%E7%9A%84%E5%BF%AB%E4%B9%90%E4%B9%8B%E5%AE%B6#第四记录点:13-18",
+                        "title": "关卡一览/主题曲/温德米尔的快乐之家"
+                      },
+                      {
+                        "text": "温德米尔的快乐之家：第四记录点",
+                        "url": "https://prts.wiki/w/%E5%85%B3%E5%8D%A1%E4%B8%80%E8%A7%88/%E4%B8%BB%E9%A2%98%E6%9B%B2/%E6%B8%A9%E5%BE%B7%E7%B1%B3%E5%B0%94%E7%9A%84%E5%BF%AB%E4%B9%90%E4%B9%8B%E5%AE%B6#%E7%AC%AC%E5%9B%9B%E8%AE%B0%E5%BD%95%E7%82%B9%EF%BC%9A13-18",
                         "title": "关卡一览/主题曲/温德米尔的快乐之家"
                       }
                     ]
@@ -10526,6 +11811,11 @@
                         "text": "CW-ST-2",
                         "url": "https://prts.wiki/w/CW-ST-2_%E4%B8%80%E6%B3%A2%E6%9C%AA%E5%B9%B3/NBT",
                         "title": "CW-ST-2 一波未平/NBT"
+                      },
+                      {
+                        "text": "官方漫画-《罗德岛源石记事：莱茵生命》",
+                        "url": "https://terra-historicus.hypergryph.com/comic/1421",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -10704,6 +11994,11 @@
                         "text": "13-4 行动前",
                         "url": "https://prts.wiki/w/13-4_%E4%BD%A3%E5%85%B5%E4%B8%80%E6%97%A5/BEG",
                         "title": "13-4 佣兵一日/BEG"
+                      },
+                      {
+                        "text": "温德米尔的快乐之家 第八记录点",
+                        "url": "https://prts.wiki/w/%E5%85%B3%E5%8D%A1%E4%B8%80%E8%A7%88/%E4%B8%BB%E9%A2%98%E6%9B%B2/%E6%B8%A9%E5%BE%B7%E7%B1%B3%E5%B0%94%E7%9A%84%E5%BF%AB%E4%B9%90%E4%B9%8B%E5%AE%B6#%E7%AC%AC%E5%85%AB%E8%AE%B0%E5%BD%95%E7%82%B9%EF%BC%9AH13-3",
+                        "title": "关卡一览/主题曲/温德米尔的快乐之家"
                       }
                     ]
                   },
@@ -12079,6 +13374,11 @@
                         "text": "6-13",
                         "url": "https://prts.wiki/w/6-13_%E6%B2%A1%E6%9C%89%E7%81%AB,%E6%B2%A1%E6%9C%89%E5%85%89/NBT",
                         "title": "6-13 没有火,没有光/NBT"
+                      },
+                      {
+                        "text": "6-13",
+                        "url": "https://prts.wiki/w/6-13_%E6%B2%A1%E6%9C%89%E7%81%AB%EF%BC%8C%E6%B2%A1%E6%9C%89%E5%85%89/NBT",
+                        "title": "6-13 没有火，没有光"
                       }
                     ]
                   },
@@ -13163,6 +14463,11 @@
                         "text": "多索雷斯假日",
                         "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#多索雷斯假日",
                         "title": "情报处理室"
+                      },
+                      {
+                        "text": "明日方舟夏日嘉年华特别通讯视频",
+                        "url": "https://www.bilibili.com/video/BV1wL411n7C2",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -13306,6 +14611,10 @@
                         "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#源石尘行动",
                         "title": "情报处理室"
                       }
+                    ],
+                    "tags": [
+                      "联动剧情",
+                      "平行世界"
                     ]
                   },
                   {
@@ -13443,6 +14752,11 @@
                       {
                         "text": "温德米尔的快乐之家 第九记录点",
                         "url": "https://prts.wiki/w/%E5%85%B3%E5%8D%A1%E4%B8%80%E8%A7%88/%E4%B8%BB%E9%A2%98%E6%9B%B2/%E6%B8%A9%E5%BE%B7%E7%B1%B3%E5%B0%94%E7%9A%84%E5%BF%AB%E4%B9%90%E4%B9%8B%E5%AE%B6#第九记录点:H13-4",
+                        "title": "关卡一览/主题曲/温德米尔的快乐之家"
+                      },
+                      {
+                        "text": "温德米尔的快乐之家 第九记录点",
+                        "url": "https://prts.wiki/w/%E5%85%B3%E5%8D%A1%E4%B8%80%E8%A7%88/%E4%B8%BB%E9%A2%98%E6%9B%B2/%E6%B8%A9%E5%BE%B7%E7%B1%B3%E5%B0%94%E7%9A%84%E5%BF%AB%E4%B9%90%E4%B9%8B%E5%AE%B6#%E7%AC%AC%E4%B9%9D%E8%AE%B0%E5%BD%95%E7%82%B9%EF%BC%9AH13-4",
                         "title": "关卡一览/主题曲/温德米尔的快乐之家"
                       }
                     ]
@@ -13663,6 +14977,11 @@
                       {
                         "text": "芙蓉的工作日记,第四天!",
                         "url": "https://prts.wiki/w/%E9%95%BF%E5%A4%9C%E4%B8%B4%E5%85%89/%E4%BF%A1%E6%81%AF%E7%AB%AF%E5%8F%A3#1097.10.27_芙蓉的工作日记,第四天!",
+                        "title": "长夜临光/信息端口"
+                      },
+                      {
+                        "text": "芙蓉的工作日记，第四天！",
+                        "url": "https://prts.wiki/w/%E9%95%BF%E5%A4%9C%E4%B8%B4%E5%85%89/%E4%BF%A1%E6%81%AF%E7%AB%AF%E5%8F%A3#1097.10.27_%E8%8A%99%E8%93%89%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%AE%B0%EF%BC%8C%E7%AC%AC%E5%9B%9B%E5%A4%A9%EF%BC%81",
                         "title": "长夜临光/信息端口"
                       }
                     ]
@@ -14005,6 +15324,11 @@
                       {
                         "text": "芙蓉的工作日记,第十九天!",
                         "url": "https://prts.wiki/w/%E9%95%BF%E5%A4%9C%E4%B8%B4%E5%85%89/%E4%BF%A1%E6%81%AF%E7%AB%AF%E5%8F%A3#1097.10.27_芙蓉的工作日记,第十九天!",
+                        "title": "长夜临光/信息端口"
+                      },
+                      {
+                        "text": "芙蓉的工作日记，第十九天！",
+                        "url": "https://prts.wiki/w/%E9%95%BF%E5%A4%9C%E4%B8%B4%E5%85%89/%E4%BF%A1%E6%81%AF%E7%AB%AF%E5%8F%A3#1097.10.27_%E8%8A%99%E8%93%89%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%AE%B0%EF%BC%8C%E7%AC%AC%E5%8D%81%E4%B9%9D%E5%A4%A9%EF%BC%81",
                         "title": "长夜临光/信息端口"
                       }
                     ]
@@ -14952,6 +16276,9 @@
                         "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#水晶箭行动",
                         "title": "情报处理室"
                       }
+                    ],
+                    "tags": [
+                      "联动剧情"
                     ]
                   },
                   {
@@ -15587,7 +16914,7 @@
                     "dateDisplay": "泰拉历 1098年12月22日",
                     "datePrecision": "exact",
                     "title": "下午6点,维娜以议长身份在西涅塞德大堂发表“晚饭宣",
-                    "description": "下午6点,维娜以议长身份在西涅塞德大堂发表“晚饭宣言”,许诺典范军及其番号将会永久保留,而维多利亚也将会废除君主制。但演说最终被公爵实力中断,王冠在演说时窃走并放在了维娜的办公室",
+                    "description": "下午6点,维娜以议长身份在西涅塞德大堂发表“晚饭宣言”,许诺典范军及其番号将会永久保留,而维多利亚也将会废除君主制。但演说最终被公爵势力中断,王冠在演说时窃走并放在了维娜的办公室",
                     "characters": [
                       "维娜"
                     ],
@@ -15770,6 +17097,10 @@
                         "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#好久不见",
                         "title": "情报处理室"
                       }
+                    ],
+                    "tags": [
+                      "联动剧情",
+                      "平行世界"
                     ]
                   },
                   {
@@ -15841,6 +17172,11 @@
                       {
                         "text": "学生联合大会档案",
                         "url": "https://prts.wiki/w/%E6%B3%B0%E6%8B%89%E8%AE%B0%E4%BA%8B#人们,我们",
+                        "title": "泰拉记事"
+                      },
+                      {
+                        "text": "学生联合大会档案",
+                        "url": "https://prts.wiki/w/%E6%B3%B0%E6%8B%89%E8%AE%B0%E4%BA%8B#%E4%BA%BA%E4%BB%AC%EF%BC%8C%E6%88%91%E4%BB%AC",
                         "title": "泰拉记事"
                       }
                     ]
@@ -16139,6 +17475,16 @@
                         "text": "大地巡旅",
                         "url": "https://prts.wiki/w/%E5%A4%A7%E5%9C%B0%E5%B7%A1%E6%97%85",
                         "title": "大地巡旅"
+                      },
+                      {
+                        "text": "明日方舟2022夏日嘉年华特别通讯视频",
+                        "url": "https://www.bilibili.com/video/BV1gt4y1G7Hq",
+                        "title": "官方资料"
+                      },
+                      {
+                        "text": "理想城：长夏狂欢季",
+                        "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#%E7%90%86%E6%83%B3%E5%9F%8E%EF%BC%9A%E9%95%BF%E5%A4%8F%E7%8B%82%E6%AC%A2%E5%AD%A3",
+                        "title": "情报处理室"
                       }
                     ]
                   },
@@ -16259,6 +17605,11 @@
                         "text": "空想花庭",
                         "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#空想花庭",
                         "title": "情报处理室"
+                      },
+                      {
+                        "text": "《明日方舟》特别映像 【拉特兰：圣灵】",
+                        "url": "https://www.bilibili.com/video/BV1Ac411J7Ki",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -16547,7 +17898,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "《明日方舟》四周年活动宣传PV",
+                        "url": "https://www.bilibili.com/video/BV1DM411V72x",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-699",
@@ -16985,6 +18342,31 @@
                     ]
                   },
                   {
+                    "id": "evt-907",
+                    "dateRaw": "1100.8",
+                    "dateDisplay": "泰拉历 1100 年 8 月",
+                    "datePrecision": "exact",
+                    "title": "塔妮戴上矿石病监测手环",
+                    "description": "塔妮想像奶奶一样当个探路者。奶奶送的荧光手环能在黑夜里指路。感染矿石病后，塔妮手腕上多了一块要时刻留意读数的仪器。",
+                    "characters": [
+                      "塔妮"
+                    ],
+                    "location": "大涌泉镇",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "TO-1 行动后",
+                        "url": "https://prts.wiki/w/TO-1_%E6%94%B6%E4%BF%A1%E5%9C%B0%EF%BC%9A%E7%BB%88%E7%82%B9/END",
+                        "title": "TO-1 收信地：终点"
+                      }
+                    ]
+                  },
+                  {
                     "id": "evt-717",
                     "dateRaw": "1100.9",
                     "dateDisplay": "泰拉历 1100年9月",
@@ -17006,6 +18388,11 @@
                         "text": "崔林特尔梅之金",
                         "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#崔林特尔梅之金",
                         "title": "情报处理室"
+                      },
+                      {
+                        "text": "追溯泰拉 RETRACED TERRA",
+                        "url": "https://www.bilibili.com/video/BV1rG411y7W3",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -17853,6 +19240,89 @@
                     ]
                   },
                   {
+                    "id": "evt-908",
+                    "dateRaw": "1101",
+                    "dateDisplay": "泰拉历 1101 年，月份不详",
+                    "datePrecision": "unknown",
+                    "title": "多索雷斯庆典前夕的刺杀",
+                    "description": "在原定签署统一合约的庆典前，「真正玻利瓦尔人」以领袖遇刺为由挑起动乱。埃内斯托出面平息事态，接掌多索雷斯。哥伦比亚调遣舰队压向边境，北部大批居民被迫离乡。此后人们把这次迁徙叫作「玻利瓦尔大行军」。",
+                    "characters": [
+                      "埃内斯托",
+                      "潘乔",
+                      "坎黛拉"
+                    ],
+                    "location": "玻利瓦尔·多索雷斯",
+                    "isLargeEvent": true,
+                    "isConcurrent": false,
+                    "isKeyEvent": true,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "丛林症结",
+                        "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#%E4%B8%9B%E6%9E%97%E7%97%87%E7%BB%93",
+                        "title": "情报处理室"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-909",
+                    "dateRaw": "1101",
+                    "dateDisplay": "泰拉历 1101 年，月份不详",
+                    "datePrecision": "unknown",
+                    "title": "伊比利亚人和岛民合力打捞港都",
+                    "description": "打捞还没开始，谁能住进港都就已经成了问题。克莱门莎负责审查住民资格，审判庭放宽了禁令。工程启动后，互助会劫持了行动，中心城区一度下落不明。克莱门莎与奥卢斯谈妥条件，两拨人终于登上同一支船队，找回了这片城区。",
+                    "characters": [
+                      "克莱门莎",
+                      "奥卢斯"
+                    ],
+                    "location": "港都",
+                    "isLargeEvent": true,
+                    "isConcurrent": false,
+                    "isKeyEvent": true,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "昨日海",
+                        "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#%E6%98%A8%E6%97%A5%E6%B5%B7",
+                        "title": "情报处理室"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-910",
+                    "dateRaw": "1101",
+                    "dateDisplay": "泰拉历 1101 年，月份不详",
+                    "datePrecision": "unknown",
+                    "title": "克莱门莎留在陆地上",
+                    "description": "港都的事告一段落，克莱门莎辞去阿戈尔的职务。她与伊比利亚方面商议，以雷亚－伊比利亚为据点，组建一支能在陆地上行动的队伍，取名「陆巡队」。",
+                    "characters": [
+                      "克莱门莎"
+                    ],
+                    "location": "伊比利亚",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "YW-ST-3",
+                        "url": "https://prts.wiki/w/YW-ST-3_%E7%95%99%E7%BB%99%E6%98%8E%E5%A4%A9/NBT",
+                        "title": "YW-ST-3 留给明天"
+                      },
+                      {
+                        "text": "15-6 行动后",
+                        "url": "https://prts.wiki/w/15-6_%E5%88%BB%E9%AA%A8%E5%85%A5%E9%AB%93/END",
+                        "title": "15-6 刻骨入髓"
+                      }
+                    ]
+                  },
+                  {
                     "id": "evt-753",
                     "dateRaw": "1101",
                     "dateDisplay": "泰拉历 1101年",
@@ -17915,6 +19385,56 @@
                         "text": "HS-8 行动后",
                         "url": "https://prts.wiki/w/HS-8_%E7%A7%8D%E5%9B%A0/END",
                         "title": "HS-8 种因/END"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-911",
+                    "dateRaw": "1101",
+                    "dateDisplay": "泰拉历 1101 年，月份不详",
+                    "datePrecision": "unknown",
+                    "title": "通讯塔沿零号公路接通",
+                    "description": "纵贯红土公司在雷姆必拓各地架起通讯塔。隔着大片荒地，零号公路沿途的聚落终于能靠这套系统远距离通话。",
+                    "characters": [],
+                    "location": "雷姆必拓",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "TO-ST-1",
+                        "url": "https://prts.wiki/w/TO-ST-1_%E4%B8%80%E5%B0%81%E6%83%B3%E5%86%99%E7%9A%84%E4%BF%A1/NBT",
+                        "title": "TO-ST-1 一封想写的信"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-912",
+                    "dateRaw": "1101",
+                    "dateDisplay": "泰拉历 1101 年，月份不详",
+                    "datePrecision": "unknown",
+                    "title": "「Theory-4」重塑犬之主",
+                    "description": "《维度重构》的附记讲到了特科马地下的另一场实验。「Theory-4」修复了受创的犬之主。主持项目的托妮·洛伦茨也失去了原先的生命形态，成了近似兽主的存在。",
+                    "characters": [
+                      "托妮·洛伦茨",
+                      "谬因",
+                      "卡德霍"
+                    ],
+                    "location": "特科马",
+                    "isLargeEvent": true,
+                    "isConcurrent": false,
+                    "isKeyEvent": true,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "分形索引：结局【维度重构】及附加文本Part.2",
+                        "url": "https://prts.wiki/w/%E6%B2%89%E6%B2%A6%E8%80%85%E7%9A%84%E9%BB%91%E6%B5%81%E6%A0%91%E6%B5%B7/%E9%BB%91%E6%B5%81%E6%95%B0%E6%8D%AE%E5%BA%93#%E5%88%86%E5%BD%A2%E7%B4%A2%E5%BC%95",
+                        "title": "沉沦者的黑流树海/黑流数据库"
                       }
                     ]
                   },
@@ -18016,6 +19536,36 @@
                         "text": "BP-3 行动前",
                         "url": "https://prts.wiki/w/BP-3_%E5%A6%82%E6%B5%B7%E9%9B%AA%E7%BA%B7%E6%95%A3/BEG",
                         "title": "BP-3 如海雪纷散/BEG"
+                      },
+                      {
+                        "text": "三探泰拉 DISCOVERED TERRA 3.0",
+                        "url": "https://www.bilibili.com/video/BV17W4y1E7hK",
+                        "title": "官方资料"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-913",
+                    "dateRaw": "1101.5",
+                    "dateDisplay": "泰拉历 1101 年 5 月",
+                    "datePrecision": "exact",
+                    "title": "米格鲁留在特科马断后",
+                    "description": "米格鲁一路协助玻利瓦尔人迁徙。突袭特科马时，她留下掩护队友，随即被猎犬的黑流吞没。",
+                    "characters": [
+                      "米格鲁"
+                    ],
+                    "location": "玻利瓦尔·特科马",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "大流行",
+                        "url": "https://prts.wiki/w/BD-ST6_%E5%A4%A7%E6%B5%81%E8%A1%8C/NBT",
+                        "title": "BD-ST6 大流行"
                       }
                     ]
                   },
@@ -18328,6 +19878,11 @@
                         "text": "干员档案:档案资料二",
                         "url": "https://prts.wiki/w/U-Official#干员档案",
                         "title": "U-Official"
+                      },
+                      {
+                        "text": "明日方舟2022新春前瞻特辑",
+                        "url": "https://www.bilibili.com/video/BV1fr4y1v78Z",
+                        "title": "官方资料"
                       }
                     ]
                   },
@@ -18352,6 +19907,11 @@
                         "text": "第十六章 反常光谱",
                         "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4",
                         "title": "情报处理室"
+                      },
+                      {
+                        "text": "第十六章 反常光谱",
+                        "url": "https://prts.wiki/w/%E5%89%A7%E6%83%85%E4%B8%80%E8%A7%88",
+                        "title": "剧情一览"
                       }
                     ]
                   },
@@ -19282,6 +20842,11 @@
                         "text": "人们,我们",
                         "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#人们,我们",
                         "title": "情报处理室"
+                      },
+                      {
+                        "text": "人们，我们",
+                        "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#%E4%BA%BA%E4%BB%AC%EF%BC%8C%E6%88%91%E4%BB%AC",
+                        "title": "情报处理室"
                       }
                     ]
                   },
@@ -19291,7 +20856,7 @@
                     "dateDisplay": "泰拉历 1102年1月",
                     "datePrecision": "approximate",
                     "title": "维特议长遇刺,凶手在逃第一集团军研发的大规模杀伤性",
-                    "description": "维特议长遇刺,凶手在逃第一集团军研发的大规模杀伤性武器在乌萨斯中部荒野试爆成功。",
+                    "description": "维特议长遇刺，凶手在逃。第一集团军在乌萨斯中部荒野完成了新式武器的试爆。",
                     "characters": [],
                     "isLargeEvent": false,
                     "isConcurrent": false,
@@ -19318,7 +20883,7 @@
                     "dateDisplay": "泰拉历 1102年1月",
                     "datePrecision": "approximate",
                     "title": "第三集团军与第七集团军临时休战罗德岛察觉圣骏堡大量",
-                    "description": "第三集团军与第七集团军临时休战罗德岛察觉圣骏堡大量源石运往第一集团军卫星城泽尔格勒。",
+                    "description": "第三集团军与第七集团军暂时停火。罗德岛发现，大批源石正从圣骏堡运往第一集团军的卫星城泽尔格勒。",
                     "characters": [],
                     "isLargeEvent": false,
                     "isConcurrent": false,
@@ -19336,6 +20901,59 @@
                         "text": "TR-28 行动后",
                         "url": "https://prts.wiki/w/TR-28_%E6%97%A0%E6%9D%83%E8%B4%A3%E9%97%AE/END",
                         "title": "TR-28 无权责问/END"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-914",
+                    "dateRaw": "1102.1",
+                    "dateDisplay": "泰拉历 1102 年 1 月",
+                    "datePrecision": "exact",
+                    "title": "罗德岛获准进入泽尔格勒",
+                    "description": "阿纳托利遇刺并感染矿石病，卜捷里娜元帅请希尔达为他治疗。与此同时，罗德岛沿着源石的运输路线追查到第一集团军的卫星城。与乌萨斯当局谈妥合作后，队伍获准入城。",
+                    "characters": [
+                      "阿纳托利",
+                      "希尔达",
+                      "卜捷里娜"
+                    ],
+                    "location": "泽尔格勒",
+                    "isLargeEvent": true,
+                    "isConcurrent": false,
+                    "isKeyEvent": true,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "第十七章 相变临界",
+                        "url": "https://prts.wiki/w/%E5%89%A7%E6%83%85%E4%B8%80%E8%A7%88",
+                        "title": "剧情一览"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-915",
+                    "dateRaw": "1102.1",
+                    "dateDisplay": "泰拉历 1102 年 1 月",
+                    "datePrecision": "exact",
+                    "title": "圣愚有了名字",
+                    "description": "叶莉莎女大公借萨米的仪式，给圣愚定下了「纳斯塔霞」这个身份。纳斯塔霞的势力从乌萨斯远北逐渐向外扩张。",
+                    "characters": [
+                      "叶莉莎",
+                      "纳斯塔霞"
+                    ],
+                    "location": "乌萨斯远北",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "第十七章 相变临界",
+                        "url": "https://prts.wiki/w/%E5%89%A7%E6%83%85%E4%B8%80%E8%A7%88",
+                        "title": "剧情一览"
                       }
                     ]
                   },
@@ -20493,7 +22111,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "明日方舟2023新春前瞻特辑",
+                        "url": "https://www.bilibili.com/video/BV1Jx4y1G7cb",
+                        "title": "官方资料"
+                      }
+                    ]
                   },
                   {
                     "id": "evt-861",
@@ -20564,6 +22188,83 @@
                     ]
                   },
                   {
+                    "id": "evt-916",
+                    "dateRaw": "1102.3",
+                    "dateDisplay": "泰拉历 1102 年 3 月",
+                    "datePrecision": "exact",
+                    "title": "安魂殡仪堂举行第一场葬礼",
+                    "description": "灾异过后，拉特兰原有的丧葬设施难以安置逝者。新设的安魂殡仪堂办完第一场葬礼，火葬开始在当地推广。",
+                    "characters": [],
+                    "location": "拉特兰",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "月行水上",
+                        "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#%E6%9C%88%E8%A1%8C%E6%B0%B4%E4%B8%8A",
+                        "title": "情报处理室"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-917",
+                    "dateRaw": "1102.3",
+                    "dateDisplay": "泰拉历 1102 年 3 月",
+                    "datePrecision": "exact",
+                    "title": "S.E.E.S. 在「拉特兰」寻找归路",
+                    "description": "特别课外活动部的成员穿过塔尔塔罗斯的门，来到「拉特兰」。他们处理了当地的异常怪物，最后找到了通往原来世界的门。",
+                    "characters": [
+                      "S.E.E.S."
+                    ],
+                    "location": "拉特兰",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "月行水上",
+                        "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#%E6%9C%88%E8%A1%8C%E6%B0%B4%E4%B8%8A",
+                        "title": "情报处理室"
+                      }
+                    ],
+                    "tags": [
+                      "联动剧情",
+                      "平行世界"
+                    ]
+                  },
+                  {
+                    "id": "evt-918",
+                    "dateRaw": "1102.4",
+                    "dateDisplay": "泰拉历 1102 年 4 月",
+                    "datePrecision": "exact",
+                    "title": "阿梅利亚接手通讯系统升级",
+                    "description": "纵贯红土公司急着把第二代远程通讯系统投入使用。任务交到阿梅利亚手上，交付日期也一并定了下来，留给她的时间很短。",
+                    "characters": [
+                      "阿梅利亚"
+                    ],
+                    "location": "雷姆必拓",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "TO-7 行动后",
+                        "url": "https://prts.wiki/w/TO-7_%E8%B0%8E%E8%A8%80%E7%9A%84%E9%87%8D%E9%87%8F/END",
+                        "title": "TO-7 谎言的重量"
+                      }
+                    ]
+                  },
+                  {
                     "id": "evt-864",
                     "dateRaw": "1102.6",
                     "dateDisplay": "泰拉历 1102年6月",
@@ -20582,6 +22283,31 @@
                         "text": "怀黍离",
                         "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#怀黍离",
                         "title": "情报处理室"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-919",
+                    "dateRaw": "1102.6",
+                    "dateDisplay": "泰拉历 1102 年 6 月",
+                    "datePrecision": "exact",
+                    "title": "雷姆必拓大断连",
+                    "description": "第二代通讯系统承受不住大量用户同时接入。沿着零号公路修起来的远程通讯网全线中断。",
+                    "characters": [
+                      "阿梅利亚"
+                    ],
+                    "location": "雷姆必拓·零号公路",
+                    "isLargeEvent": true,
+                    "isConcurrent": false,
+                    "isKeyEvent": true,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "TO-1 行动前",
+                        "url": "https://prts.wiki/w/TO-1_%E6%94%B6%E4%BF%A1%E5%9C%B0%EF%BC%9A%E7%BB%88%E7%82%B9/BEG",
+                        "title": "TO-1 收信地：终点"
                       }
                     ]
                   },
@@ -20614,6 +22340,65 @@
                         "text": "OR-8 行动前",
                         "url": "https://prts.wiki/w/OR-8_%E9%87%91%E7%8E%89%E8%97%8F%E5%BF%83/BEG",
                         "title": "OR-8 金玉藏心/BEG"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-920",
+                    "dateRaw": "1102.8.24",
+                    "dateDisplay": "泰拉历 1102 年 8 月 24 日",
+                    "datePrecision": "exact",
+                    "title": "十八岁这一天，塔妮搭上了安洁莉娜的车",
+                    "description": "安洁莉娜开车来到大涌泉镇。塔妮在生日这天坐上了她的车。这是塔妮感染矿石病以后第一次离开家。",
+                    "characters": [
+                      "塔妮",
+                      "安洁莉娜"
+                    ],
+                    "location": "雷姆必拓·大涌泉镇",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "TO-1 行动前",
+                        "url": "https://prts.wiki/w/TO-1_%E6%94%B6%E4%BF%A1%E5%9C%B0%EF%BC%9A%E7%BB%88%E7%82%B9/BEG",
+                        "title": "TO-1 收信地：终点"
+                      },
+                      {
+                        "text": "TO-1 行动后",
+                        "url": "https://prts.wiki/w/TO-1_%E6%94%B6%E4%BF%A1%E5%9C%B0%EF%BC%9A%E7%BB%88%E7%82%B9/END",
+                        "title": "TO-1 收信地：终点"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "evt-921",
+                    "dateRaw": "1102年秋",
+                    "dateDisplay": "泰拉历 1102 年秋",
+                    "datePrecision": "approximate",
+                    "title": "四个人的车开到南境",
+                    "description": "安洁莉娜、塔妮、嘉辛塔和阿梅利亚结伴上路。沿途的远程通讯已经断了，她们乘同一辆车穿过雷姆必拓，抵达南境。",
+                    "characters": [
+                      "安洁莉娜",
+                      "塔妮",
+                      "嘉辛塔",
+                      "阿梅利亚"
+                    ],
+                    "location": "雷姆必拓南境",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "直到大地变成一颗酸橙",
+                        "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#%E7%9B%B4%E5%88%B0%E5%A4%A7%E5%9C%B0%E5%8F%98%E6%88%90%E4%B8%80%E9%A2%97%E9%85%B8%E6%A9%99",
+                        "title": "情报处理室"
                       }
                     ]
                   },
@@ -20794,8 +22579,8 @@
                 "events": [
                   {
                     "id": "evt-873",
-                    "dateRaw": "可确认的大致时间点",
-                    "dateDisplay": "泰拉历 可确认的大致时间点",
+                    "dateRaw": "时间待确认",
+                    "dateDisplay": "具体年份待考",
                     "datePrecision": "unknown",
                     "title": "(1097年切城事件后~1098年维多利亚行动前)",
                     "description": "(1097年切城事件后~1098年维多利亚行动前)阿米娅在暴行和博士陪同下休假,在雷姆必拓寻找童年踪迹途中遭遇被莱伊劫车的阿兰娜以及濒死的温米,救助后一同前往咧嘴谷期间莱伊因过往创伤选择在天灾中保护沙地兽,被沙地兽带到未知的巨兽前,随后被传送安然回归",
@@ -20820,8 +22605,8 @@
                   },
                   {
                     "id": "evt-874",
-                    "dateRaw": "可确认的大致时间点",
-                    "dateDisplay": "泰拉历 可确认的大致时间点",
+                    "dateRaw": "时间待确认",
+                    "dateDisplay": "具体年份待考",
                     "datePrecision": "unknown",
                     "title": "(1097年大鲍勃建造源石虫农场后~1102年夕上",
                     "description": "(1097年大鲍勃建造源石虫农场后~1102年夕上岛后)莱欧斯小队的泰拉之旅",
@@ -20838,12 +22623,16 @@
                         "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#泰拉饭",
                         "title": "情报处理室"
                       }
+                    ],
+                    "tags": [
+                      "联动剧情",
+                      "平行世界"
                     ]
                   },
                   {
                     "id": "evt-875",
-                    "dateRaw": "可确认的大致时间点",
-                    "dateDisplay": "泰拉历 可确认的大致时间点",
+                    "dateRaw": "时间待确认",
+                    "dateDisplay": "具体年份待考",
                     "datePrecision": "unknown",
                     "title": "(爱丽丝、贝娜上岛后)Ave Mujica成员来到",
                     "description": "(爱丽丝、贝娜上岛后)Ave Mujica成员来到梦城堡,打破莫菲丝编织的美梦",
@@ -20860,27 +22649,62 @@
                         "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#无忧梦呓",
                         "title": "情报处理室"
                       }
+                    ],
+                    "tags": [
+                      "联动剧情",
+                      "平行世界"
+                    ]
+                  },
+                  {
+                    "id": "evt-922",
+                    "dateRaw": "预备行动组A6成立多年后",
+                    "dateDisplay": "预备行动组 A6 成立多年后",
+                    "datePrecision": "unknown",
+                    "title": "空爆和梓兰误入泡影国",
+                    "description": "空爆和梓兰在萨尔贡执行任务，途中意外进入泡影国。两人帮当地人解决了麻烦，最后借「御轮」回到了出发的世界。",
+                    "characters": [
+                      "空爆",
+                      "梓兰"
+                    ],
+                    "location": "萨尔贡",
+                    "isLargeEvent": false,
+                    "isConcurrent": false,
+                    "isKeyEvent": false,
+                    "isDivergePoint": false,
+                    "crossRefs": [],
+                    "divergesTo": [],
+                    "prtsSources": [
+                      {
+                        "text": "泡影苍霆",
+                        "url": "https://prts.wiki/w/%E6%83%85%E6%8A%A5%E5%A4%84%E7%90%86%E5%AE%A4#%E6%B3%A1%E5%BD%B1%E8%8B%8D%E9%9C%86",
+                        "title": "情报处理室"
+                      }
+                    ],
+                    "tags": [
+                      "联动剧情",
+                      "平行世界"
                     ]
                   }
                 ]
               },
               {
-                "title": "遥远的未来",
+                "title": "另篇 · 终末地",
                 "events": [
                   {
                     "id": "evt-876",
-                    "dateRaw": "~+500",
-                    "dateDisplay": "约500年后",
-                    "datePrecision": "approximate",
+                    "dateRaw": "塔卫二",
+                    "dateDisplay": "塔卫二 · 年代另计",
+                    "datePrecision": "unknown",
                     "title": "明日方舟：终末地",
                     "location": "塔卫二",
                     "characters": [
                       "终末地工业"
                     ],
-                    "description": "罗德岛精神延续至塔卫二，终末地工业对抗更古老的\"源石\"威胁。",
+                    "description": "管理员带领终末地工业在塔卫二开拓。为了让聚落之间重新通行，队伍要应对侵蚀和锚点带来的威胁，还得建立能生产装备和电池的工业设施。",
                     "tags": [
-                      "罗德岛",
-                      "源石"
+                      "终末地工业",
+                      "侵蚀",
+                      "锚点"
                     ],
                     "isLargeEvent": false,
                     "isConcurrent": false,
@@ -20888,7 +22712,13 @@
                     "isDivergePoint": false,
                     "crossRefs": [],
                     "divergesTo": [],
-                    "prtsSources": []
+                    "prtsSources": [
+                      {
+                        "text": "《明日方舟：终末地》官网 · 探索塔卫二",
+                        "url": "https://endfield.hypergryph.com/",
+                        "title": "鹰角网络"
+                      }
+                    ]
                   }
                 ]
               }
@@ -23561,10 +25391,10 @@
     "coverage": {
       "status": "观测中",
       "updatedAt": "2026-12-21",
-      "scope": "泰拉编年、六份故事卷宗、七个集成战略主题的 29 个结局，另收部分假设情境。",
+      "scope": "编年可按序章至第十七章、活动和干员档案等出处查阅。另有六份故事卷宗和七个集成战略主题的 29 个结局。",
       "knownGaps": [
-        "「黑流树海」已收录「旧日重燃」。更早几个主题的部分解锁条件还在核对。",
-        "集成战略里，同一次出发可能有几种结局。各条路线分开记述。"
+        "编年摘记有时间线索的事件，同一章节里的对话和支线未逐一收录。",
+        "联动剧情另有标记。集成战略的结局分路线记载，早期主题的部分解锁条件仍在核对。"
       ],
       "sourceNote": "各主题的结局名称和数量已对照 PRTS 核对。路线与剧情的出处见各篇末尾。"
     },

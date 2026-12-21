@@ -56,6 +56,18 @@ function initSignals() {
   }
 }
 
+function chapterPicker(select) {
+  const filter = links => links.filter(link => !select.value || link.dataset.chapter === select.value);
+  function reset(links) {
+    const counts = new Map();
+    for (const { dataset: { chapter } } of links) counts.set(chapter, (counts.get(chapter) || 0) + 1);
+    select.replaceChildren(new Option(`全部章节 · ${links.length} 条`, ''));
+    for (const [chapter, count] of counts) select.add(new Option(`${chapter} · ${count} 条`, chapter));
+    select.hidden = links.length < 6 || counts.size < 2;
+  }
+  return { reset, filter };
+}
+
 function initComparison(cards) {
   const selectors = [...document.querySelectorAll('[data-compare-side]')];
   const output = document.querySelector('.wh-common-records');
@@ -64,17 +76,38 @@ function initComparison(cards) {
   ]));
   const [first, second] = selectors;
 
+  for (const card of cards) {
+    const select = card.querySelector('.wh-chapter-select');
+    const links = entries.get(card.id);
+    const picker = chapterPicker(select);
+    picker.reset(links);
+    listen(select, 'change', () => {
+      const visible = new Set(picker.filter(links));
+      for (const link of links) link.hidden = !visible.has(link);
+    });
+  }
+
+  const select = document.querySelector('.wh-concordance .wh-chapter-select');
+  const picker = chapterPicker(select);
+  let shared = [];
   function compare() {
     for (const selector of selectors) {
       const other = selector === first ? second : first;
       for (const option of selector.options) option.disabled = option.value === other.value;
     }
-    const shared = entries.get(first.value).filter(link =>
-      entries.get(second.value).some(item => item.dataset.record === link.dataset.record));
+    const secondIds = new Set(entries.get(second.value).map(item => item.dataset.record));
+    shared = entries.get(first.value).filter(link => secondIds.has(link.dataset.record));
+    picker.reset(shared);
+    renderShared();
+  }
+
+  function renderShared() {
+    const visible = picker.filter(shared);
     const count = document.createElement('p');
-    count.textContent = shared.length ? `共同收录 · ${shared.length} 条` : '当前档案未收录双方的共同事件。';
+    count.textContent = shared.length ? `共同收录 · ${visible.length} 条` : '当前档案未收录双方的共同事件。';
     output.replaceChildren(count);
-    for (const record of shared) {
+    output.scrollTop = 0;
+    for (const record of visible) {
       const link = document.createElement('a');
       link.href = record.href;
       link.textContent = record.querySelector('strong').textContent + ' →';
@@ -82,6 +115,7 @@ function initComparison(cards) {
     }
   }
 
+  listen(select, 'change', renderShared);
   for (const selector of selectors) listen(selector, 'change', compare);
   compare();
 }

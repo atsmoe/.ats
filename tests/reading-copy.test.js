@@ -8,7 +8,7 @@ const sixth = require('../src/editorial/ff14-titles.json');
 const arkChapters = require('../src/editorial/arknights-chapters.json');
 const ffChapters = require('../src/editorial/ff14-chapters.json');
 const ffMap = require('../src/assets/data/ff14-chapters.json').chapters;
-const worlds = ['arknights', 'ff14'].map(id => require('../dist/data/' + id + '.json'));
+const worlds = ['arknights', 'ff14', 'wh40k'].map(id => require('../dist/data/' + id + '.json'));
 const records = branches => branches.flatMap(branch => [
   ...(branch.eras || []).flatMap(era => era.events),
   ...records(branch.subBranches || []),
@@ -33,6 +33,7 @@ test('editorial titles cover cut headings, have unique targets and keep the sour
     assert.equal(entry.readingDate, copy[id].readingDate, id);
     assert.equal(entry.readingNote, copy[id].readingNote, id);
     assert.equal(entry.readingTitle, copy[id].readingTitle, id);
+    assert.equal(entry.previousTitle, copy[id].previousTitle, id);
   }
   for (const id of ids) {
     const title = published.get(id).readingTitle;
@@ -161,9 +162,9 @@ test('the original title still finds one record under its reading title, includi
     assert.ok(result.url.endsWith('#' + id));
     assert.equal(result.meta.date, entry.readingDate || source.dateDisplay, id);
   }
-  for (const [index, id] of ['evt-001', 'ff14-060'].entries()) {
+  for (const [index, id] of ['evt-001', 'ff14-060', 'wh-111'].entries()) {
     const saved = resolveSavedReading(worlds[index], { positions: [{ eventId: id, contextId: 'mainline' }], bookmarks: [id] });
-    assert.equal(saved.positions[0].title, copy[id].readingTitle);
+    assert.equal(saved.positions[0].title, copy[id].readingTitle || original.get(id).title);
     assert.equal(saved.bookmarks[0].href, byId.get(id).url);
     assert.equal(saved.bookmarks[0].date, byId.get(id).meta.date);
   }
@@ -177,7 +178,10 @@ test('FFXIV reader and search separate repeated wiki menus from the article, pre
     const record = original.get(meta.recordId);
     const { blocks, notes } = formatFf14Prose(published.get(record.id));
     if (record.id === 'ff14-l-022') {
-      assert.match(content, /站方导读/);
+      assert.doesNotMatch(content, /站方导读|只剩目录/);
+      assert.match(content, /第八灵灾/);
+      assert.equal(blocks.filter(b => b.type === 'text').length, 3);
+      assert.equal(copy[record.id].furtherReading.length, 5);
       for (const ref of copy[record.id].furtherReading) {
         const cited = original.get(ref.eventId);
         assert.match(cited.description, /黑玫瑰/);

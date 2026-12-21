@@ -92,3 +92,26 @@ test('every published WH40K chronicle record has a traceable source', () => {
     }
   }
 });
+
+test('the expanded history preserves old IDs and separates earlier wars from the active battlefield', () => {
+  const data = loadData();
+  const events = data.subEntities[0].timeline.branches[0].eras.flatMap(era => era.events);
+  const records = new Map(events.map(event => [event.id, event]));
+  const expectedIds = Array.from({ length: 205 }, (_, i) => 'wh-' + String(i + 1).padStart(3, '0'));
+  assert.deepEqual([...records.keys()].sort(), expectedIds);
+  assert.equal(records.get('wh-139').dateDisplay, '006.M31');
+  assert.equal(records.get('wh-013').dateDisplay, '014.M31');
+  const { warZones, factionFamilies } = data.archive;
+  const indexed = new Set(factionFamilies.flatMap(faction => faction.recordIds));
+  for (const id of expectedIds.slice(123)) assert.ok(indexed.has(id), id);
+  for (const zone of warZones) {
+    assert.ok(zone.historyRecordIds.length, zone.id);
+    for (const id of zone.historyRecordIds) {
+      assert.ok(records.has(id), id);
+      assert.ok(!zone.recordIds.includes(id), zone.id);
+    }
+  }
+  assert.deepEqual(warZones.find(zone => zone.id === 'armageddon').historyRecordIds,
+    ['wh-167', 'wh-173', 'wh-179']);
+  assert.ok(!factionFamilies.find(faction => faction.id === 'chaos').recordIds.includes('wh-115'));
+});
