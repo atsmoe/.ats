@@ -242,7 +242,7 @@ ANIM.easing.bounce    // cubic-bezier(0.34, 1.56, 0.64, 1)
 
 `build.js` 额外输出独立的 `archive-search.js`，并在页面、校验数据和图片构建完成后调用 `scripts/build-search.js`。它通过 `WorldArchive` 与共享路由生成事件和结局的搜索投影，核对 `event-index.json` 覆盖及页面存在性，再写入 `dist/pagefind/`。检索索引不包含导航、镜像 Lens 副本或图片；失败会终止构建。
 
-浏览器首次查询时才加载 Pagefind，按世界筛选并批量取回结果摘要。搜索状态存于 `search.html?q=…&world=…`，结果共用现有记录深链，兼容站点根目录和 GitHub Pages 仓库前缀。Pagefind 自带 UI 未进入产物页面。详见 [检索维护说明](SEARCH.md)。
+浏览器首次查询时并行加载题名表和 Pagefind。直达链接可先行显示，全文按世界筛选并批量取回结果摘要。搜索状态存于 `search.html?q=…&world=…`，结果共用现有记录深链，兼容站点根目录和 GitHub Pages 仓库前缀。Pagefind 自带 UI 未进入产物页面。详见 [检索维护说明](SEARCH.md)。
 
 ```
 npm run build:
@@ -368,3 +368,4 @@ dist/
 | 2026-12-20 | V2.9.0 | OpenAI Codex | 更新星图、阅读目录、场景封面和 ES 模块构建说明。 | 记录三个世界的导航与按页加载边界，便于维护稳定链接与阅读进度。 |
 | 2026-12-20 | V2.9.1 | OpenAI Codex | 记录星河、三个世界的星团和航线各自的绘制职责。 | 更换底图或调整运动时可定位到相应模块。 |
 | 2026-12-20 | V2.9.2 | OpenAI Codex | 更新三个世界的模板、交互及本地状态说明。 | 明确各页如何复用档案与链接，移除已停用的通用目录封面说明。 |
+| 2026-12-22 | V2.9.6 | OpenAI Codex | 说明题名表与全文索引的加载顺序。 | 两份索引各自可用，便于排查首次查询等待与回退。 |

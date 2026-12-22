@@ -14297,11 +14297,11 @@
     "schemaVersion": 1,
     "sourceVersion": "FFXIV-2026.12",
     "coverage": {
-      "asOf": "2026-12-21",
+      "asOf": "2026-12-22",
       "currentPatch": "7.58",
       "storyThrough": "7.56 Part 2",
       "scope": "主线从旧艾欧泽亚写到 7.56《天际的行路》第二部，另收古代史、镜像世界、秘话和世界设定。",
-      "notice": "主线写到 7.56《天际的行路》第二部。国际服补丁说明已核对至 7.58，后两次更新没有新增主线任务。",
+      "notice": "主线写到 7.56《天际的行路》第二部。国际服的 7.57 和 7.58 补丁都没有新增主线任务。",
       "legacyNotice": "第六星历从洪水退去的元年记到1572年。年表与秘话等资料据最终幻想 XIV 中文维基整理，详见每条记录的「注记与来源」。部分引文仍在校对。",
       "sources": [
         {
@@ -14313,6 +14313,11 @@
           "kind": "official",
           "title": "Patch 7.56 Notes",
           "url": "https://na.finalfantasyxiv.com/lodestone/topics/detail/a8a526ad64db45c8ca8d1c7fdcce8a5eedaa18bc"
+        },
+        {
+          "kind": "official",
+          "title": "Patch 7.57 Notes",
+          "url": "https://na.finalfantasyxiv.com/lodestone/topics/detail/6f063f4b9a856812a296954827b771da1426b4fb/"
         },
         {
           "kind": "official",

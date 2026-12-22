@@ -1,6 +1,8 @@
 const source = require('./ff14.json');
 const subjects = require('../editorial/ff14-reference-index.json');
 const mentions = require('../editorial/ff14-mentions.json');
+const readingCopy = require('./readingCopy.js');
+const briefs = require('../editorial/ff14-briefs.json');
 const wiki = 'https://ff14.huijiwiki.com/wiki/';
 const aliases = {
   '水晶公': '古·拉哈·提亚 小红猫',
@@ -75,13 +77,18 @@ function subject(name) {
   if (id && !byId.has(id)) throw new Error('Unknown FFXIV index destination ' + id);
   const record = article || byId.get(id) || references.get(name);
   const mention = byId.get(mentions[name]);
-  if (mentions[name] && !mention?.description.includes(name)) {
+  if (mentions[name] && !(readingCopy[mention?.id]?.readingText || mention?.description)?.includes(name)) {
     throw new Error('Missing FFXIV mention for ' + name);
   }
+  const brief = briefs[name];
+  if (brief?.episode && !byId.has(brief.episode)) throw new Error('Missing related episode for ' + name);
   return {
-    name,
-    aliases: aliases[name] || '',
-    wiki: wiki + encodeURIComponent(name),
+    name, brief,
+    questUrl: brief?.questId ? wiki + 'Data:Quest/' + brief.questId + '.json'
+      : brief?.quest ? wiki + encodeURIComponent('任务:' + brief.quest) : undefined,
+    episodeTitle: byId.get(brief?.episode)?.title,
+    aliases: brief?.fullName || aliases[name] || '',
+    wiki: wiki + encodeURIComponent(brief?.fullName || name),
     recordId: record?.id || mention?.id,
     kind: article ? '专篇' : record ? '相关编年' : mention ? '文中提及' : '',
   };
@@ -97,8 +104,17 @@ const entries = categories.flatMap(category => category.sections.flatMap(section
 if (new Set(entries.map(entry => entry.name)).size !== entries.length) {
   throw new Error('Duplicate FFXIV index title');
 }
+for (const entry of entries) {
+  if (Boolean(entry.brief) === Boolean(entry.recordId)) {
+    throw new Error('Expected a single article or brief for ' + entry.name);
+  }
+}
+if (Object.keys(briefs).length !== entries.filter(entry => entry.brief).length) {
+  throw new Error('FFXIV briefs include an unknown subject');
+}
 module.exports = {
   categories,
   count: entries.length,
+  briefCount: entries.filter(entry => entry.brief).length,
   linked: entries.filter(entry => entry.recordId).length,
 };

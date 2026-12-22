@@ -1,7 +1,7 @@
 ---
 permalink: ./ff14-index.html
 title: 最终幻想 XIV · 星海索引
-description: 按名字、地点、族群或旧称查找星海编年里的故事、秘话和设定。另列最终幻想 XIV 中文维基的相关题名。
+description: 按名字、地点、族群或旧称查找星海编年里的故事、秘话和设定。人物简记附相关任务，地点、族群与技艺另有来历。
 bodyClass: world-ff14 ff-index-page
 pageType: ff14-index
 worldId: ff14
@@ -31,14 +31,15 @@ cssFiles:
       </div>
       <dl>
         <div><dt>题名</dt><dd>{{ ff14Index.count }}</dd></div>
-        <div><dt>站内可读</dt><dd>{{ ff14Index.linked }}</dd></div>
+        <div><dt>关联编年</dt><dd>{{ ff14Index.linked }}</dd></div>
+        <div><dt>简记</dt><dd>{{ ff14Index.briefCount }}</dd></div>
       </dl>
     </header>
     <form id="ff-lookup" role="search" aria-label="查星海索引" hidden>
       <div class="ff-index-query">
         <label for="ff-lookup-q">查找</label>
         <input id="ff-lookup-q" type="search" autocomplete="off" spellcheck="false" name="q" maxlength="96"
-          placeholder="人名、别称或地名" aria-describedby="ff-index-note" enterkeyhint="search">
+          placeholder="人名、全名或地名" aria-describedby="ff-index-note" enterkeyhint="search">
         <button type="reset">清除</button>
       </div>
       <div class="ff-index-filters">
@@ -49,11 +50,11 @@ cssFiles:
           <label><input type="radio" name="category" value="{{ category.name }}"><span>{{ category.name }}</span></label>
           {% endfor %}
         </fieldset>
-        <label class="ff-index-local"><input type="checkbox" name="local" value="1">只看站内可读</label>
+        <label class="ff-index-local"><input type="checkbox" name="local" value="1">只看有编年链接的题名</label>
       </div>
     </form>
     <noscript><nav class="ff-index-skip" aria-label="直达类别">{% for category in ff14Index.categories %}<a href="#ff-category-{{ loop.index }}">{{ category.name }}</a>{% endfor %}</nav></noscript>
-    <p class="ff-index-note" id="ff-index-note">点「专篇」「相关编年」或「文中提及」读站内文章。「维基」通往外站。题名含剧透。</p>
+    <p class="ff-index-note" id="ff-index-note">点「简记」就地展开。专篇、相关编年和文中提及会带你去读原文。任务和维基链接通往站外，题名含剧透。</p>
     <div class="ff-index-summary">
       <p id="ff-index-status" role="status" aria-atomic="true">共 {{ ff14Index.count }} 个题名</p>
       <a id="ff-index-fulltext" href="./search.html?world=ff14">检索编年全文 →</a>
@@ -68,8 +69,16 @@ cssFiles:
           <ul>
             {% for entry in group.entries %}
             <li{% if entry.aliases %} data-aliases="{{ entry.aliases | escape }}"{% endif %}>
-              {% if entry.recordId %}<a class="ff-index-read" href="./ff14-chronicle.html#{{ entry.recordId }}"><strong>{{ entry.name | escape }}</strong><span>{{ entry.kind }} →</span></a>
-              {% else %}<strong>{{ entry.name | escape }}</strong>{% endif %}
+              {% if entry.recordId %}<a class="ff-index-read" href="./ff14-chronicle.html{% if entry.kind == '文中提及' %}?mention={{ entry.name | urlencode }}{% endif %}#{{ entry.recordId }}"><strong>{{ entry.name | escape }}</strong><span>{{ entry.kind }} →</span></a>
+              {% elif entry.brief %}
+              <details class="ff-brief">
+                <summary><strong>{{ entry.name | escape }}</strong><span>简记</span></summary>
+                <p>{% if entry.brief.fullName and entry.brief.fullName not in entry.brief.text %}<bdi>{{ entry.brief.fullName | escape }}</bdi>{% endif %}{{ entry.brief.text | escape }}</p>
+                {% if entry.questUrl %}<a class="ff-quest" href="{{ entry.questUrl }}" target="_blank" rel="noopener noreferrer">任务《{{ entry.brief.quest | escape }}》↗</a>{% endif %}
+                {% if entry.brief.ref %}<a class="ff-ref" href="{{ entry.brief.ref.url | escape }}" target="_blank" rel="noopener noreferrer">{{ entry.brief.ref.label | escape }} ↗</a>{% endif %}
+                {% if entry.episodeTitle %}<a href="./ff14-chronicle.html#{{ entry.brief.episode }}">读《{{ entry.episodeTitle | escape }}》→</a>{% endif %}
+              </details>
+              {% endif %}
               <a href="{{ entry.wiki | escape }}" target="_blank" rel="noopener noreferrer" aria-label="在中文维基查看{{ entry.name | escape }}">维基 ↗</a>
             </li>
             {% endfor %}
@@ -80,7 +89,7 @@ cssFiles:
     </section>
     {% endfor %}
     <footer class="ff-index-end">
-      <p>题名据<a href="https://ff14.huijiwiki.com/wiki/首页" target="_blank" rel="noopener noreferrer">最终幻想 XIV 中文维基 ↗</a>整理。维基页面有时需要浏览器验证。</p>
+      <p>题名和背景据<a href="https://ff14.huijiwiki.com/wiki/首页" target="_blank" rel="noopener noreferrer">最终幻想 XIV 中文维基 ↗</a>整理。任务名与经历另参照<a href="https://github.com/thewakingsands/ffxiv-datamining-cn/tree/8e2848311c2b15a0c675752ab234851cd866a34c/quest" target="_blank" rel="noopener noreferrer">国服任务日志 ↗</a>。部分人物生平另附 <a href="https://ffxiv.consolegameswiki.com/wiki/Category:NPCs" target="_blank" rel="noopener noreferrer" lang="en">FFXIV Online Wiki ↗</a> 的英文条目。</p>
       <a href="#ff-index-title">回到索引 ↑</a>
     </footer>
   </div>

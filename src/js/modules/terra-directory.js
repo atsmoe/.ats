@@ -1,4 +1,4 @@
-import { normalize, terms } from './terra-search.cjs';
+import { normalize, terms, stageCodes } from './terra-search.cjs';
 import { isMajorArknightsEvent } from './arknights-chronicle-model.js';
 
 const BATCH = 32;
@@ -19,6 +19,7 @@ export function initTerraDirectory(directory, eras, chapters, titleFor, signal) 
   const count = lookup.querySelector('.ark-count');
   const clear = lookup.querySelector('.ark-clear');
   const chapterList = document.getElementById('ark-chapter-list');
+  const histories = directory.querySelectorAll('[data-history-place]');
   const matches = directory.querySelector('.ark-record-matches');
   const more = directory.querySelector('.ark-more-records');
   const bars = [...chart.querySelectorAll('[data-ark-era]')];
@@ -27,6 +28,7 @@ export function initTerraDirectory(directory, eras, chapters, titleFor, signal) 
     record,
     era: chapter.eraTitle,
     terms: terms(record, titleFor(record)),
+    codes: stageCodes(record),
   })));
   const index = [...chapterList.children];
   const query = new URLSearchParams(location.search);
@@ -57,6 +59,8 @@ export function initTerraDirectory(directory, eras, chapters, titleFor, signal) 
     return first;
   }
 
+  const stages = new Set(rows.flatMap(row => row.codes));
+
   function update() {
     const words = normalize(field.value).split(/\s+/).filter(Boolean);
     const era = period.value ? eras[Number(period.value) - 1]?.title : '';
@@ -74,7 +78,7 @@ export function initTerraDirectory(directory, eras, chapters, titleFor, signal) 
     results = rows.filter(row => (!era || row.era === era)
       && (!work.value || row.record.sourceWorks?.includes(work.value))
       && (!major.checked || isMajorArknightsEvent(row.record))
-      && words.every(word => row.terms.includes(word)));
+      && words.every(word => stages.has(word) ? row.codes.includes(word) : row.terms.includes(word)));
     let chapterCount = 0;
     index.forEach((item, i) => {
       item.hidden = Boolean(era && chapters[i].eraTitle !== era);
@@ -84,6 +88,9 @@ export function initTerraDirectory(directory, eras, chapters, titleFor, signal) 
     count.textContent = results.length
       ? (searching ? `匹配 ${results.length} 条记录` : `${chapterCount} 个章节 · ${results.length} 条记录`)
       : '未找到记录，换个关键词或重置筛选。';
+    for (const history of histories) {
+      history.hidden = Boolean(era || work.value || major.checked) || field.value.trim() !== history.dataset.historyPlace;
+    }
     chapterList.hidden = searching;
     matches.hidden = !searching;
     matches.replaceChildren();

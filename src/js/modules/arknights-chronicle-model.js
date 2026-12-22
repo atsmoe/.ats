@@ -6,18 +6,7 @@ function clean(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-// Split only at hand-checked clause boundaries. Keep every character from the archive.
-export function arknightsParagraphs(text, offsets = []) {
-  const parts = [];
-  let position = 0;
-  for (const offset of offsets) {
-    if (offset <= position || offset >= text.length) continue;
-    parts.push(text.slice(position, offset));
-    position = offset;
-  }
-  parts.push(text.slice(position));
-  return parts;
-}
+export { arknightsParagraphs } from './terra-prose.cjs';
 
 function eventSources(event) {
   if (Array.isArray(event.sources) && event.sources.length > 0) return event.sources;

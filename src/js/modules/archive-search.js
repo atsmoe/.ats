@@ -1,6 +1,8 @@
-import { createReadingStore, READER_PREFERENCE_KEY } from './reader-preferences.js';
+import { createReaderSettings, READER_PREFERENCE_KEY } from './reader-preferences.js';
 import { searchTerms, compactSearchExcerpt } from './archive-search-text.js';
 import { queryGroups, aliasExplanation, recordMatch } from './archive-search-aliases.js';
+
+import { fold } from './ff14-name.js';
 
 const WORLD_IDS = ['all', 'arknights', 'wh40k', 'ff14'];
 const PAGE_SIZE = 10;
@@ -40,9 +42,9 @@ function appendExcerpt(parent, html) {
   append(parent, template.content.childNodes);
 }
 
-function resultCard(result, query) {
+function resultCard(result, query, related = false) {
   const meta = result.meta || {};
-  const item = element('li', 'search-result');
+  const item = related ? element('section', 'search-companion') : element('li', 'search-result');
   item.dataset.world = meta.worldId;
   const header = element('div', 'search-result-meta');
   header.append(element('span', 'search-world-badge', meta.world));
@@ -50,7 +52,7 @@ function resultCard(result, query) {
   item.append(header);
   if (meta.warning) item.append(element('p', 'search-result-warning', meta.warning));
   const title = element('h2');
-  const link = element('a', 'search-result-link', meta.title);
+  const link = element('a', 'search-result-link', meta.caption || meta.title);
   const url = new URL(result.url, location.href);
   if (url.origin !== location.origin || !['http:', 'https:'].includes(url.protocol)) {
     throw new Error('Unexpected search destination');
@@ -61,7 +63,7 @@ function resultCard(result, query) {
   const { locations: matches, excerpt: matchedText } = recordMatch(meta.matchFields, query);
   const guideMatch = matches.includes('故事导读')
     || (matches.includes('标题') && !matches.includes('正文') && !matches.includes('原记录标题'));
-  const passage = meta.storySummary && guideMatch ? meta.storySummary : matchedText;
+  const passage = meta.caution || (meta.storySummary && guideMatch ? meta.storySummary : matchedText);
   if (passage) appendTextExcerpt(excerpt, passage, query);
   else appendExcerpt(excerpt, result.excerpt);
   item.append(title, excerpt);
@@ -117,6 +119,47 @@ export function initArchiveSearch(root) {
   const retry = root.querySelector('.search-retry');
   const discover = root.querySelector('.search-discover');
   const indexLink = root.querySelector('.search-index');
+  const indexLabel = indexLink.textContent;
+  const shortcuts = root.querySelector('.search-direct');
+  let titles;
+
+  async function preview(token, query, world) {
+    const groups = queryGroups(query);
+    const keys = (groups.length === 1 ? groups[0] : [query]).map(value => value.normalize('NFKC').toLowerCase());
+    try {
+      titles ??= fetch('./pagefind/direct.json?v=' + document.body.dataset.version)
+        .then(response => response.json());
+      const { direct: rows, briefs } = await titles;
+      if (token !== sequence) return;
+      const keyName = fold(query);
+      const brief = (world === 'all' || world === 'ff14') && briefs.find(name => fold(name) === keyName);
+      if (brief) {
+        indexLink.hidden = false;
+        indexLink.textContent = brief + ' · 读星海简记 →';
+      }
+      if (shown) return brief;
+      const direct = [], similar = [];
+      for (const [scope, path, title, stages, previous, caption] of rows) {
+        if (world !== 'all' && world !== scope) continue;
+        const key = title.normalize('NFKC').toLowerCase();
+        const old = previous.normalize('NFKC').toLowerCase();
+        const exact = keys.some(q => q === key || q === old || stages?.includes(q));
+        const label = caption?.normalize('NFKC').toLowerCase();
+        if (!exact && !keys.some(q => key.includes(q) || label?.includes(q))) continue;
+        const href = new URL(path, location.href);
+        if (href.origin !== location.origin) continue;
+        const link = element('a', '', (caption || title) + ' →');
+        link.href = href.href;
+        (exact ? direct : similar).push(link);
+      }
+      const links = (direct.length ? direct : similar).slice(0, 4);
+      shortcuts.replaceChildren('直达', ...links);
+      shortcuts.hidden = !links.length;
+      return brief;
+    } catch {
+      titles = null; // The full index is independent and may still be available.
+    }
+  }
   const examples = [...discover.querySelectorAll('[data-search-scope]')];
 
   function showExamples(world) {
@@ -131,7 +174,7 @@ export function initArchiveSearch(root) {
   const hide = root.querySelector('#hide-excerpt');
   let storage;
   try { storage = localStorage; } catch { /* temporary preferences only */ }
-  const settings = createReadingStore(storage);
+  const settings = createReaderSettings(storage);
   function syncVisibility() {
     settings.reloadPreferences();
     hide.checked = settings.preferences().spoilers === 'titles';
@@ -197,6 +240,8 @@ export function initArchiveSearch(root) {
     results = [];
     shown = 0;
     loadingMore = false;
+    shortcuts.hidden = true;
+    shortcuts.replaceChildren();
     list.replaceChildren();
     section.hidden = true;
     more.hidden = true;
@@ -225,8 +270,19 @@ export function initArchiveSearch(root) {
     const batch = await withTimeout(Promise.all(results.slice(shown, shown + PAGE_SIZE).map(result => result.data())));
     if (token !== sequence) return;
     const fragment = document.createDocumentFragment();
-    for (const result of batch) fragment.append(resultCard(result, state.query));
+    const topic = state.query.trim();
+    const related = batch.filter(r => r.meta?.topic === topic).sort((a,b) => a.meta.order - b.meta.order);
+    if (related.length) {
+      const card = resultCard(related[0], topic);
+      for (const r of related.slice(1)) card.append(resultCard(r, topic, true));
+      fragment.append(card);
+    }
+    for (const result of batch) {
+      if (!related.includes(result)) fragment.append(resultCard(result, topic));
+    }
     const first = fragment.querySelector('a');
+    const selected = shortcuts.contains(document.activeElement) && document.activeElement.href;
+    shortcuts.hidden = true;
     list.append(fragment);
     shown += batch.length;
     section.hidden = false;
@@ -236,6 +292,7 @@ export function initArchiveSearch(root) {
     loadingMore = false;
     const alias = aliasExplanation(state.query);
     status.textContent = `找到 ${results.length} 条记录 · 已显示 ${shown} 条${alias ? ` · 别称检索：${alias}` : ''}`;
+    if (selected) ([...list.querySelectorAll('a')].find(a => a.href === selected) || first)?.focus();
     if (focusFirst) first?.focus({ preventScroll: true });
   }
 
@@ -246,6 +303,7 @@ export function initArchiveSearch(root) {
     typingSession = mode === 'typing';
     clear.hidden = !input.value;
     const hint = showExamples(state.world);
+    indexLink.textContent = indexLabel;
     indexLink.hidden = state.world !== 'ff14';
     indexLink.href = './ff14-index.html' + (state.query ? '?q=' + encodeURIComponent(state.query) : '');
     discover.hidden = Boolean(state.query);
@@ -254,35 +312,45 @@ export function initArchiveSearch(root) {
       return;
     }
     status.textContent = '正在检索档案…';
+    const previewing = preview(token, state.query, state.world);
     try {
       const api = await withTimeout(engine());
       if (token !== sequence) return;
-      const responses = await withTimeout(Promise.all(queryGroups(state.query).map(async group => {
-        const alternatives = await Promise.all(group.map(value => api.search(searchTerms(value)[0], {
-          filters: state.world === 'all' ? {} : { world: state.world },
-        })));
-        return { results: [...new Map(alternatives.flatMap(response => response.results).map(result => [result.id, result])).values()] };
+      const groups = queryGroups(state.query);
+      const scope = state.world === 'all' ? {} : { world: state.world };
+      // An exact title must survive punctuation gaps in the full-text tokenizer.
+      const headings = groups.length === 1 ? groups[0] : [state.query.normalize('NFKC')];
+      const exact = Promise.all(headings.map(heading =>
+        api.search(null, { filters: { ...scope, heading } }).catch(() => null)));
+      const responses = await withTimeout(Promise.all(groups.map(async group => {
+        const alternatives = await Promise.all(group.map(async value => {
+          if (/^[a-z0-9]+(?:-[a-z0-9]+)*-\d+$/i.test(value)) {
+            const stage = await api.search(null, { filters: { ...scope, stage: value.toLowerCase() } });
+            if (stage.results.length) return stage;
+          }
+          return api.search(searchTerms(value)[0], { filters: scope });
+        }));
+        return [...new Map(alternatives.flatMap(response => response.results).map(result => [result.id, result])).values()];
       })));
       if (token !== sequence) return;
-      const matches = responses.slice(1).map(response => new Set(response.results.map(result => result.id)));
-      const hits = (responses[0]?.results || []).filter(result => matches.every(ids => ids.has(result.id)));
-      if (hits.length > 1) {
-        // A filter returns IDs without downloading every article's text.
-        // Rank only the hits already in this world and keyword intersection.
-        const exact = await withTimeout(api.search(null, { filters: { heading: state.query } })).catch(() => null);
-        if (token !== sequence) return;
-        if (exact?.results.length) {
-          const ids = new Set(exact.results.map(result => result.id));
-          hits.sort((a, b) => Number(ids.has(b.id)) - Number(ids.has(a.id)));
-        }
-      }
-      results = hits;
+      const matches = responses.slice(1).map(response => new Set(response.map(result => result.id)));
+      const hits = (responses[0] || []).filter(result => matches.every(ids => ids.has(result.id)));
+      const direct = (await withTimeout(exact)).flatMap(response => response?.results || []);
+      if (token !== sequence) return;
+      results = [...new Map([...direct, ...hits].map(result => [result.id, result])).values()];
       if (!results.length) {
+        if (state.world === 'all') indexLink.hidden = false;
         const suggestion = state.world === 'all'
           ? '试试更短的名字，或去掉一个关键词。'
           : '试试其他关键词，或切换到「全部世界」。';
-        status.textContent = `没有找到与「${state.query}」相关的记录。${suggestion}`;
+        status.textContent = `没有找到与「${state.query}」相关的编年或结局记录。${suggestion}`;
         discover.hidden = false;
+        previewing.then(name => {
+          if (name && token === sequence) {
+            status.textContent = '星海索引收录了「' + name + '」的简记。';
+            discover.hidden = true;
+          }
+        });
         return;
       }
       await appendResults(token);

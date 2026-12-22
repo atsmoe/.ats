@@ -101,7 +101,7 @@ test('world entrances expose three working reading choices and dated scope', asy
     await page.goto(`/.ats/${world}.html`);
     await expect(page.locator('.reading-paths > a')).toHaveCount(3);
     await page.locator('.reading-coverage summary').click();
-    await expect(page.locator('.reading-coverage')).toContainText('2026-12-21');
+    await expect(page.locator('.reading-coverage')).toContainText('2026-12-22');
     const palette = await page.locator('.reading-entrance').evaluate(node => {
       const style = getComputedStyle(node);
       const world = document.body.dataset.world;

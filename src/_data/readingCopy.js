@@ -5,6 +5,9 @@ const sixth = require('../editorial/ff14-titles.json');
 
 const previousTitles = require('../editorial/previous-titles.json');
 const links = require('../editorial/ff14-reading.cjs');
+const articles = require('../editorial/ff14-articles.cjs');
+const passages = require('../editorial/arknights-passages.cjs');
+const histories = require('../editorial/wh40k-readings.cjs');
 
 const copy = Object.fromEntries(Object.entries(terra).map(([id, readingTitle]) => [id, { readingTitle }]));
 for (const { steps } of stories) {
@@ -14,6 +17,9 @@ for (const [id, readingTitle] of Object.entries(sixth)) copy[id] = { readingTitl
 // Keep links copied under earlier headings searchable without duplicating records.
 for (const [id, previousTitle] of Object.entries(previousTitles)) {
   (copy[id] ||= {}).previousTitle = previousTitle;
+}
+for (const [id, edition] of Object.entries({ ...articles, ...passages, ...histories })) {
+  copy[id] = { ...copy[id], ...edition };
 }
 for (const [from, eventId, label] of links) {
   const entry = copy[from] ||= {};

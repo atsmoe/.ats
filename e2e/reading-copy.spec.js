@@ -78,12 +78,12 @@ test('Terra chapter guide and corrected month ranges reach the reader and saved 
   await expect(page.locator('.ark-reader-content')).not.toContainText(copy['evt-543'].readingNote);
   if (isMobile) await sources.locator('summary').click();
   await expect(page.locator('#evt-543 .ark-reader-record-description > p')).toHaveText([
-    '凯尔希对博士的大脑先后进行了七次扫描,接受了对方失忆的事实',
-    '罗德岛在荒地上遇到天灾。在博士指挥下,罗德岛平安驶过天灾区',
-    '博士特别批准新干员艾雅法拉加入行动部门',
+    '凯尔希对博士的大脑先后进行了七次扫描，接受了对方失忆的事实。',
+    '罗德岛在荒地上遇到天灾。在博士指挥下，罗德岛平安驶过天灾区。',
+    '博士特别批准新干员艾雅法拉加入行动部门。',
   ]);
   await expect(page.locator('.ark-reader-chapter-head h2').first()).toHaveText('石棺之外');
-  await expect(page.locator('#evt-126 .ark-reader-record-description')).toHaveCount(0);
+  await expect(page.locator('#evt-126 .ark-reader-record-description')).toContainText('审判官');
   await page.locator('#ark-reader .reader-tools > summary').click();
   await page.getByRole('button', { name: '收藏当前记录', exact: true }).click();
   await page.goto('/.ats/library.html');
@@ -168,9 +168,10 @@ test('pasted titles keep their punctuation and lead to the original record', asy
   for (const [id, title] of Object.entries(previous)) {
     await query.fill(title);
     await query.press('Enter');
-    const hit = page.locator(`.search-result:has(.search-result-link[href$="#${id}"])`);
-    await expect(hit.locator('.search-match-location')).toContainText('旧标题');
-    await expect(hit.locator('.search-excerpt')).toContainText(title);
+    // A current and an earlier title can share one result. Check the exact record within it.
+    const hit = page.locator(`:is(.search-result,.search-companion):has(> h2 > .search-result-link[href$="#${id}"])`);
+    await expect(hit.locator(':scope > .search-match-location')).toContainText('旧标题');
+    await expect(hit.locator(':scope > .search-excerpt')).toContainText(title);
     if (id === 'ff14-326' || id === 'wh-111' || id === 'wh-010') {
       await expect(page.locator('.search-result-link').first()).toHaveAttribute('href', new RegExp('#' + id + '$'));
     }

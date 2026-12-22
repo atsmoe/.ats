@@ -126,10 +126,14 @@ test('FFXIV no-script chronicle owns every canonical fragment and complete recor
     .filter(([, location]) => location.worldId === 'ff14')
     .map(([recordId]) => recordId)
     .sort();
-  const bodies = new Map(
-    [...html.matchAll(/<article\b[^>]*\bdata-ff14-record="([^"]+)"[^>]*>[\s\S]*?<p\b[^>]*\bdata-ff14-description\b[^>]*>([\s\S]*?)<\/p>/g)]
-      .map(match => [match[1], decodeHtmlText(match[2])]),
-  );
+  // Read the real fragment ID, and never borrow a description from the next article.
+  const bodies = new Map();
+  for (const [, id, article] of html.matchAll(/<article\b[^>]*\sid="(ff14-[^"]+)"[^>]*>([\s\S]*?)<\/article>/g)) {
+    assert.ok(!bodies.has(id), id + ' duplicate fragment');
+    const raw = article.match(/<p\b[^>]*\bdata-ff14-description\b[^>]*>([\s\S]*?)<\/p>/);
+    assert.ok(raw, id + ' missing original');
+    bodies.set(id, decodeHtmlText(raw[1]));
+  }
   const actual = [...bodies.keys()].sort();
 
   assert.deepEqual(actual, expected);

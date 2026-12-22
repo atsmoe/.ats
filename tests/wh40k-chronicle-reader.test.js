@@ -83,9 +83,15 @@ test('verification and uncertain-date labels cannot be swallowed by summaries', 
     getWh40kVerificationState({ id: 'verified', sourceStatus: 'VERIFIED' }),
     { code: 'verified', label: 'VERIFIED' },
   );
+  for (const sourceStatus of ['not verified', '尚未完成独立核验', '部分已核验', '未核验']) {
+    assert.notEqual(getWh40kVerificationState({ sourceStatus }).code, 'verified');
+  }
+  assert.equal(getWh40kVerificationState({
+    readingSources: [{ title: '纸本' }, { url: 'https://example.com/#page' }],
+  }).code, 'referenced');
   assert.deepEqual(
     getWh40kVerificationState({ id: 'ordinary' }),
-    { code: 'reviewing', label: '逐条复核中' },
+    { code: 'compiled', label: '据资料整理' },
   );
   assert.equal(isWh40kDateUncertain('约M30'), true);
   assert.equal(isWh40kDateUncertain('M31.006'), false);

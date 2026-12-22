@@ -1,3 +1,4 @@
+import { terraParagraphs } from './terra-prose.cjs';
 import { createChapterIndicator } from './reader-directory.js';
 import { initTerraDirectory, initTerraTrack } from './terra-directory.js';
 import { getBranches } from './data-access.js';
@@ -8,7 +9,6 @@ import { initReaderTools } from './reader-tools.js';
 import { createWorldArchive } from './world-archive.js';
 import stories from '../../_data/arknightsStories.json';
 import {
-  arknightsParagraphs,
   arknightsReaderProgress,
   arknightsReaderTarget,
   buildArknightsChapters,
@@ -60,9 +60,9 @@ function renderRecord(record) {
   header.append(date, title);
   article.append(header);
 
-  if (record.description && record.description !== displayTitle(record)) {
+  if (record.readingText || record.description) {
     const description = element('div', 'ark-reader-record-description');
-    for (const paragraph of arknightsParagraphs(record.description, record.readingBreaks)) {
+    for (const paragraph of terraParagraphs(record)) {
       description.append(element('p', '', paragraph));
     }
     description.dataset.arknightsDescription = '';
@@ -92,6 +92,17 @@ function renderRecord(record) {
     const tags = element('div', 'ark-reader-inline-tags');
     record.tags.forEach(tag => tags.append(element('span', '', tag)));
     article.append(tags);
+  }
+  if (record.relatedEvents?.length) {
+    const refs = element('nav', 'ark-reader-crossrefs ark-related');
+    refs.setAttribute('aria-label', '接着看');
+    for (const { eventId, label } of record.relatedEvents) {
+      const link = element('a', 'ark-reader-crossref', label + ' →');
+      link.href = recordHref({ id: eventId });
+      link.dataset.arkReaderTarget = eventId;
+      refs.append(link);
+    }
+    article.append(refs);
   }
   if (record.crossRefs?.length) {
     const refs = element('div', 'ark-reader-crossrefs');
@@ -185,6 +196,10 @@ export async function initArknightsChronicle() {
     host: reader.querySelector('.ark-reader-toolbar'), content: readerContent, worldId: WORLD_ID,
     getCurrent: () => displayRecord(model.recordsById.get(currentEventId)?.record),
     resolveRecord: id => displayRecord(bookmarkRecords[id]),
+    onReflow() {
+      if (!isOpen || isNavigating || !currentRecordNode?.getClientRects().length) return;
+      revealTarget({ type: 'event', id: currentEventId }, false);
+    },
     navigate: id => {
       history.replaceState(history.state, '', `#${id}`);
       revealTarget({ type: 'event', id });
@@ -253,10 +268,22 @@ export async function initArknightsChronicle() {
     if (isOpen && currentEventId) progressStore.write(mainline.id, { eventId: currentEventId });
   }
 
+  const toolsPanel = reader.querySelector('.reader-tools');
+  // Use native exclusive disclosure groups on phones. Keep the desktop sources pane independent.
+  for (const panel of [toolsPanel, contextPanel]) {
+    panel?.addEventListener('toggle', () => {
+      if (!panel.open) panel.scrollTop = 0;
+      else if (narrowScreen?.matches) (panel === toolsPanel ? contextPanel : toolsPanel).open = false;
+    }, { signal });
+  }
   function updateContextLayout() {
     if (!contextPanel) return;
     if (narrowScreen?.matches && context.contains(document.activeElement)) {
       contextPanel.querySelector('summary')?.focus({ preventScroll: true });
+    }
+    for (const panel of [toolsPanel, contextPanel]) {
+      if (narrowScreen?.matches) panel.setAttribute('name', 'terra-reading-panels');
+      else panel.removeAttribute('name');
     }
     contextPanel.open = !narrowScreen?.matches;
   }
@@ -296,7 +323,7 @@ export async function initArknightsChronicle() {
       place.append(element('h3', '', '地点'), element('p', '', record.location));
       context.append(place);
     }
-    const sources = normalizeEventSources(record);
+    const sources = [...normalizeEventSources(record), ...(record.readingSources || [])];
     if (sources.length) {
       const sourceSection = element('section', 'ark-reader-context-section');
       sourceSection.append(element('h3', '', '来源'));

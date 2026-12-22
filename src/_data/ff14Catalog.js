@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 // Keep site-written introductions outside the source bound to the media manifest.
 const guide = require('../editorial/ff14-guide.json');
+const readingCopy = require('./readingCopy.js');
 const { loadFf14AdmittedData } = require('../../scripts/lib/load-ff14-admitted-data.js');
 
 function collectBranchRecords(branch, records) {
@@ -55,6 +56,7 @@ module.exports = async function () {
 
   return {
     coverage: source.archive.coverage,
+    titles: Object.fromEntries([...records].map(([id, record]) => [id, readingCopy[id]?.readingTitle || record.title])),
     stats: {
       records: records.size,
       mainline: chronicleEras.reduce((total, era) => total + era.events.length, 0),

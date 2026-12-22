@@ -122,22 +122,33 @@ cssFiles:
       <h2 id="ff14-noscript-title">星海编年全文</h2>
       <p>未启用脚本。以下依次收录主线、镜像世界、秘话和设定。</p>
     </header>
-    {% for era in ff14Catalog.chronicleSections %}
+    {%- for era in ff14Catalog.chronicleSections -%}
     <section class="ff-noscript-era">
       <h3><small>{{ era.contextName }}</small>{{ era.title }}</h3>
-      {% for record in era.events %}
-      <article id="{{ record.id }}" class="ff-noscript-record" tabindex="-1" data-ff14-record="{{ record.id }}">
-        <time>{{ readingCopy[record.id].readingDate or record.dateDisplay }}</time>
-        <h4>{{ readingCopy[record.id].readingTitle or record.title }}</h4>
-        {% if readingCopy[record.id].readingIntro %}<p>{{ readingCopy[record.id].readingIntro }}</p>{% endif %}
+      {%- for record in era.events -%}
+      {%- set edition = readingCopy[record.id] -%}
+      <article id="{{ record.id }}" class="ff-noscript-record" tabindex="-1">
+        <time>{{ edition.readingDate or record.dateDisplay }}</time>
+        <h4>{{ edition.readingTitle or record.title }}</h4>
+        {%- if edition.readingIntro %}<p>{{ edition.readingIntro }}</p>{% endif -%}
+        {%- if edition.readingText -%}
+          {%- for line in edition.readingText.split('\n\n') -%}
+            {%- if line.startsWith('##') %}<h5>{{ line.replace(r/^#+ /, '') | escape }}</h5>{% else %}<p>{{ line | escape }}</p>{% endif -%}
+          {%- endfor -%}
+          {%- for n, note in edition.readingNotes -%}
+          <p>注 {{ n }} · {% if note.url %}<a href="{{ note.url | escape }}" target="_blank" rel="noopener noreferrer">{{ note.title }}</a>{% else %}{{ note.title }}{% endif %} {{ note.text or '' }}</p>
+          {%- endfor -%}
+          <details><summary>对读原始摘录</summary>
+        {%- endif -%}
         <p data-ff14-description>{{ record.description }}</p>
-        {% if readingCopy[record.id].readingNote %}<p>{{ readingCopy[record.id].readingNote }}</p>{% endif %}
-        {% for link in readingCopy[record.id].furtherReading %}<a href="#{{ link.eventId }}">{{ link.label }}</a>{% endfor %}
-        {% for source in record.sources %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }} ↗</a>{% endfor %}
+        {%- if edition.readingText %}</details>{% endif -%}
+        {%- if edition.readingNote %}<p>{{ edition.readingNote }}</p>{% endif -%}
+        {%- for link in edition.furtherReading %}<a href="#{{ link.eventId }}">{{ link.label }}</a>{% endfor -%}
+        {%- for source in record.sources %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }} ↗</a>{% endfor -%}
       </article>
-      {% endfor %}
+      {%- endfor -%}
     </section>
-    {% endfor %}
+    {%- endfor -%}
   </article>
 </noscript>
 

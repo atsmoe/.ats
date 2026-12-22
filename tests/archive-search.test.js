@@ -76,9 +76,14 @@ test('search covers every canonical record exactly once without mutating archive
   assert.equal(JSON.stringify(worlds), before);
   assert.deepEqual(projected.map(record => record.meta.recordId).sort(), Object.keys(read('dist/data/event-index.json')).sort());
   assert.equal(new Set(projected.map(record => record.url)).size, projected.length);
+  const mainline = new Map(worlds[0].branches[0].eras.flatMap(era => era.events).map(r => [r.id, r]));
   for (const record of projected) {
     const old = previous[record.meta.recordId];
+    const raw = mainline.get(record.meta.recordId);
+    const codes = [...new Set((raw?.prtsSources || []).map(x => x.text.trim().normalize('NFKC').toUpperCase().split(/\s+/)[0])
+      .filter(x => /^[A-Z0-9]+(?:-[A-Z0-9]+)*-\d+$/.test(x)).map(x => x.toLowerCase()))];
     assert.deepEqual(record.filters, {
+      ...(codes.length ? { stage: codes } : {}),
       world: [record.meta.worldId],
       heading: old ? [record.meta.title, old] : [record.meta.title],
     });

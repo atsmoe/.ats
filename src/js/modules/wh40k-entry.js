@@ -47,6 +47,9 @@ function initSignals() {
         item.setAttribute('aria-pressed', String(item === button));
       }
       for (const report of reports) report.hidden = report.dataset.report !== button.dataset.signal;
+      const url = new URL(location.href);
+      url.searchParams.set('signal', button.dataset.signal);
+      history.replaceState(history.state, '', url);
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const ring = cover.querySelector('.world-inlay g[transform]');
         ring?.getAnimations().forEach(animation => animation.cancel());
@@ -54,6 +57,8 @@ function initSignals() {
       }
     });
   }
+  const initial = new URLSearchParams(location.search).get('signal');
+  buttons.find(button => button.dataset.signal === initial)?.click();
 }
 
 function chapterPicker(select) {
@@ -90,7 +95,19 @@ function initComparison(cards) {
   const select = document.querySelector('.wh-concordance .wh-chapter-select');
   const picker = chapterPicker(select);
   let shared = [];
-  function compare() {
+  const defaults = selectors.map(side => [...side.options].find(option => option.defaultSelected).value);
+
+  function saveSelection() {
+    const url = new URL(location.href);
+    const pair = selectors.map(side => side.value).join(',');
+    if (pair === defaults.join(',')) url.searchParams.delete('compare');
+    else url.searchParams.set('compare', pair);
+    if (select.value) url.searchParams.set('campaign', select.value);
+    else url.searchParams.delete('campaign');
+    history.replaceState({ ...history.state, commonScroll: 0 }, '', url);
+  }
+
+  function compare(campaign = '') {
     for (const selector of selectors) {
       const other = selector === first ? second : first;
       for (const option of selector.options) option.disabled = option.value === other.value;
@@ -98,6 +115,7 @@ function initComparison(cards) {
     const secondIds = new Set(entries.get(second.value).map(item => item.dataset.record));
     shared = entries.get(first.value).filter(link => secondIds.has(link.dataset.record));
     picker.reset(shared);
+    if ([...select.options].some(option => option.value === campaign)) select.value = campaign;
     renderShared();
   }
 
@@ -115,9 +133,21 @@ function initComparison(cards) {
     }
   }
 
-  listen(select, 'change', renderShared);
-  for (const selector of selectors) listen(selector, 'change', compare);
-  compare();
+  function restoreSelection() {
+    const params = new URLSearchParams(location.search);
+    const pair = (params.get('compare') || '').split(',');
+    const valid = pair.length === 2 && pair[0] !== pair[1] && pair.every(id => entries.has(id));
+    selectors.forEach((side, index) => { side.value = (valid ? pair : defaults)[index]; });
+    compare(params.get('campaign'));
+    output.scrollTop = history.state?.commonScroll || 0;
+  }
+  listen(output, 'click', () => {
+    history.replaceState({ ...history.state, commonScroll: output.scrollTop }, '', location.href);
+  });
+  listen(select, 'change', () => { renderShared(); saveSelection(); });
+  for (const selector of selectors) listen(selector, 'change', () => { compare(); saveSelection(); });
+  listen(window, 'popstate', restoreSelection);
+  restoreSelection();
 }
 
 function initFactionIndex() {

@@ -237,7 +237,11 @@ test('Warhammer comparisons use shared record IDs and distinguish an empty inter
   await page.locator('[data-faction-toggle="chaos"]').click();
   await expect(page).toHaveURL(/faction=chaos#chaos$/);
   await page.locator('[data-faction-filter="xenos"]').click();
-  await expect(page).toHaveURL(/wh40k-factions.html$/);
+  const filtered = new URL(page.url());
+  expect(filtered.pathname).toBe('/.ats/wh40k-factions.html');
+  expect(filtered.hash).toBe('');
+  expect(filtered.searchParams.has('faction')).toBe(false);
+  expect(filtered.searchParams.get('compare')).toBe('chaos,leagues-of-votann');
   await expect(page.locator('#chaos')).toBeHidden();
 });
 

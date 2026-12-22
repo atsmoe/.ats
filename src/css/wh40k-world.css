@@ -452,7 +452,8 @@ body.wh-reader-open #nav {
 }
 
 .world-wh40k .wh-reader-body {
-  padding: 38px 0 100px;
+  /* Leave room to scroll the last short entry up to the reading marker. */
+  padding: 38px 0 max(100px, 24vh);
 }
 
 .world-wh40k .wh-reader-event {
@@ -521,7 +522,25 @@ body.wh-reader-open #nav {
 
 .world-wh40k .wh-status.is-verified { color: var(--wh-status-verified); border-color: rgba(var(--wh-rgb-status-verified), .5); }
 .world-wh40k .wh-status.is-disputed { color: var(--wh-status-disputed); border-color: rgba(var(--wh-rgb-status-disputed), .56); }
-.world-wh40k .wh-status.is-reviewing { color: var(--wh-brass-bright); }
+.world-wh40k .wh-status:is(.is-referenced, .is-compiled) { color: var(--wh-brass-bright); }
+.world-wh40k .wh-edition-note {
+  margin-block: 12px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--wh-brass);
+  background: rgb(217 177 109 / 6%);
+  line-height: 1.75;
+  font-size: max(14px, var(--site-min-font-size));
+}
+.world-wh40k .wh-edition-note strong { display: block; color: var(--wh-brass-bright); }
+.world-wh40k .wh-source-credit, .world-wh40k .wh-original {
+  margin-top: 12px;
+  color: #c2bab1;
+  font-size: var(--site-min-font-size);
+  line-height: 1.7;
+}
+.world-wh40k .wh-original summary { cursor: pointer; width: fit-content; padding-block: 5px; }
+.world-wh40k .wh-original p { margin-block: 10px; }
+[data-reader-spoilers="titles"] :is(.wh-edition-note, .wh-original) { display: none; }
 
 .world-wh40k .wh-reader-event h2 {
   margin: 13px 0 12px;
@@ -644,6 +663,20 @@ body.wh-reader-open #nav {
   text-align: center;
 }
 
+.world-wh40k .wh-inline-references { display: none; }
+.world-wh40k .wh-inline-references summary {
+  cursor: pointer;
+  width: fit-content;
+  padding-block: .7rem;
+  color: var(--wh-brass-bright);
+  font-size: .92rem;
+}
+.world-wh40k .wh-inline-references[open] {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--wh-rule);
+}
+.world-wh40k .wh-inline-references .wh-source-credit { margin: 0 0 12px; }
+.world-wh40k .wh-inline-references .wh-reader-source { font-size: .92rem; padding-block: 5px; }
 .world-wh40k .wh-reader-sources h3 {
   margin-bottom: 10px;
   color: var(--wh-brass);
@@ -668,6 +701,8 @@ body.wh-reader-open #nav {
 }
 
 @media (max-width: 1100px) {
+  .world-wh40k .wh-inline-references { display: block; }
+  .world-wh40k .wh-inline-references + .wh-original { margin-top: 0; }
   .world-wh40k .wh-reader-shell {
     grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
     grid-template-rows: 100% auto;
@@ -737,6 +772,7 @@ body.wh-reader-open #nav {
   .world-wh40k .wh-reader-body {
     width: min(100% - 36px, 760px);
   }
+  .world-wh40k .wh-reader-body { padding-block-end: 100px; }
   .world-wh40k .wh-reader-chapter-head { padding-top: 48px; }
   .world-wh40k .wh-reader-chapter-nav {
     position: sticky;
@@ -975,13 +1011,15 @@ body.wh-reader-open #nav {
 .world-wh40k.wh-chronicle-page .event-date{ color: var(--wh-brass); }
 .world-wh40k.wh-chronicle-page #back-to-top{ border-color: var(--wh-brass); color: var(--wh-brass); }
 
+html:has(.wh-noscript-chronicle) { scroll-behavior: auto; }
 .world-wh40k .wh-noscript-chronicle{ width: min(calc(100% - 48px), var(--wh-max)); margin: 0 auto; padding: calc(var(--nav-h) + 48px) 0 96px; }
 .world-wh40k .wh-noscript-chronicle > header{ max-width: 860px; padding-bottom: 42px; border-bottom: 1px solid var(--wh-rule); }
 .world-wh40k .wh-noscript-chronicle h2{ margin-top: 12px; color: var(--wh-bone); font: 700 clamp(42px, 7vw, 88px)/1 var(--font-serif); }
 .world-wh40k .wh-noscript-chronicle > header > p:last-child{ margin-top: 20px; color: var(--wh-muted); line-height: 1.8; }
 .world-wh40k .wh-noscript-era{ display: grid; grid-template-columns: minmax(180px, 280px) 1fr; gap: 32px; padding: 48px 0; border-bottom: 1px solid var(--wh-rule); }
 .world-wh40k .wh-noscript-era > h3{ color: var(--wh-brass); font: 700 25px/1.25 var(--font-serif); }
-.world-wh40k .wh-noscript-record{ padding: 24px 0; border-top: 1px solid var(--wh-rule); }
+.world-wh40k .wh-noscript-record:target { outline: 1px solid var(--wh-brass); outline-offset: 6px; }
+.world-wh40k .wh-noscript-record{ scroll-margin-top: calc(var(--nav-h) + 16px); padding: 24px 0; border-top: 1px solid var(--wh-rule); }
 .world-wh40k .wh-noscript-record:first-of-type{ border-top: 0; padding-top: 0; }
 .world-wh40k .wh-noscript-record time{ color: var(--wh-muted); font: var(--site-min-font-size)/1 ui-monospace, Consolas, monospace; letter-spacing: .16em; }
 .world-wh40k .wh-noscript-record h4{ margin-top: 9px; color: var(--wh-bone); font: 700 20px/1.3 var(--font-serif); }
@@ -991,6 +1029,11 @@ body.wh-reader-open #nav {
 .world-wh40k .wh-noscript-record.is-disputed{ border-left: 2px solid var(--wh-status-disputed); padding-left: 18px; }
 .world-wh40k .wh-noscript-record.is-disputed > strong{ display: block; margin-bottom: 10px; color: var(--wh-status-disputed); font-size: var(--site-min-font-size); letter-spacing: .08em; }
 
+
+@media (min-width: 761px) {
+  .world-wh40k .wh-noscript-era > h3 { position: sticky; top: calc(var(--nav-h) + 16px); align-self: start; }
+  .world-wh40k .wh-noscript-era > :is(p, .wh-noscript-record) { grid-column: 2; }
+}
 
 @media (max-width: 1100px) {
 

@@ -32,15 +32,16 @@ cssFiles:
     <div class="wh-signal-copy" aria-live="polite">
       {% for zone in wh40kCatalog.warZones %}
       <a href="./wh40k-war-zones.html?zone={{ zone.id }}#{{ zone.id }}" data-report="{{ zone.id }}"{% if not loop.first %} hidden{% endif %}>
-        <span>0{{ loop.index }} / {{ zone.code }}　·　{{ zone.status }}</span>
+        <span>0{{ loop.index }} / {{ zone.code }}　·　{{ zone.status }} · {% for faction in zone.factions %}{{ faction.name }}{% if not loop.last %} 与 {% endif %}{% endfor %}</span>
         <strong>{% if loop.first %}{{ site.destination[worldId].spotlight.title }}{% else %}{{ zone.records[0].title }}{% endif %} {{ icon('arrow', 19) }}</strong>
         <p>{{ zone.summary }}</p>
       </a>
+      <a class="wh-previous" href="./wh40k-chronicle.html#{{ zone.lead.id }}">{{ zone.leadLabel }} · {{ zone.lead.title }} ↗</a>
       {% endfor %}
     </div>
     <div class="wh-frequencies" role="group" aria-label="切换战区" hidden>
       {% for zone in wh40kCatalog.warZones %}
-        <button type="button" data-signal="{{ zone.id }}" aria-pressed="{{ loop.first }}" aria-label="0{{ loop.index }} {{ zone.name }}" title="{{ zone.name }}">0{{ loop.index }}</button>
+        <button type="button" data-signal="{{ zone.id }}" aria-pressed="{{ loop.first }}" aria-label="0{{ loop.index }} {{ zone.name }}" title="{{ zone.name }}"><span>0{{ loop.index }}</span>{{ zone.shortName }}</button>
       {% endfor %}
     </div>
   </section>
@@ -81,7 +82,7 @@ cssFiles:
       <h2 id="wh-coverage-title">战报与纪年</h2>
     </div>
     <p>{{ wh40k.archive.coverage.notice }}</p>
-    <dl><div><dt>版本</dt><dd>{{ wh40k.archive.coverage.edition }}</dd></div><div><dt>范围</dt><dd>{{ wh40k.archive.coverage.scope }}</dd></div><div><dt>资料截至</dt><dd>{{ wh40k.archive.coverage.asOf }}</dd></div></dl>
+    <dl><div><dt>版本</dt><dd>{{ wh40k.archive.coverage.edition }}</dd></div><div><dt>范围</dt><dd>{{ wh40k.archive.coverage.scope }}</dd></div><div><dt>最近整理</dt><dd>{{ wh40k.archive.coverage.asOf }}</dd></div></dl>
   </section>
 </article>
 {% endblock %}

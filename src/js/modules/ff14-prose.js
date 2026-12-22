@@ -6,7 +6,10 @@ const pageHint = /^(?:消歧义：|详细内容请到十四人委员会词条查
 export function formatFf14Prose(record) {
   const blocks = [];
   const notes = [];
-  const paragraphs = String(record.description || '').split(/\r?\n(?:[ \t]*\r?\n)+/);
+  const split = /\r?\n(?:[ \t]*\r?\n)+/;
+  const original = String(record.description || '').split(split);
+  if (record.readingText) notes.push(...original.filter(text => navigation.test(text)));
+  const paragraphs = record.readingText ? record.readingText.split(split) : original;
   for (const paragraph of paragraphs) {
     const text = paragraph.trim();
     if (!text) continue;

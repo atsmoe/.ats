@@ -8,9 +8,8 @@ export function normalizePreferences(value) {
   ]));
 }
 
-export function createReadingStore(storage, worldId) {
+function preferenceStore(storage) {
   const preferenceKey = READER_PREFERENCE_KEY;
-  const bookmarkKey = `ats.${worldId}.reader.bookmarks.v1`;
   let available = Boolean(storage);
   function read(key) {
     let value;
@@ -39,21 +38,32 @@ export function createReadingStore(storage, worldId) {
       return write(preferenceKey, preferences);
     },
   };
+  return { settings, read, write, get available() { return available; } };
+}
+
+export function createReaderSettings(storage) {
+  return preferenceStore(storage).settings;
+}
+
+export function createReadingStore(storage, worldId) {
+  const store = preferenceStore(storage);
+  const { settings, read, write } = store;
   if (!worldId) return settings;
+  const bookmarkKey = `ats.${worldId}.reader.bookmarks.v1`;
 
   function normalizeBookmarks(saved) {
     return Array.isArray(saved) ? [...new Set(saved.filter(id => typeof id === 'string' && /^[\w-]{1,100}$/.test(id)))].slice(0, 30) : [];
   }
   let bookmarks = normalizeBookmarks(read(bookmarkKey));
   function reloadBookmarks() {
-    if (!available) return;
+    if (!store.available) return;
     const saved = read(bookmarkKey);
     // Once saving fails, retain this document's in-memory edits.
-    if (available) bookmarks = normalizeBookmarks(saved);
+    if (store.available) bookmarks = normalizeBookmarks(saved);
   }
   return {
     ...settings,
-    get available() { return available; },
+    get available() { return store.available; },
     bookmarks: () => [...bookmarks],
     reloadBookmarks,
     setBookmark(id, saved) {

@@ -20,9 +20,10 @@ function collectRecords(branch, records = []) {
 test('FFXIV archive declares an exact current coverage boundary', () => {
   const { archive } = loadData();
 
-  assert.equal(archive.coverage.asOf, '2026-12-21');
+  assert.equal(archive.coverage.asOf, '2026-12-22');
   assert.equal(archive.coverage.currentPatch, '7.58');
   assert.equal(archive.coverage.storyThrough, '7.56 Part 2');
+  assert.ok(archive.coverage.sources.some(source => source.title === 'Patch 7.57 Notes'));
   assert.match(archive.coverage.notice, /7\.56.*天际的行路.*第二部.*7\.58/);
   assert.ok(
     archive.coverage.sources.some(source => /Patch 7\.58 Notes/.test(source.title)),

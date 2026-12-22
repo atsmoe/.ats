@@ -46,9 +46,19 @@ async function buildSearch(dist = path.join(ROOT, 'dist')) {
     if (!index) throw new Error('Pagefind did not create an index');
     for (const record of records) checked(await index.addCustomRecord({
       ...record,
+      filters: { ...record.filters, heading: record.filters.heading.map(title => title.normalize('NFKC')) },
       content: segmentSearchText(record.content),
     }));
     checked(await index.writeFiles({ outputPath: staging }));
+    // A single small request can take readers to a title before the full-text worker starts.
+    const direct = records.slice().sort((a, b) => (a.meta.order || 0) - (b.meta.order || 0)).map(({ url, meta, filters }) => {
+      // An ending's title alone rarely mentions the campaign it belongs to.
+      const caption = meta.recordId.startsWith('if-') ? `${meta.context} · ${meta.title}` : meta.caption;
+      return [meta.worldId, url, meta.title, filters.stage || null, filters.heading[1] || '', ...(caption ? [caption] : [])];
+    });
+    const briefs = Object.entries(require('../src/editorial/ff14-briefs.json'))
+      .flatMap(([name, brief]) => brief.fullName ? [name, brief.fullName] : [name]);
+    fs.writeFileSync(path.join(staging, 'direct.json'), JSON.stringify({ direct, briefs }));
     fs.writeFileSync(path.join(staging, 'archive.json'), JSON.stringify({
       schemaVersion: 1,
       version: require('../package.json').version,

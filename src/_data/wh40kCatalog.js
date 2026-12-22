@@ -1,6 +1,15 @@
 const fs = require('fs');
 const path = require('path');
 
+const fronts = {
+  'armageddon': ['阿米吉多顿', 'wh-179', '上次围城'],
+  'death-mire': ['死亡泥沼', 'wh-115', '围城前的求援'],
+  'vespator-front': ['维斯帕托', 'wh-180', '两军此前的交锋'],
+  'nachmund-gauntlet': ['纳赫蒙德', 'wh-191', '走廊另一端的战斗'],
+  'fourth-tyrannic-war': ['泰伦战争', 'wh-188', '利维坦的上一次围攻'],
+  'pariah-nexus': ['帕里亚', 'wh-205', '舰队失联的缘由'],
+};
+
 const chapterTitles = new Map(require('../assets/data/wh40k-chapters.json').eras.flatMap(era =>
   era.chapters.flatMap(chapter => chapter.eventIds.map(id => [id, chapter.title]))
 ));
@@ -76,11 +85,17 @@ module.exports = function () {
       zones: associations(faction, source.archive.warZones),
       records: resolveRecords(faction.recordIds, records),
     })),
-    warZones: source.archive.warZones.map(zone => ({
-      ...zone,
-      factions: associations(zone, source.archive.factionFamilies),
-      records: resolveRecords(zone.recordIds, records),
-      history: resolveRecords(zone.historyRecordIds, records),
-    })),
+    warZones: source.archive.warZones.map(zone => {
+      const [shortName, leadId, leadLabel] = fronts[zone.id];
+      const history = resolveRecords(zone.historyRecordIds, records);
+      const lead = history.find(record => record.id === leadId);
+      if (!lead) throw new Error('Missing earlier engagement for ' + zone.id);
+      return {
+        ...zone, shortName, lead, leadLabel,
+        factions: associations(zone, source.archive.factionFamilies),
+        records: resolveRecords(zone.recordIds, records),
+        history,
+      };
+    }),
   };
 };

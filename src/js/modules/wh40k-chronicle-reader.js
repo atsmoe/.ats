@@ -221,10 +221,30 @@ function renderEventArticle(record, chapter, archive, selectEvent, secondary = f
   article.tabIndex = -1;
   const status = getWh40kVerificationState(record, archive.excludedIds);
   const date = element('div', 'wh-reader-event-date');
-  date.append(element('time', '', record.dateDisplay || '日期未载'));
-  if (isWh40kDateUncertain(record.dateDisplay)) date.append(element('span', 'is-uncertain', '日期范围 / 不确定'));
+  date.append(element('time', '', record.readingDate || record.dateDisplay || '日期未载'));
+  if (isWh40kDateUncertain(record.readingDate || record.dateDisplay)) date.append(element('span', 'is-uncertain', '日期范围 / 不确定'));
   date.append(element('span', `wh-status is-${status.code}`, status.label));
-  article.append(date, element('h2', '', record.title), element('p', 'wh-reader-copy', record.description || ''));
+  article.append(date, element('h2', '', record.readingTitle || record.title));
+  if (record.readingNote) {
+    const note = element('aside', 'wh-edition-note');
+    note.append(element('strong', '', status.code === 'disputed' ? '旧稿疑点' : '版本注记'), record.readingNote);
+    article.append(note);
+  }
+  article.append(element('p', 'wh-reader-copy', record.readingText || record.description || ''));
+  // In the single-column layout the side panel follows the whole chapter.
+  // Keep the citations with this event even as scrolling selects another one.
+  const refs = element('details', 'wh-inline-references');
+  refs.append(element('summary', '', '查阅出处'));
+  refs.addEventListener('toggle', () => {
+    if (refs.open && refs.childElementCount === 1) appendCitations(refs, record);
+  }, { signal });
+  article.append(refs);
+  if (record.readingText) {
+    const draft = element('details', 'wh-original');
+    draft.append(element('summary', '', '对照原记录'),
+      element('p', '', record.dateDisplay + ' · ' + record.title), element('p', '', record.description));
+    article.append(draft);
+  }
   article.addEventListener('focusin', () => selectEvent(record), { signal });
   article.addEventListener('click', () => selectEvent(record), { signal });
   if (chapter.anchorEventIds.includes(record.id)) article.dataset.anchor = 'true';
@@ -235,8 +255,8 @@ function renderSourcePanel(panel, record, archive) {
   panel.replaceChildren();
   const status = getWh40kVerificationState(record, archive.excludedIds);
   const heading = element('header', 'wh-reader-context-head');
-  heading.append(element('span', `wh-status is-${status.code}`, status.label), element('h2', '', record.title));
-  if (isWh40kDateUncertain(record.dateDisplay)) heading.append(element('p', 'wh-reader-warning', `日期标注：${record.dateDisplay}；该表达含范围或不确定性。`));
+  heading.append(element('span', `wh-status is-${status.code}`, status.label), element('h2', '', record.readingTitle || record.title));
+  if (isWh40kDateUncertain(record.readingDate || record.dateDisplay)) heading.append(element('p', 'wh-reader-warning', `大致时期 · ${record.readingDate || record.dateDisplay}`));
   panel.appendChild(heading);
 
   const facts = element('dl', 'wh-reader-facts');
@@ -283,7 +303,16 @@ function renderSourcePanel(panel, record, archive) {
 
   const sources = element('section', 'wh-reader-sources');
   sources.appendChild(element('h3', '', '来源'));
-  const normalized = normalizeEventSources(record);
+  appendCitations(sources, record);
+  panel.appendChild(sources);
+}
+
+function appendCitations(sources, record) {
+  const additional = normalizeEventSources({ sources: record.readingSources });
+  if (additional.some(source => source.text.includes('页'))) {
+    sources.append(element('p', 'wh-source-credit', '版次、页码转引自 Lexicanum 的脚注，未逐页核对纸本。'));
+  }
+  const normalized = [...additional, ...normalizeEventSources(record)];
   if (!normalized.length) sources.appendChild(element('p', '', '来源条目尚未登记。'));
   for (const source of normalized) {
     const link = element(source.url ? 'a' : 'span', 'wh-reader-source', source.text);
@@ -294,7 +323,6 @@ function renderSourcePanel(panel, record, archive) {
     }
     sources.appendChild(link);
   }
-  panel.appendChild(sources);
 }
 
 function createReader(root, archive, listenerController) {
@@ -408,13 +436,23 @@ function createReader(root, archive, listenerController) {
     resume.hidden = !saved;
     if (saved) {
       resume.href = `#${saved.id}`;
-      resume.textContent = `继续上次阅读 · ${saved.title}`;
+      resume.textContent = `继续上次阅读 · ${saved.readingTitle || saved.title}`;
     }
   }
   const readingTools = initReaderTools({
     host: railHead, content: reading, worldId: 'wh40k', getCurrent: () => currentEvent,
     resolveRecord,
     navigate: id => openChapter(archive.eventToChapter.get(id), id, false),
+    onReflow() {
+      if (!currentEvent || overlay.hidden) return;
+      // The compact layout scrolls the whole shell. Leave its controls in reach.
+      if (reading.scrollTop) {
+        body.querySelector('.wh-reader-event[aria-current]')?.scrollIntoView({
+          block: 'start', behavior: 'instant', container: 'nearest',
+        });
+      }
+      rememberScrollPositions();
+    },
   });
   updateResume();
 
@@ -457,7 +495,7 @@ function createReader(root, archive, listenerController) {
         const item = button('wh-reader-rail-chapter', chapter.title, () => openChapter(chapter.id, null, false), signal);
         railItems.set(chapter.id, item);
         item.dataset.chapterId = chapter.id;
-        item.dataset.search = `${era.title} ${chapter.title} ${chapter.summary} ${chapter.factions.join(' ')}`.toLowerCase();
+        item.dataset.search = `${era.title} ${chapter.title} ${chapter.summary} ${chapter.factions.join(' ')} ${chapter.events.map(r => r.title + (r.readingTitle || '')).join(' ')}`.toLowerCase();
         group.appendChild(item);
       }
       railList.appendChild(group);
@@ -483,7 +521,7 @@ function createReader(root, archive, listenerController) {
     appendList(tokens, chapter.factions, 'wh-dossier-token');
     chapterHead.appendChild(tokens);
     dispatch.replaceChildren(...chapter.events.map((record, position) =>
-      element('option', '', `${position + 1} / ${chapter.events.length} · ${record.title}`)));
+      element('option', '', `${position + 1} / ${chapter.events.length} · ${record.readingTitle || record.title}`)));
     dispatch.hidden = chapter.events.length <= 1;
     chapterHead.append(dispatch);
 

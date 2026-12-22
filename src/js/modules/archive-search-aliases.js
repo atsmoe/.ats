@@ -12,6 +12,7 @@ export const SEARCH_ALIASES = Object.freeze({
   '黑流肉鸽': '沉沦者的黑流树海',
   '向天之路': '天际的行路',
   '明日的约定': '明日的路标',
+  '基里曼': '基利曼',
   '小红猫': '古·拉哈·提亚',
   '古拉哈提亚': '古·拉哈·提亚',
   '雅修特拉': '雅·修特拉',
@@ -21,7 +22,7 @@ export const SEARCH_ALIASES = Object.freeze({
 });
 
 export function queryGroups(query) {
-  return [...new Set(String(query).normalize('NFC').replace(/"/g, '').split(/\s+/).filter(term => /[\p{L}\p{N}]/u.test(term)))]
+  return [...new Set(String(query).normalize('NFKC').replace(/"/g, '').split(/\s+/).filter(term => /[\p{L}\p{N}]/u.test(term)))]
     .map(term => [...new Set([term, SEARCH_ALIASES[term.toLowerCase()]].filter(Boolean))]);
 }
 

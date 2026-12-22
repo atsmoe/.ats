@@ -1,3 +1,4 @@
+import { clearPassage, locationPassage, passageCursor, readingParagraph } from './ff14-passage.js';
 import { formatFf14Prose } from './ff14-prose.js';
 import { createChapterIndicator } from './reader-directory.js';
 import { createReaderProgressStore } from './reader-progress.js';
@@ -91,7 +92,8 @@ function appendTextElement(parent, tagName, className, text) {
 
 function renderSources(container, record) {
   appendTextElement(container, 'h3', null, '来源');
-  const sources = record.sources || [];
+  const sources = [...(record.sources || []), ...Object.entries(record.readingNotes || {}).map(([number, note]) =>
+    ({ title: `注 ${number} · ${note.title}`, url: note.url }))];
   if (!sources.length) {
     appendTextElement(container, 'p', 'ff-reader-empty', record.sourceStatus || '此记录未附独立来源链接。');
     return;
@@ -142,6 +144,35 @@ function renderContext(panel, record, chapter) {
   renderSources(panel, record);
 }
 
+function appendParagraph(prose, text, record) {
+  const p = appendTextElement(prose, 'p', null, '');
+  for (const part of text.split(/(〔注\d+〕)/)) {
+    const number = part.match(/^〔注(\d+)〕$/)?.[1];
+    const note = record.readingNotes?.[number];
+    if (!note) {
+      p.append(part);
+      continue;
+    }
+    const button = appendTextElement(p, 'button', 'ff-footnote', '注' + number);
+    button.type = 'button';
+    button.setAttribute('aria-label', '注 ' + number + ' · ' + note.title);
+    button.setAttribute('aria-expanded', 'false');
+    const aside = document.createElement('aside');
+    aside.className = 'ff-annotation';
+    aside.id = record.id + '-note-' + number;
+    aside.hidden = true;
+    button.setAttribute('aria-controls', aside.id);
+    const label = appendTextElement(aside, note.url ? 'a' : 'strong', null, note.title + (note.url ? ' ↗' : ''));
+    if (note.url) {
+      label.href = note.url;
+      label.target = '_blank';
+      label.rel = 'noopener noreferrer';
+    }
+    if (note.text) appendTextElement(aside, 'p', null, note.text);
+    prose.appendChild(aside);
+  }
+}
+
 function renderEvent(record, chapter) {
   const article = document.createElement('article');
   article.className = 'ff-reader-event';
@@ -151,9 +182,10 @@ function renderEvent(record, chapter) {
   const heading = document.createElement('div');
   heading.className = 'ff-reader-inscription';
   appendTextElement(heading, 'p', 'ff-reader-event-date', record.dateDisplay);
-  const notes = appendTextElement(heading, 'button', 'ff-notes-toggle', '注记与来源');
+  const label = record.images?.length ? `配图 ${record.images.length} · 注记与来源` : '注记与来源';
+  const notes = appendTextElement(heading, 'button', 'ff-notes-toggle', label);
   notes.type = 'button';
-  notes.setAttribute('aria-label', record.title + '的注记与来源');
+  notes.setAttribute('aria-label', record.title + '的' + label);
   notes.setAttribute('aria-haspopup', 'dialog');
   article.append(heading);
   appendTextElement(article, 'h3', null, record.title);
@@ -173,7 +205,7 @@ function renderEvent(record, chapter) {
       headingDepth = Math.min(headingDepth ?? block.depth, block.depth);
       appendTextElement(prose, block.depth > headingDepth ? 'h5' : 'h4', null, block.text);
     } else {
-      for (const text of splitLongText(block.text)) appendTextElement(prose, 'p', null, text);
+      for (const text of splitLongText(block.text)) appendParagraph(prose, text, record);
     }
   }
   if (record.readingNote) appendTextElement(prose, 'p', 'ff-reader-copy-note', record.readingNote);
@@ -226,6 +258,7 @@ export async function initFf14Reader({ timelineData }) {
   let positionFrame = 0;
   let isPositioning = false;
   let navigationScrollY = null;
+  let reflowCursor = null;
   let navigationToken = 0;
   let fallbackScrollFrame = 0;
   let isSwitchingBranch = false;
@@ -276,6 +309,11 @@ export async function initFf14Reader({ timelineData }) {
     getCurrent: () => model.records.get(activeEventId),
     resolveRecord: id => model.records.get(id),
     navigate: id => goToEvent(id, { focus: true }),
+    onReflow() {
+      if (!activeEventId || isSwitchingBranch || window.scrollY === 0 || root.getBoundingClientRect().bottom <= 0) return;
+      const cursor = manuscript.dataset.readerSpoilers === 'titles' ? null : reflowCursor;
+      scrollToEvent(activeEventId, { updateHash: false, cursor });
+    },
   });
 
   const toolPanel = root.querySelector('.reader-tools');
@@ -335,6 +373,8 @@ export async function initFf14Reader({ timelineData }) {
 
   function updateUrl(eventId, mode = 'replace', state = history.state) {
     const url = new URL(location.href);
+    url.searchParams.delete('mention');
+    url.searchParams.delete('paragraph');
     url.hash = eventId || '';
     const eventRootId = model.chapterByEventId.get(eventId)?.rootBranchId || activeRootId;
     const nextState = eventId
@@ -355,12 +395,18 @@ export async function initFf14Reader({ timelineData }) {
   function saveProgress(rootId = activeRootId, eventId = activeEventId) {
     if (!rootId || !eventId) return;
     const chapter = model.chapterByEventId.get(eventId);
-    progressStore.write(rootId, { eventId, chapterId: chapter?.id || null });
+    const target = document.getElementById(eventId);
+    const paragraph = readingParagraph(target, root.querySelector('.ff-reader-bar'));
+    if (eventId === activeEventId && !isPositioning && window.scrollY !== navigationScrollY) {
+      reflowCursor = readingCursor(target);
+    }
+    progressStore.write(rootId, { eventId, chapterId: chapter?.id || null, paragraph, updatedAt: Date.now() });
   }
 
   function setActiveRecord(recordElement, { syncUrl = true } = {}) {
     if (!recordElement) return;
     if (activeEventId !== recordElement.dataset.eventId) {
+      reflowCursor = null;
       document.getElementById(activeEventId)?.classList.remove('is-reading');
       recordElement.classList.add('is-reading');
     }
@@ -445,9 +491,13 @@ export async function initFf14Reader({ timelineData }) {
     return { anchor, offset: anchor.getBoundingClientRect().top - line };
   }
 
-  function scrollToEvent(eventId, { focus = false, updateHash = true, cursor = null } = {}) {
+  function scrollToEvent(eventId, { focus = false, updateHash = true, cursor = null, passage = null } = {}) {
     const target = document.getElementById(eventId);
     if (!target) return false;
+    if (!cursor) {
+      clearPassage(manuscript);
+      cursor = passageCursor(target, passage);
+    }
     if (positionFrame) cancelAnimationFrame(positionFrame);
     isPositioning = true;
     const align = () => {
@@ -460,14 +510,21 @@ export async function initFf14Reader({ timelineData }) {
     };
     align();
     setActiveRecord(target, { syncUrl: updateHash });
+    reflowCursor = cursor;
     if (focus) target.focus({ preventScroll: true });
-    // Re-align once after content-visibility has laid out the destination.
-    // Observers resume on subsequent scrolling, not the initial notification.
-    positionFrame = requestAnimationFrame(() => {
-      positionFrame = 0;
+    // A chapter and the entries inside it are independently lazy. Moving
+    // backwards can lay out the previous long entry one frame later.
+    let remaining = 2;
+    const settle = () => {
       if (target.isConnected) align();
+      if (--remaining && target.isConnected) {
+        positionFrame = requestAnimationFrame(settle);
+        return;
+      }
+      positionFrame = 0;
       isPositioning = false;
-    });
+    };
+    positionFrame = requestAnimationFrame(settle);
     return true;
   }
 
@@ -560,6 +617,7 @@ export async function initFf14Reader({ timelineData }) {
     updateHistory = true,
     historyMode = 'replace',
     historyState = history.state,
+    passage = null,
   } = {}) {
     const previousRootId = activeRootId;
     const previousEventId = activeEventId;
@@ -585,13 +643,15 @@ export async function initFf14Reader({ timelineData }) {
       button.tabIndex = active ? 0 : -1;
     });
     observeRecords();
-    const stored = progressStore.read(rootId)?.eventId;
+    const saved = progressStore.read(rootId);
+    const stored = saved?.eventId;
     const belongsToBranch = eventId => model.chapterByEventId.get(eventId)?.rootBranchId === rootId;
     const eventId = [requestedEventId, stored, chapters[0]?.eventIds[0]].find(belongsToBranch);
+    if (!requestedEventId && eventId === stored) passage = saved;
     navigationFrame = requestAnimationFrame(() => {
       navigationFrame = 0;
       if (token !== navigationToken || activeRootId !== rootId) return;
-      if (!scrollToEvent(eventId, { focus, updateHash: false })) {
+      if (!scrollToEvent(eventId, { focus, updateHash: false, passage })) {
         isSwitchingBranch = false;
         return;
       }
@@ -636,6 +696,20 @@ export async function initFf14Reader({ timelineData }) {
   }, { signal });
 
   root.addEventListener('click', event => {
+    const noteButton = event.target.closest('.ff-footnote');
+    if (noteButton) {
+      const note = document.getElementById(noteButton.getAttribute('aria-controls'));
+      note.hidden = !note.hidden;
+      noteButton.setAttribute('aria-expanded', String(!note.hidden));
+      if (!note.hidden) note.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      return;
+    }
+    if (event.target.closest('.ff-passage-start')) {
+      const id = event.target.closest('.ff-reader-event').id;
+      updateUrl(id);
+      scrollToEvent(id, { focus: true, updateHash: false });
+      return;
+    }
     const eventButton = event.target.closest('[data-reader-event]');
     if (eventButton) {
       scrollToEvent(eventButton.dataset.readerEvent, { focus: true });
@@ -662,9 +736,15 @@ export async function initFf14Reader({ timelineData }) {
   window.addEventListener('popstate', event => {
     const target = event.state?.ff14ReaderSnapshot?.eventId || location.hash.slice(1);
     returnBar.hidden = !event.state?.ff14ReaderReturn;
-    if (target) goToEvent(target, { focus: true, updateHash: false, updateHistory: false });
+    if (target) goToEvent(target, { focus: true, updateHash: false, updateHistory: false, passage: locationPassage() });
     else switchBranch('mainline', null, { focus: true, updateHistory: false });
   }, { signal });
+
+  window.addEventListener('scroll', () => {
+    if (isPositioning || isSwitchingBranch || !activeEventId) return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => saveProgress(), 220);
+  }, { passive: true, signal });
 
   if (typeof IntersectionObserver !== 'function') {
     window.addEventListener('scroll', onFallbackScroll, { passive: true, signal });
@@ -701,6 +781,7 @@ export async function initFf14Reader({ timelineData }) {
   const hashChapter = model.chapterByEventId.get(hashEventId);
   switchBranch(hashChapter?.rootBranchId || 'mainline', hashChapter ? hashEventId : null, {
     focus: Boolean(hashChapter),
+    passage: hashChapter ? locationPassage() : null,
     updateHistory: false,
   });
   returnBar.hidden = !history.state?.ff14ReaderReturn;

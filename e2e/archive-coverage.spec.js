@@ -69,11 +69,11 @@ test('a name moves between full text, the subject index and a readable scene', a
   await page.goBack();
   await expect(field).toHaveValue('小红猫');
   await field.fill('水晶都');
-  await page.getByLabel('只看站内可读').check();
+  await page.getByLabel('只看有编年链接的题名').check();
   await page.locator('label').filter({ hasText: /^地理$/ }).click();
   await expect(visible).toHaveCount(1);
   await page.reload();
-  await expect(page.getByLabel('只看站内可读')).toBeChecked();
+  await expect(page.getByLabel('只看有编年链接的题名')).toBeChecked();
   await expect(visible).toHaveAttribute('href', './ff14-chronicle.html#ff14-l-029');
   await field.fill('无此题名123');
   await expect(page.locator('#ff-index-status')).toContainText('没找到');
@@ -81,7 +81,7 @@ test('a name moves between full text, the subject index and a readable scene', a
   await expect(page.locator('#ff-index-status')).toContainText(String(index.count));
   await expect(field).toHaveValue('');
   await expect(page.locator('#ff-lookup [name="category"]').first()).toBeChecked();
-  await expect(page.getByLabel('只看站内可读')).not.toBeChecked();
+  await expect(page.getByLabel('只看有编年链接的题名')).not.toBeChecked();
   expect(new URL(page.url()).search).toBe('');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

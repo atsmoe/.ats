@@ -1,8 +1,7 @@
-// The directory is usable as ordinary disclosure lists without JavaScript.
-function fold(value) {
-  return value.normalize('NFKC').toLowerCase().replace(/[\s·・.「」“”]/gu, '');
-}
+import { createReaderSettings, READER_PREFERENCE_KEY } from './reader-preferences.js';
+import { fold } from './ff14-name.js';
 
+// The directory is usable as ordinary disclosure lists without JavaScript.
 export function initFf14Index() {
   const form = document.getElementById('ff-lookup');
   const input = form.elements.q;
@@ -10,13 +9,17 @@ export function initFf14Index() {
   const categories = form.elements.category;
   const status = document.getElementById('ff-index-status');
   const fulltext = document.getElementById('ff-index-fulltext');
+  let storage;
+  try { storage = localStorage; } catch { /* the index works without stored preferences */ }
+  const settings = createReaderSettings(storage);
   const shelves = [...document.querySelectorAll('.ff-index-shelf')].map(shelf => {
     const heading = shelf.querySelector('h2');
     const category = heading.firstChild.textContent.trim();
-    const groups = [...shelf.querySelectorAll('details')].map(group => {
+    const groups = [...shelf.querySelectorAll('.ff-index-groups > details')].map(group => {
       const title = group.querySelector('summary').firstChild.textContent;
       const rows = [...group.querySelectorAll('li')].map(row => ({
-        row,
+        row, brief: row.querySelector('.ff-brief'),
+        name: fold(row.querySelector('strong').textContent), alias: fold(row.dataset.aliases || ''),
         linked: Boolean(row.querySelector('.ff-index-read')),
         keywords: fold([category, title, row.querySelector('strong').textContent, row.dataset.aliases || ''].join('|')),
       }));
@@ -28,18 +31,18 @@ export function initFf14Index() {
   function filter() {
     const query = input.value.trim();
     const terms = query.split(/\s+/u).map(fold).filter(Boolean);
+    const exact = fold(query);
+    const reveal = settings.preferences().spoilers !== 'titles';
     let total = 0;
     for (const { shelf, category, groups, count } of shelves) {
-      if (categories.value && categories.value !== category) {
-        shelf.hidden = true;
-        continue;
-      }
+      const included = !categories.value || categories.value === category;
       let matches = 0;
       for (const { group, rows, count: counter, expanded } of groups) {
         let hits = 0;
-        for (const { row, linked, keywords } of rows) {
-          const visible = (!local.checked || linked) && terms.every(term => keywords.includes(term));
+        for (const { row, linked, keywords, brief, name, alias } of rows) {
+          const visible = included && (!local.checked || linked) && terms.every(term => keywords.includes(term));
           row.hidden = !visible;
+          if (brief) brief.open = visible && reveal && (exact === name || (alias && exact === alias));
           if (visible) hits++;
         }
         group.hidden = !hits;
@@ -78,6 +81,16 @@ export function initFf14Index() {
     if (location.href !== next.href) history.replaceState(history.state, '', next);
   }
 
+  function syncPreferences() {
+    const previous = settings.preferences().spoilers;
+    settings.reloadPreferences();
+    if (previous !== settings.preferences().spoilers) filter();
+  }
+
+  window.addEventListener('storage', event => {
+    if (event.key === null || event.key === READER_PREFERENCE_KEY) syncPreferences();
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) syncPreferences(); });
   restore();
   form.hidden = false;
   form.addEventListener('input', event => {

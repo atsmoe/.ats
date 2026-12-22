@@ -157,10 +157,19 @@ cssFiles:
     <section class="wh-noscript-era">
       <h3>{{ era.title }}</h3>
       {% for record in era.events %}
-      <article id="{{ record.id }}" class="wh-noscript-record">
-        <time>{{ record.dateDisplay }}</time>
-        <h4>{{ record.title }}</h4>
-        <p>{{ record.description }}</p>
+      <article id="{{ record.id }}" tabindex="-1" class="wh-noscript-record">
+        {% set edition = readingCopy[record.id] %}
+        <time>{{ edition.readingDate or record.dateDisplay }}</time>
+        <h4>{{ edition.readingTitle or record.title }}</h4>
+        {% if edition.readingNote %}<p>{{ edition.readingNote }}</p>{% endif %}
+        {% if edition.readingText %}
+        <p>{{ edition.readingText }}</p>
+        <details><summary>对照原记录 · {{ record.dateDisplay }} · {{ record.title }}</summary>
+        <p>{{ record.description }}</p></details>
+        {% else %}<p>{{ record.description }}</p>{% endif %}
+        {% for reference in edition.readingSources %}
+        <a href="{{ reference.url }}" target="_blank" rel="noopener noreferrer">{{ reference.title }}</a>
+        {% endfor %}
         {% if record.images and record.images.length %}{% for image in record.images %}
         <img src="{{ image.src }}" alt="{{ image.alt or record.title }}" loading="lazy"{% if image.width %} width="{{ image.width }}"{% endif %}{% if image.height %} height="{{ image.height }}"{% endif %}>
         {% endfor %}{% endif %}
@@ -176,11 +185,20 @@ cssFiles:
       <h3>待核验记录附录</h3>
       <p>以下 {{ wh40kCatalog.excludedChronicleRecords.length }} 条记录保留原文与来源，内容存在年代、表述或来源争议，未编入常规纪年。</p>
       {% for record in wh40kCatalog.excludedChronicleRecords %}
-      <article id="{{ record.id }}" class="wh-noscript-record is-disputed">
+      <article id="{{ record.id }}" tabindex="-1" class="wh-noscript-record is-disputed">
         <strong>来源争议 / 复核中 · {{ record.eraTitle }}</strong>
-        <time>{{ record.dateDisplay }}</time>
-        <h4>{{ record.title }}</h4>
-        <p>{{ record.description }}</p>
+        {% set edition = readingCopy[record.id] %}
+        <time>{{ edition.readingDate or record.dateDisplay }}</time>
+        <h4>{{ edition.readingTitle or record.title }}</h4>
+        {% if edition.readingNote %}<p>{{ edition.readingNote }}</p>{% endif %}
+        {% if edition.readingText %}
+        <p>{{ edition.readingText }}</p>
+        <details><summary>对照原记录 · {{ record.dateDisplay }} · {{ record.title }}</summary>
+        <p>{{ record.description }}</p></details>
+        {% else %}<p>{{ record.description }}</p>{% endif %}
+        {% for reference in edition.readingSources %}
+        <a href="{{ reference.url }}" target="_blank" rel="noopener noreferrer">{{ reference.title }}</a>
+        {% endfor %}
         {% if record.images and record.images.length %}{% for image in record.images %}
         <img src="{{ image.src }}" alt="{{ image.alt or record.title }}" loading="lazy"{% if image.width %} width="{{ image.width }}"{% endif %}{% if image.height %} height="{{ image.height }}"{% endif %}>
         {% endfor %}{% endif %}

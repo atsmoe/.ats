@@ -212,6 +212,8 @@
   outline: none;
 }
 
+/* Defer only chapters. A second estimate on each entry can move the
+   target by the entire length of a neighbouring story after a jump. */
 .world-ff14 .ff-reader-chapter {
   margin-bottom: 80px;
   content-visibility: auto;
@@ -247,8 +249,6 @@
   padding: clamp(22px, 3vw, 36px) clamp(24px, 3.6vw, 56px) clamp(32px, 4vw, 54px);
   background: linear-gradient(105deg, rgba(var(--ff-rgb-panel),.7), rgba(var(--ff-rgb-panel),.89));
   border-inline: 1px solid var(--ff-rule);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 480px;
 }
 
 .world-ff14 .ff-reader-event:focus-visible {
@@ -417,6 +417,27 @@
 }
 .world-ff14 :is(.ff-focus-toggle,.ff-notes-toggle,.ff-notes button):hover,
 .world-ff14 .ff-focus-toggle[aria-pressed=true] { color: var(--ff-gold); }
+.world-ff14 .ff-mention {
+  background: rgb(255 214 140 / .16);
+  color: var(--ff-gold);
+  border-bottom: 1px solid currentColor;
+  animation: ff-ink 2.2s ease-out;
+}
+@keyframes ff-ink { from { background: rgb(255 214 140 / .48); } }
+@media (prefers-reduced-motion: reduce) {
+  .world-ff14 .ff-mention { animation: none; }
+}
+.world-ff14 .ff-passage-start {
+  margin-inline: .5em;
+  background: transparent;
+  border: 0;
+  color: var(--ff-crystal);
+  font: 500 .85rem/2 var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  cursor: pointer;
+}
+.world-ff14 .ff-reader-inscription { flex-wrap: wrap; }
 .world-ff14 .ff-notes-toggle { flex: none; display: none; margin-block: -6px; }
 .world-ff14 .ff-notes-toggle::after { content: " ↗"; }
 .world-ff14 .ff-notes {
@@ -515,3 +536,25 @@
   .world-ff14 .ff-reader-root *::before,
   .world-ff14 .ff-reader-root *::after { scroll-behavior: auto !important; animation: none !important; }
 }
+
+.world-ff14 .ff-footnote {
+  min-width: 32px;
+  min-height: 28px;
+  padding: 0 .25rem;
+  border: none;
+  background: transparent;
+  color: var(--ff-crystal);
+  font: 500 .83rem/1.4 var(--font-sans);
+  vertical-align: .17em;
+  cursor: pointer;
+}
+.world-ff14 .ff-footnote:is(:hover,[aria-expanded=true]) { color: var(--ff-gold); text-decoration: underline; }
+.world-ff14 .ff-annotation {
+  margin-block: .5em 1.5em;
+  padding: .8rem 1.2rem;
+  border-left: 2px solid var(--ff-gold);
+  background: rgba(var(--ff-rgb-crystal), .06);
+  scroll-margin-block: 14px;
+}
+.world-ff14 .ff-annotation a { color: var(--ff-crystal); text-decoration: underline; text-underline-offset: .25em; }
+.world-ff14 .ff-reader-prose .ff-annotation p { font: 400 .92rem/1.8 var(--font-sans); margin: .5rem 0 0; }

@@ -69,6 +69,14 @@ cssFiles:
       <button type="button" class="ark-clear">重置</button>
       <p class="ark-count" aria-live="polite"></p>
     </div>
+    {% for route in arknightsChronicle.routes %}
+    <nav class="ark-local-history" data-history-place="{{ route.name }}" aria-label="{{ route.name }}地方史" hidden>
+      <strong>{{ route.name }} · 地方史</strong>
+      {% for stop in route.stops %}
+      <a data-ark-reader-target="{{ stop.id }}" href="#{{ stop.id }}"><time>{{ stop.year }}</time>{{ stop.label }} {{ icon('arrow', 14) }}</a>
+      {% endfor %}
+    </nav>
+    {% endfor %}
     <a class="ark-reader-resume" data-ark-reader-resume data-ark-reader-target hidden>
       <span>继续上次阅读</span>
       <strong data-ark-reader-resume-title></strong>
@@ -90,12 +98,20 @@ cssFiles:
     <section class="ark-noscript-era">
       <h3>{{ era.title }}</h3>
       {% for record in era.events %}
-      <article id="{{ record.id }}" class="ark-noscript-record" data-arknights-record="{{ record.id }}">
+      <article id="{{ record.id }}" class="ark-noscript-record" tabindex="-1" data-arknights-record="{{ record.id }}">
         <time>{{ readingCopy[record.id].readingDate or record.dateDisplay }}</time>
         <h4>{{ readingCopy[record.id].readingTitle or record.title }}</h4>
         {% if readingCopy[record.id].readingNote %}<p>{{ readingCopy[record.id].readingNote }}</p>{% endif %}
         <p>{{ readingCopy[record.id].sourceWorks | join(" / ") }}{% if record.tags and "联动剧情" in record.tags %} · {{ record.tags | join(" · ") }}{% endif %}</p>
+        {% set entry = readingCopy[record.id] %}
+        {% if entry.readingText %}
+        {% for line in entry.readingText.split('\n\n') %}<p>{{ line | escape }}</p>{% endfor %}
+        {% for ref in entry.relatedEvents %}<a href="#{{ ref.eventId }}">{{ ref.label }} →</a> {% endfor %}
+        {% for ref in entry.readingSources %}<a href="{{ ref.url }}" target="_blank" rel="noopener noreferrer">{{ ref.text }} ↗</a> {% endfor %}
+        <details><summary>对读原始摘录</summary>
+        {% endif %}
         <p data-arknights-description>{{ record.description }}</p>
+        {% if entry.readingText %}</details>{% endif %}
         {% if record.sources and record.sources.length %}
         <footer>
           {% for source in record.sources %}

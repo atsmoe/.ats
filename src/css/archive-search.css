@@ -457,3 +457,27 @@
   margin-top: .75rem;
   line-height: 1.7;
 }
+
+.search-direct:not([hidden]) {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--search-space-2) var(--search-space-5);
+}
+.search-direct a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gold);
+  text-underline-offset: .24em;
+}
+
+.search-companion {
+  border-top: 1px solid rgba(186, 202, 227, .18);
+  margin: 18px 0 0 clamp(6px, 2.4vw, 32px);
+  padding-block-start: 16px;
+}
+.search-companion h2 { font-size: 1.1rem; }
+.search-companion .search-result-meta { font-size: .82rem; }
+.search-companion .search-result-warning { margin-bottom: 4px; }

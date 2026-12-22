@@ -1,4 +1,4 @@
-import { readSavedReading, resolveSavedReading } from './reading-home-model.js';
+import { lastFf14Reading, readSavedReading, resolveSavedReading } from './reading-home-model.js';
 import { loadWorldData } from './data-loader.js';
 import { captureReadingListFocus } from './reading-list-focus.js';
 import { createReadingStore } from './reader-preferences.js';
@@ -30,6 +30,8 @@ export function initReadingHome() {
 
 function initPanel(panel, signal) {
   const worldId = panel.dataset.readingHome;
+  const lastLink = worldId === 'ff14' && document.querySelector('.ff-last-read');
+  const titles = lastLink && JSON.parse(lastLink.dataset.lastRead);
   const body = panel.querySelector('.reading-home-body');
   const summary = panel.querySelector('summary');
   const readingStart = panel.closest('.reading-entrance')?.querySelector('[data-reading-start], .reading-paths a');
@@ -168,6 +170,14 @@ function initPanel(panel, signal) {
     generation += 1;
     loaded = false;
     saved = readSavedReading(storage, worldId);
+    if (lastLink) {
+      const last = lastFf14Reading(saved.positions, titles);
+      lastLink.hidden = !last;
+      if (last) {
+        lastLink.href = last.href;
+        lastLink.textContent = '上次读到 · ' + last.title + ' →';
+      }
+    }
     bookmarkStore.reloadBookmarks();
     saved.bookmarks = bookmarkStore.bookmarks();
     const hadFocus = panel.contains(document.activeElement);

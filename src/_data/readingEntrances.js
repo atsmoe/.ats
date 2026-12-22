@@ -21,7 +21,7 @@ module.exports = {
     paths: [
       { label: '参战势力', title: '从交火到停战', text: '选人类帝国和太空死灵，查查盖亨纳的两支军队为什么突然停火。', href: './wh40k-factions.html' },
       { label: '战争纪年', title: '泰拉围城', text: '从狮门太空港到永恒之门，读到帝皇登上荷鲁斯的旗舰。', href: './wh40k-chronicle.html#wh-013' },
-      { label: '情报检索', title: '亚瑞克在哪里挡住了兽人？', text: '搜「阿米吉多顿」可查历次战事，搜「亚瑞克」可查他的参战记录。', href: './search.html?world=wh40k' },
+      { label: '情报检索', title: '亚瑞克在哪里挡住了兽人？', text: '搜「阿米吉多顿」可查历次战事，搜「亚瑞克」可查他的参战记录。', href: './search.html?world=wh40k&q=亚瑞克' },
     ],
     scope: wh.archive.coverage.scope,
     checked: wh.archive.coverage.asOf,
@@ -33,12 +33,12 @@ module.exports = {
     heading: '旅途手记',
     paths: [
       { label: '重游故地', title: '历代冒险', text: '八段旅途按版本分列。3.x 从伊修加德讲起，4.x 的故事发生在阿拉米格和多玛。', href: './ff14-journeys.html' },
-      { label: '星海编年', title: '古代人的亚马乌罗提', text: '世界尚未分裂时，亚马乌罗提的居民用创造魔法把构想变成实物。', href: './ff14-chronicle.html' },
+      { label: '星海编年', title: '古代人的亚马乌罗提', text: '世界尚未分裂时，亚马乌罗提的居民用创造魔法把构想变成实物。', href: './ff14-chronicle.html#ff14-010' },
       { label: '按名查找', title: '星海索引', text: '查一个人、一座城或一处遗迹。搜「水晶都」还能找到在城里生活过的人。', href: './ff14-index.html' },
     ],
     scope: ff.archive.coverage.scope,
     checked: ff.archive.coverage.asOf,
-    gaps: ['第四世界已有旅途记录。七个世界的合并编号属推定，第八和第十一世界暂缺确证。', '索引里的维基题名另列，未计入编年总数。'],
+    gaps: ['第四世界已有旅途记录。七个世界的合并编号属推定，第八和第十一世界暂缺确证。', '星海索引的简记另列，不计入编年篇数。'],
     more: '星盘指引',
     highlights: [{ text: '第四世界的无名浮岛', href: './ff14-reflections.html?reflection=reflection-4#reflection-4' }, { text: '第一世界的百年永昼', href: './ff14-reflections.html?reflection=reflection-1#reflection-1' }, { text: '第十三世界与虚无界', href: './ff14-reflections.html?reflection=reflection-13#reflection-13' }],
   },

@@ -51,6 +51,7 @@ cssFiles:
   {% endset %}
   {% call worldCover(site.destination[worldId], 'ff-world-title', crystal) %}
     <a class="ff-chronicle-launch" href="./ff14-chronicle.html">阅读星海编年{{ icon('arrow', 18) }}</a>
+    <a class="ff-last-read" data-last-read="{{ ff14Catalog.titles | dump | escape }}" hidden></a>
   {% endcall %}
 
   {% include "reading-entrance.njk" %}

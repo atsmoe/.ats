@@ -10,7 +10,7 @@ function element(tag, className, text) {
   return node;
 }
 
-export function initReaderTools({ host, content, worldId, getCurrent, resolveRecord, navigate }) {
+export function initReaderTools({ host, content, worldId, getCurrent, resolveRecord, navigate, onReflow }) {
   let storage;
   try { storage = localStorage; } catch { /* reader stays usable without storage */ }
   const store = createReadingStore(storage, worldId);
@@ -83,12 +83,26 @@ export function initReaderTools({ host, content, worldId, getCurrent, resolveRec
   host.prepend(panel);
   content.dataset.readingContent = '';
 
+  // Reflow can move a late record by thousands of pixels. The reader knows
+  // what to anchor. Ignore height-only changes such as a phone's address bar.
+  let viewportWidth = window.innerWidth;
+  if (onReflow) window.addEventListener('resize', () => {
+    if (window.innerWidth === viewportWidth) return;
+    viewportWidth = window.innerWidth;
+    onReflow();
+  }, { signal });
+
   function apply() {
     const preferences = store.preferences();
+    let changed = false;
     for (const [key, select] of controls) {
       select.value = preferences[key];
-      content.setAttribute(`data-reader-${key}`, preferences[key]);
+      const attribute = `data-reader-${key}`;
+      const previous = content.getAttribute(attribute);
+      if (previous !== null && previous !== select.value) changed = true;
+      content.setAttribute(attribute, select.value);
     }
+    if (changed) onReflow?.();
   }
   function refresh() {
     share.refresh();

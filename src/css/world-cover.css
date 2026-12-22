@@ -305,21 +305,34 @@
 }
 .world-wh40k .wh-signal-mark { display: grid; gap: 6px; place-items: center; color: var(--wh-brass-bright); font: 600 1.1rem/1.7 var(--font-serif); letter-spacing: .23em; }
 .world-wh40k .wh-signal-copy { display: grid; }
-.world-wh40k .wh-signal-copy a { grid-area: 1 / 1; display: grid; align-content: center; gap: 6px; color: var(--porcelain); text-decoration: none; }
-.world-wh40k .wh-signal-copy a[hidden] { visibility: hidden; pointer-events: none; }
-.world-wh40k .wh-signal-copy a:not([hidden]) { animation: wh-incoming var(--transition-slow); }
+.world-wh40k .wh-signal-copy [data-report] { grid-area: 1 / 1; display: grid; align-content: center; gap: 6px; color: var(--porcelain); text-decoration: none; }
+.world-wh40k .wh-signal-copy a[hidden],
+.world-wh40k .wh-signal-copy a[hidden] + .wh-previous { visibility: hidden; pointer-events: none; }
+.world-wh40k .wh-previous {
+  grid-area: 2 / 1;
+  width: fit-content;
+  color: var(--wh-brass-bright);
+  padding-block: 9px 6px;
+  font: .9rem/1.6 var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.world-wh40k .wh-previous:is(:focus-visible, :hover) { color: var(--porcelain); }
+.world-wh40k .wh-signal-copy [data-report]:not([hidden]) { animation: wh-incoming var(--transition-slow); }
 @keyframes wh-incoming { from { transform: translateX(-8px); clip-path: inset(0 73% 0 0); } to { transform: none; clip-path: inset(0); } }
 .world-wh40k .wh-signal-copy strong { display: flex; align-items: center; gap: 18px; font: 700 clamp(1.25rem,1.65vw,1.7rem)/1.35 var(--font-serif); letter-spacing: .06em; }
 .world-wh40k .wh-signal-copy a:hover strong { color: var(--wh-brass-bright); }
 .world-wh40k .wh-signal-copy span { font: 13px/1.6 var(--font-code); letter-spacing: .08em; color: var(--rift); }
 .world-wh40k .wh-signal-copy p { color: var(--wh-bone); font: .96rem/1.75 var(--font-sans); text-wrap: pretty; max-width: 47em; }
-.world-wh40k .wh-frequencies:not([hidden]) { display: grid; grid-template-columns: repeat(6, minmax(44px,3.65vw)); gap: 3px; }
+.world-wh40k .wh-frequencies:not([hidden]) { display: grid; grid-template-columns: repeat(3, clamp(92px, 7.4vw, 126px)); gap: 6px; }
+.world-wh40k .wh-frequencies button span { display: block; font: 12px/1.5 var(--font-code); color: var(--wh-brass-bright); }
 .world-wh40k .wh-frequencies button {
   position: relative;
   background: var(--wh-panel);
   color: var(--wh-bone);
   border: 1px solid var(--wh-rule);
-  font: 500 1rem/1.4 var(--font-code);
+  padding: 5px 2px 8px;
+  font: 500 .9rem/1.4 var(--font-sans);
   cursor: pointer;
   min-height: 52px;
   transition: border-color var(--transition-fast),background-color var(--transition-normal);
@@ -329,7 +342,7 @@
 .world-wh40k .wh-frequencies button[aria-pressed=true]::after { content: ""; position: absolute; width: 6px; height: 6px; bottom: -4px; left: calc(50% - 3px); background: var(--wh-brass-bright); transform: rotate(45deg); }
 @media (max-width: 1040px) {
   .world-wh40k .world-cover .cover-text { width: min(70%,540px); }
-  .world-wh40k .wh-frequencies:not([hidden]) { grid-template-columns: repeat(3, 48px); gap: 6px; }
+  .world-wh40k .wh-frequencies:not([hidden]) { grid-template-columns: repeat(2, 88px); gap: 5px; }
   .world-wh40k .wh-frequencies button { min-height: 46px; }
 }
 @media (max-width: 720px) {
@@ -338,7 +351,7 @@
   .world-wh40k .world-cover .cover-text::before { height: 120px; }
   .world-wh40k .wh-signals { grid-template-columns: minmax(0,1fr); gap: 16px; }
   .world-wh40k .wh-signal-mark { display: none; }
-  .world-wh40k .wh-frequencies:not([hidden]) { grid-template-columns: repeat(6,1fr); gap: 3px; }
+  .world-wh40k .wh-frequencies:not([hidden]) { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
 }
 
 /* Terra places the local community map next to the dispatch. */
@@ -558,4 +571,13 @@
 }
 @media (max-width: 370px) {
   .world-ff14 .ff-portal .cover-serial { display: none; }
+}
+
+.world-ff14 .cover-paths .ff-last-read[hidden] { display: none; }
+.world-ff14 .cover-paths .ff-last-read {
+  flex-basis: 100%;
+  font: 500 .93rem/1.6 var(--font-serif);
+  color: var(--ff-gold);
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
